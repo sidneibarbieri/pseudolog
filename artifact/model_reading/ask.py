@@ -9,6 +9,7 @@ from pathlib import Path
 from items import CONDITIONS, HERE, build_items, render
 from telemetry import load_corpus
 
+DIRECT = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never through a proxy
 ENDPOINT = "http://127.0.0.1:11434/api/chat"
 TELEMETRY = HERE.parents[1] / "datasets/hikari/telemetry"
 CONTEXT = 32768
@@ -24,12 +25,12 @@ def ask(model: str, prompt: str) -> dict:
         del body["think"]
     request = urllib.request.Request(ENDPOINT, json.dumps(body).encode(),
                                      {"Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=900) as response:
+    with DIRECT.open(request, timeout=900) as response:
         return json.load(response)
 
 
 def answers_file(model: str) -> Path:
-    return HERE / f"answers-{model.split(':')[0]}.private.jsonl"
+    return HERE / f"answers-{model.replace(':', '-')}.private.jsonl"
 
 
 def main() -> None:

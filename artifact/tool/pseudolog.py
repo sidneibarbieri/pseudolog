@@ -24,15 +24,15 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "challenge_replay"), str(HERE.parent / "stress")]
 from exposure import USER_DIRECTORY, names_a_person  # noqa: E402
-from prepared import apply_prepared, prepared  # noqa: E402
+from prepared import apply_prepared, canonical, prepared  # noqa: E402
 from telemetry import IDENTITY_FIELDS, Corpus, Record, address_matches, text  # noqa: E402
 from treatments import MARK, REDACTED, Treatment, apply, token  # noqa: E402
 
 KEY_BYTES = 32
 FORMATS = {".json", ".jsonl", ".csv"}
-EMAIL = re.compile(r"[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}(?![\w])", re.I)
-COLONS = re.compile(r"(?<![\w:])[0-9a-f]*:[0-9a-f:]*:[0-9a-f:.]*(?<!\.)(?![\w:])", re.I)
-MAC = re.compile(r"(?<![\w:-])(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}(?![\w:-])", re.I)
+EMAIL = re.compile(r"[\w.+-]+@(?:[\w-]+\.)+[a-z]{2,}(?![^\W_])", re.I)
+COLONS = re.compile(r"(?<![^\W_])(?<!:)[0-9a-f]*:[0-9a-f:]*:[0-9a-f:.]*(?<!\.)(?![^\W_])(?!:)", re.I)
+MAC = re.compile(r"(?<![^\W_])(?<![:-])(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}(?![^\W_])(?![:-])", re.I)
 NAMES = -1                              # record number of a finding in a file or field name
 SCOPES = ("source", "release", "record", "removed")
 NORMALIZED = "release-normalized"      # one replacement for every spelling, in all sources
@@ -161,7 +161,8 @@ def check(treated: Corpus, private_map: dict[str, list[str]], terms: set[str] = 
     `reviewed` holds known values that a person read and judged harmless, such as "root".
     """
     harmless = set(map(_plain, reviewed))
-    known = {_plain(value) for values in private_map.values() for value in values} - harmless
+    known = set(map(_plain, spellings({v for values in private_map.values() for v in values})))
+    known -= harmless
     patterns = {"known identity": _whole_words(known),
                 "institution term": _any_of(set(map(_plain, terms)))}
     names = [Finding(source, NAMES, "(name)", rule, value)
@@ -173,6 +174,11 @@ def check(treated: Corpus, private_map: dict[str, list[str]], terms: set[str] = 
             for index, record in enumerate(records)
             for field in record
             for rule, value in sorted(_broken_rules(text(record, field), patterns))]
+
+
+def spellings(names: set[str]) -> set[str]:
+    """The names and their short forms, without the domain of the account or of the machine."""
+    return names | {canonical(name, account) for name in names for account in (True, False)}
 
 
 def _plain(value: str) -> str:

@@ -69,3 +69,9 @@ pseudônimo preparado são contadas entre todas as fontes, e um substituto que r
 qualquer fonte não tem conversão. (e) A normalização não corta mais contas com dois pontos
 (`ana.a.lima`) nem reduz uma URL ao seu último trecho. (f) O mínimo de dez registros vale também sem
 filtro. (g) O intervalo é dado também por operação.
+
+**Segunda revisão do código por outro modelo (2026-12-31).** Também só com registros fictícios. O
+detector de endereços passa a ver um IP seguido de ponto final ou depois de `TCP/`. As consultas são
+geradas a partir dos campos de todos os registros da fonte, e não só do primeiro. A marca de remoção
+nunca conta como vínculo. Nomes de arquivos não contam como registros recusados. A verificação
+procura também a forma curta de cada nome. Todas as medidas foram refeitas depois dessas correções.

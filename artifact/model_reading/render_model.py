@@ -48,6 +48,7 @@ def rows(report: dict) -> str:
 
 
 def main() -> None:
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     report = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
     (OUTPUT / "leitura-numeros.tex").write_text(macros(report), encoding="utf-8")
     (OUTPUT / "tabela-leitura.tex").write_text(rows(report), encoding="utf-8")

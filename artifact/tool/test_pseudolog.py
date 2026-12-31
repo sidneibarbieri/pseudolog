@@ -158,3 +158,17 @@ def test_broken_or_empty_files_are_refused(tmp_path):
     (tmp_path / "map.json").write_text("{}", "utf-8")
     with pytest.raises(ValueError):
         pseudolog.main(["check", str(treated), str(tmp_path / "map.json")])
+
+
+@pytest.mark.parametrize("value", [
+    "peer 192.0.2.9.", "TCP/192.0.2.9", "peer_2001:db8::1", "nic_aa:bb:cc:dd:ee:ff",
+    "ana@example.org_file", "/home/id_alice/secret"])
+def test_check_sees_identities_next_to_log_punctuation(value):
+    assert pseudolog.check({"a": [{"Command": value}]}, {})
+
+
+@pytest.mark.parametrize("name", ["CORP\\ana", "ana@corp.example"])
+def test_check_knows_the_short_form_of_an_account(name):
+    records = {"a": [{"Username": name, "Command": "ana"}]}
+    treated, private_map = pseudolog.treat(records, pseudolog.NORMALIZED, bytes(32), IDENTITY_FIELDS)
+    assert [f.value for f in pseudolog.check(treated, private_map)] == ["ana"]

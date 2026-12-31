@@ -37,9 +37,14 @@ def answer(values: list[str], times: list[float | None], operation: str) -> froz
     return frozenset(v for v, t in zip(values, times) if t == edge and t is not None and is_present(v))
 
 
+def fields_of(records: list[Record]) -> list[str]:
+    """Every field of the source, even one that only some records have."""
+    return list(dict.fromkeys(field for record in records for field in record))
+
+
 def filters(records: list[Record]) -> list[tuple[str, str] | None]:
     chosen: list[tuple[str, str] | None] = [None]
-    for field in records[0]:
+    for field in fields_of(records):
         if field in IDENTITY_FIELDS or "Time" in field:
             continue
         counts = Counter(v for r in records if is_present(v := text(r, field)))
@@ -63,7 +68,7 @@ def generate(corpus: Corpus) -> dict[Query, frozenset[str] | int]:
             if len(chosen) < MIN_RECORDS:
                 continue
             times = [start_time(r) for r in chosen]
-            for field in (f for f in records[0] if f in IDENTITY_FIELDS):
+            for field in (f for f in fields_of(records) if f in IDENTITY_FIELDS):
                 values = [text(r, field) for r in chosen]
                 if len({v for v in values if is_present(v)}) < MIN_IDENTITIES:
                     continue

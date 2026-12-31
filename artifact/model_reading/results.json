@@ -3,19 +3,19 @@
  "exposure": {
   "original": {
    "prompts": 112,
-   "values": 1267
+   "values": 1270
   },
   "marker": {
-   "prompts": 36,
-   "values": 3
+   "prompts": 54,
+   "values": 5
   },
   "opaque": {
-   "prompts": 36,
-   "values": 3
+   "prompts": 54,
+   "values": 5
   },
   "per_record": {
-   "prompts": 36,
-   "values": 3
+   "prompts": 54,
+   "values": 5
   }
  },
  "models": {

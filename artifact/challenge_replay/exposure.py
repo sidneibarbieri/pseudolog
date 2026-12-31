@@ -38,7 +38,7 @@ def entity_links(treated: Treated) -> dict[str, int]:
         origins = treated.origins[family]
         for value, count in counts.items():
             entity = origins.get(value, {value})
-            if len(entity) != 1:
+            if len(entity) != 1 or value == REDACTED:
                 continue
             within += count > 1
             seen.setdefault(value, {})[family] = next(iter(entity))
@@ -71,7 +71,7 @@ def personal_directories(corpus: Corpus) -> int:
 
 
 def names_a_person(directory: str) -> bool:
-    treated = directory.startswith("id_") or directory == REDACTED
+    treated = MARK.fullmatch(directory) or directory == REDACTED
     return not treated and directory.lower() not in SHARED_DIRECTORIES
 
 

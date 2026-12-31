@@ -108,3 +108,14 @@ def test_two_spellings_in_different_sources_are_one_merge():
 
 def test_small_selections_generate_no_query():
     assert not queries.generate({"a": [{"Username": u, "Start Time": "1"} for u in ("ana", "bia")]})
+
+
+def test_queries_do_not_depend_on_the_order_of_the_records():
+    records = [{}] + [{"Username": name} for name in ("alice", "bruno") * 5]
+    assert set(queries.generate({"a": records})) == set(queries.generate({"a": records[::-1]})) != set()
+
+
+def test_a_file_name_is_not_counted_as_a_record():
+    import run_stress
+    treated = run_stress.Treated({"alice.json": [{"Command": "alice"}]}, {})
+    assert run_stress.refused_records(treated, {"alice"}, set()) == 1

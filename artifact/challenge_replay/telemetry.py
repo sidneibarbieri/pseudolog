@@ -30,10 +30,10 @@ EXTRA_FIELDS = ("Log Source", "User Domain (custom)", "Source Asset Name",
                 "Fortinet Device Name (custom)")
 IDENTITY_FIELDS = CORE_FIELDS + EXTRA_FIELDS
 PLACEHOLDERS = {"", "-", "n/a", "null", "none"}
-IPV4 = re.compile(r"(?<![\d.])(?:\d{1,3}\.){3}\d{1,3}(?![\d.])")
+IPV4 = re.compile(r"(?<!\d)(?<!\d\.)(?:\d{1,3}\.){3}\d{1,3}(?!\.?\d)")
 # "Chrome/109.0.0.0", "rv:109.0.0.0" and "InstallerV1.2.3.4" name versions; "tcp/10.0.0.7" and
 # "https://host/path/10.0.0.7" do not.
-VERSION_PREFIX = re.compile(r"(?:rv:|[A-Za-z_]|(?<![A-Za-z/])(?!tcp/|udp/)[A-Za-z]+/)$")
+VERSION_PREFIX = re.compile(r"(?:rv:|[A-Za-z_]|(?<![A-Za-z/])(?!(?i:tcp|udp|icmp|ip)/)[A-Za-z]+/)$")
 TIME_FORMATS = ("%b %d, %Y, %I:%M:%S %p", "%b %d, %Y, %H:%M:%S")
 
 

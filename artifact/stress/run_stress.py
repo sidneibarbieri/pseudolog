@@ -24,8 +24,8 @@ from treatments import MIN_NAME_LENGTH, TREATMENTS, Treated, apply  # noqa: E402
 def refused_records(treated: Treated, known: set[str], terms: set[str]) -> int:
     """Records the broad check refuses, leaving out names too short to search in free text."""
     found = pseudolog.check(treated.corpus, {"": sorted(known)}, terms,
-                            {name for name in known if len(name) < MIN_NAME_LENGTH})
-    return len({(f.source, f.record) for f in found})
+                            {name for name in pseudolog.spellings(known) if len(name) < MIN_NAME_LENGTH})
+    return len({(f.source, f.record) for f in found if f.record != pseudolog.NAMES})
 
 
 def prepared_cost(corpus: Corpus, treated: Treated, challenges: list, base: dict, terms: set) -> dict:

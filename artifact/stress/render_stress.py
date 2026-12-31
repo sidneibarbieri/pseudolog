@@ -86,6 +86,7 @@ def points(r: dict, challenges: dict) -> str:
 
 
 def main() -> None:
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     report = json.loads((HERE / "results.json").read_text("utf-8"))
     challenges = json.loads((HERE.parent / "challenge_replay/results.json").read_text("utf-8"))
     for name, body in {"esforco-numeros": macros, "tabela-operacoes": operation_rows,

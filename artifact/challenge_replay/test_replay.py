@@ -106,3 +106,9 @@ def test_address_that_opens_a_longer_one_is_replaced_whole():
     treated = apply(TREATMENT["token_family"], corpus)
     left, right = treated.corpus["a"][0]["Command"].split()[1:]
     assert treated.origins["a"] == {left: {"10.0.0.1"}, right: {"10.0.0.10"}}
+
+
+def test_the_removal_mark_links_nobody():
+    corpus = {name: [{"Username": "alice"}] * 2 for name in "ab"}
+    links = exposure.entity_links(apply(TREATMENT["all_removed"], corpus))
+    assert links == {"recurring_within": 0, "recurring_across": 0}

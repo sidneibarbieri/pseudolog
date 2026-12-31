@@ -93,7 +93,7 @@ def summarize(model: str, items: dict[str, Item], prompts: dict) -> dict:
 def exposure(prompts: dict, originals: set[str]) -> dict[str, dict[str, int]]:
     """Identities of the whole corpus that remain readable in the texts sent to the model."""
     names = re.compile(r"(?<![\w.])(?:" + "|".join(
-        map(re.escape, sorted((o for o in originals if len(o) >= 4), key=len, reverse=True)))
+        map(re.escape, sorted(originals, key=len, reverse=True)))
         + r")(?![\w])")
     result = {c: {"prompts": 0, "values": set()} for c in CONDITIONS}
     for (_, condition), prompt in prompts.items():

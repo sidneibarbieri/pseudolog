@@ -70,7 +70,7 @@ def _pool(corpus: Corpus, fields: tuple[str, ...]) -> dict[str, dict[str, list[R
 def draw(corpus: Corpus, pool: dict, form: Format, rng: random.Random) -> Trial:
     a = rng.choice(sorted(pool))
     value = rng.choice(sorted(pool[a]))
-    b = rng.choice([f for f, r in corpus.items() if f != a and set(form.fields) & set(r[0])])
+    b = rng.choice([f for f, r in corpus.items() if f != a and any(set(form.fields) & set(record) for record in r)])
     target = dict(rng.choice(corpus[b]))
     written = form.write(value, rng)
     if form.in_text:

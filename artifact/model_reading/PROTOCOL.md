@@ -32,3 +32,8 @@ condições. As duas respostas do ensaio não entram nos resultados.
 "não é possível", "placeholder" e equivalentes) passam a ser contadas em separado das respostas
 inventadas. Itens, condições, modelos e a medida principal não mudam. Todas as quatro perguntas leem
 campos de identidade, de modo que não há perguntas técnicas a separar.
+
+**Correções depois da rodada (2026-12-31).** Uma revisão do código notou que `ask.py` seguiria um
+proxy configurado na máquina. Não havia proxy, nem no ambiente nem no sistema, e o cliente agora o
+ignora sempre. O arquivo de respostas passa a levar a versão do modelo no nome. A contagem de
+identidades legíveis inclui nomes curtos. Itens, textos enviados e respostas são os mesmos.

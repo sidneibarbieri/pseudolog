@@ -52,3 +52,23 @@ def test_partial_answers_are_refused(answers):
     write_answers(answers, skip=[next(iter(PROMPTS))])
     with pytest.raises(AssertionError):
         analyse.summarize("m", ITEMS, PROMPTS)
+
+
+def test_exposure_counts_short_names():
+    prompt = next(iter(PROMPTS.values()))
+    shown = analyse.exposure({("i", "marker"): prompt.__class__("login ana", {})}, {"ana"})
+    assert shown["marker"] == {"prompts": 1, "values": 1}
+
+
+def test_records_go_straight_to_the_local_model(monkeypatch):
+    import importlib
+
+    import ask
+    monkeypatch.setattr("urllib.request.getproxies", lambda: {"http": "http://proxy.example:8888"})
+    handlers = importlib.reload(ask).DIRECT.handlers
+    assert not any(getattr(handler, "proxies", None) for handler in handlers)
+
+
+def test_each_model_version_has_its_own_answers():
+    from ask import answers_file
+    assert answers_file("demo:1") != answers_file("demo:2")
