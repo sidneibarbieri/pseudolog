@@ -1,7 +1,7 @@
 # pseudolog: pseudonimização de logs com utilidade medida
 
-Artefato do artigo *O que a Pseudonimização Preserva em Telemetria de Segurança: Investigação por
-Fonte e Correlação entre Fontes*, de Sidnei Barbieri, Leonardo Vaz de Meneses e Ágney Lopes Roth
+Artefato do artigo *What Pseudonymization Preserves in Security Telemetry: Investigation within and
+across Sources*, de Sidnei Barbieri, Leonardo Vaz de Meneses e Ágney Lopes Roth
 Ferraz.
 
 O artigo mede quais respostas de investigação sobrevivem quando identidades são trocadas em
@@ -30,7 +30,7 @@ respostas plantadas, permitem executar tudo sem eles.
 ```text
 artifact/tool/              ferramenta, fontes fictícias e demonstração
 artifact/challenge_replay/  tratamentos, reexecução dos desafios, vínculos e exposição
-artifact/stress/            consultas geradas, vínculos injetados e adversário
+artifact/stress/            perguntas geradas, defeitos plantados, vínculos injetados e adversário
 artifact/model_reading/     leitura dos registros por dois modelos locais
 formal/                     demonstrações em Lean 4
 ```
@@ -74,7 +74,7 @@ de modo que uma pessoa ainda precisa revisar o texto livre. A troca ignora no te
 com menos de cinco caracteres, e `check` os aponta.
 
 A pseudonimização reduz a exposição direta e não garante anonimato. No artigo, um adversário que
-conhece a frequência de cada identidade religa as mais frequentes.
+conhece a frequência de cada identidade religa as mais frequentes, que cobrem 67% das ocorrências.
 
 # Instalação
 
@@ -154,6 +154,11 @@ O alcance do substituto é escolhido com `--scope`:
 | `record` | em lugar nenhum | nenhum vínculo é necessário |
 | `removed` | não há substituto | a identidade não importa |
 
+Com `--labels`, cada endereço ganha dois campos: `<campo>.network`, um código igual para os endereços
+da mesma rede /24, e `<campo>.internal`, `yes` ou `no`. Eles respondem a perguntas de rede e de origem
+interna sem mostrar o endereço. No artigo, a religação sobe de 67% para 76% das ocorrências; com a
+troca que preserva prefixos, sobe para 88%.
+
 Com `release-normalized`, `EMPRESA\ana.lima` e `ana.lima` recebem o mesmo substituto. O ganho tem um
 custo: contas de mesmo nome em domínios diferentes também se juntam. A ferramenta diz quantos substitutos reúnem mais de
 uma grafia, e `restore` mostra todas.
@@ -203,6 +208,9 @@ python3 artifact/challenge_replay/render_paper.py
 python3 artifact/stress/render_stress.py
 ```
 
+As perguntas que leem o conteúdo do valor estão em `artifact/stress/families.py`, e os rótulos que
+devolvem parte delas, em `artifact/stress/labels.py`.
+
 ## Reivindicação 3: vínculos entre fontes se perdem quando o nome é escrito de formas diferentes
 
 `artifact/stress/links.py` injeta vínculos em nove formatos. O teste
@@ -222,23 +230,35 @@ As perguntas e as respostas dos modelos citam registros reais e não são distri
 sorteia os itens, `ask.py` consulta os modelos pelo Ollama em 127.0.0.1 e `analyse.py` calcula os
 totais. `artifact/model_reading/PROTOCOL.md` traz o protocolo fixado antes da rodada e as emendas.
 
+## Reivindicação 5: consultas geradas acusam defeitos que os desafios não veem
+
+`artifact/stress/mutation.py` planta um defeito por vez em uma publicação correta e repete as medidas.
+Os totais dos 1.200 ensaios estão em `artifact/stress/mutation.json`. `test_mutation.py` executa o
+mesmo código com registros inventados e confere que a publicação sem defeito não dispara alarme.
+
 ## Do artigo ao código
 
 | No artigo | Código | Resultado |
 |---|---|---|
-| Sete tratamentos | `artifact/challenge_replay/treatments.py` | |
+| Oito tratamentos | `artifact/challenge_replay/treatments.py` | |
+| Pseudônimo com rótulos | `artifact/challenge_replay/address_labels.py`, `artifact/stress/labels.py` | `artifact/stress/labels.json` |
 | Reexecução dos desafios | `artifact/challenge_replay/replay.py` | `artifact/challenge_replay/results.json` |
 | Correlação entre fontes e controle positivo | `artifact/challenge_replay/linkage.py` | mesmo arquivo |
 | Exposição e vínculos | `artifact/challenge_replay/exposure.py` | mesmo arquivo |
 | Busca do que escapou | `artifact/tool/audit_study.py` | `artifact/tool/audit.json` |
 | Propriedades demonstradas | `formal/PseudonymScope.lean` | |
 | Consultas geradas por regra | `artifact/stress/queries.py` | `artifact/stress/results.json` |
+| Perguntas de conteúdo, relação e outro lugar | `artifact/stress/families.py` | mesmo arquivo |
+| Defeitos plantados | `artifact/stress/mutation.py` | `artifact/stress/mutation.json` |
+| Adversário refeito | `artifact/stress/observer.py` | `artifact/stress/observer.json` |
 | Vínculos injetados | `artifact/stress/links.py` | mesmo arquivo |
 | Pseudônimo único preparado | `artifact/stress/prepared.py` | mesmo arquivo |
 | Adversário por frequência | `artifact/stress/adversary.py` | mesmo arquivo |
 
-O protocolo dos testes de esforço, com as emendas datadas, está em `artifact/stress/PROTOCOL.md`.
-`run.py`, `run_stress.py` e `audit_study.py` produziram os resultados a partir dos registros reais.
+O protocolo dos testes de esforço, com as emendas datadas, está em `artifact/stress/PROTOCOL.md`;
+`PROTOCOL-2.md`, `PROTOCOL-3.md` e `PROTOCOL-4.md` trazem os seguintes, com data e hash em `.stamp`. O
+último registra uma correção do adversário: o campo do registro já separa endereços de nomes.
+`run.py`, `run_stress.py`, `mutation.py`, `observer.py`, `labels.py` e `audit_study.py` produziram os resultados a partir dos registros reais.
 Nesta cópia, as fontes têm os nomes do artigo em vez dos apelidos usados na extração. A injeção de
 vínculos sorteia pela ordem das fontes, então números refeitos com outros nomes variam no sorteio.
 

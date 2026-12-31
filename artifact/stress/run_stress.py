@@ -1,4 +1,4 @@
-"""Run the four stress tests on the study data and write aggregate counts only."""
+"""Run the stress tests on the study data and write aggregate counts only."""
 from __future__ import annotations
 
 import argparse
@@ -8,8 +8,10 @@ from collections import Counter
 from pathlib import Path
 
 import adversary
+import families
 import links
 import queries
+import short_values
 from prepared import HERE, apply_prepared
 
 sys.path.insert(0, str(HERE.parent / "tool"))
@@ -69,7 +71,10 @@ def main() -> None:
     treated["token_prepared"] = apply_prepared(corpus)
     base = {c.id: score(treated["candidate"], c) for c in challenges}
     counts = adversary.occurrences(corpus)
+    asked = families.generate(corpus)
     report = {
+        "families": {name: families.summary(families.kept(t, corpus, asked))
+                     for name, t in treated.items()},
         "queries": {name: queries.summary(queries.kept(t, generated)) for name, t in treated.items()},
         "links": links.study(corpus),
         "prepared": prepared_cost(corpus, treated["token_prepared"], challenges, base, terms),
@@ -78,7 +83,9 @@ def main() -> None:
         "adversary": {"source_identities": sum(map(len, counts.values())),
                       "exact": adversary.exact_knowledge(
                           counts, adversary.readable(treated["core_removed"].corpus, counts)),
-                      "half": adversary.half_knowledge(corpus)},
+                      "half": adversary.half_knowledge(corpus),
+                      "curve": adversary.partial_knowledge(corpus)},
+        "short_values": short_values.study(corpus),
         "trivial": trivial_challenges(corpus, challenges),
     }
     args.output.write_text(json.dumps(report, indent=1) + "\n", "utf-8")

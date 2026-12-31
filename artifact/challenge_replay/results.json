@@ -1843,6 +1843,384 @@
     "recurring_across": 17
    },
    "directories": 12
+  },
+  "prefix": {
+   "replay": {
+    "identity": {
+     "contradicted": 3,
+     "unique": 9,
+     "ambiguous": 1
+    },
+    "technical": {
+     "unique": 16,
+     "ambiguous": 11
+    }
+   },
+   "premises": {
+    "merged": 0,
+    "common": 0,
+    "same_selection": 40
+   },
+   "outcomes": {
+    "linux-1": [
+     "unique",
+     1
+    ],
+    "linux-2": [
+     "contradicted",
+     1
+    ],
+    "linux-3": [
+     "unique",
+     1
+    ],
+    "linux-4": [
+     "unique",
+     1
+    ],
+    "ad-1": [
+     "unique",
+     1
+    ],
+    "ad-2": [
+     "unique",
+     1
+    ],
+    "ad-3": [
+     "unique",
+     1
+    ],
+    "ad-4": [
+     "unique",
+     1
+    ],
+    "ad-5": [
+     "unique",
+     1
+    ],
+    "ad-6": [
+     "unique",
+     1
+    ],
+    "ad-7": [
+     "ambiguous",
+     2
+    ],
+    "waf-1": [
+     "unique",
+     1
+    ],
+    "waf-2": [
+     "unique",
+     1
+    ],
+    "waf-3": [
+     "unique",
+     1
+    ],
+    "waf-4": [
+     "ambiguous",
+     8
+    ],
+    "waf-5": [
+     "ambiguous",
+     28
+    ],
+    "utm-1": [
+     "ambiguous",
+     14
+    ],
+    "utm-2": [
+     "ambiguous",
+     4
+    ],
+    "utm-3": [
+     "ambiguous",
+     2
+    ],
+    "utm-4": [
+     "unique",
+     1
+    ],
+    "utm-5": [
+     "ambiguous",
+     14
+    ],
+    "ips-1": [
+     "ambiguous",
+     6
+    ],
+    "ips-2": [
+     "ambiguous",
+     4
+    ],
+    "ips-3": [
+     "unique",
+     1
+    ],
+    "ips-4": [
+     "ambiguous",
+     27
+    ],
+    "ips-5": [
+     "contradicted",
+     2
+    ],
+    "edr-1": [
+     "unique",
+     1
+    ],
+    "edr-2": [
+     "unique",
+     1
+    ],
+    "edr-3": [
+     "unique",
+     1
+    ],
+    "edr-4": [
+     "unique",
+     1
+    ],
+    "edr-5": [
+     "unique",
+     1
+    ],
+    "files-1": [
+     "unique",
+     1
+    ],
+    "files-2": [
+     "unique",
+     1
+    ],
+    "files-3": [
+     "unique",
+     1
+    ],
+    "files-4": [
+     "ambiguous",
+     2
+    ],
+    "files-5": [
+     "ambiguous",
+     37
+    ],
+    "intro-1": [
+     "unique",
+     1
+    ],
+    "intro-2": [
+     "unique",
+     1
+    ],
+    "intro-3": [
+     "contradicted",
+     1
+    ],
+    "intro-4": [
+     "unique",
+     1
+    ]
+   },
+   "readable": {
+    "values": 0,
+    "records": 0
+   },
+   "links": {
+    "recurring_within": 2437,
+    "recurring_across": 0
+   },
+   "directories": 12
+  },
+  "ip_24_token": {
+   "replay": {
+    "identity": {
+     "contradicted": 5,
+     "unique": 7,
+     "ambiguous": 1
+    },
+    "technical": {
+     "unique": 16,
+     "ambiguous": 11
+    }
+   },
+   "premises": {
+    "merged": 267,
+    "common": 37,
+    "same_selection": 40
+   },
+   "outcomes": {
+    "linux-1": [
+     "unique",
+     1
+    ],
+    "linux-2": [
+     "contradicted",
+     1
+    ],
+    "linux-3": [
+     "unique",
+     1
+    ],
+    "linux-4": [
+     "unique",
+     1
+    ],
+    "ad-1": [
+     "unique",
+     1
+    ],
+    "ad-2": [
+     "unique",
+     1
+    ],
+    "ad-3": [
+     "unique",
+     1
+    ],
+    "ad-4": [
+     "contradicted",
+     1
+    ],
+    "ad-5": [
+     "unique",
+     1
+    ],
+    "ad-6": [
+     "unique",
+     1
+    ],
+    "ad-7": [
+     "ambiguous",
+     2
+    ],
+    "waf-1": [
+     "unique",
+     1
+    ],
+    "waf-2": [
+     "unique",
+     1
+    ],
+    "waf-3": [
+     "contradicted",
+     1
+    ],
+    "waf-4": [
+     "ambiguous",
+     8
+    ],
+    "waf-5": [
+     "ambiguous",
+     28
+    ],
+    "utm-1": [
+     "ambiguous",
+     14
+    ],
+    "utm-2": [
+     "ambiguous",
+     4
+    ],
+    "utm-3": [
+     "ambiguous",
+     2
+    ],
+    "utm-4": [
+     "unique",
+     1
+    ],
+    "utm-5": [
+     "ambiguous",
+     14
+    ],
+    "ips-1": [
+     "ambiguous",
+     6
+    ],
+    "ips-2": [
+     "ambiguous",
+     4
+    ],
+    "ips-3": [
+     "unique",
+     1
+    ],
+    "ips-4": [
+     "ambiguous",
+     11
+    ],
+    "ips-5": [
+     "contradicted",
+     2
+    ],
+    "edr-1": [
+     "unique",
+     1
+    ],
+    "edr-2": [
+     "unique",
+     1
+    ],
+    "edr-3": [
+     "unique",
+     1
+    ],
+    "edr-4": [
+     "unique",
+     1
+    ],
+    "edr-5": [
+     "unique",
+     1
+    ],
+    "files-1": [
+     "unique",
+     1
+    ],
+    "files-2": [
+     "unique",
+     1
+    ],
+    "files-3": [
+     "unique",
+     1
+    ],
+    "files-4": [
+     "ambiguous",
+     2
+    ],
+    "files-5": [
+     "ambiguous",
+     37
+    ],
+    "intro-1": [
+     "unique",
+     1
+    ],
+    "intro-2": [
+     "unique",
+     1
+    ],
+    "intro-3": [
+     "contradicted",
+     4
+    ],
+    "intro-4": [
+     "unique",
+     1
+    ]
+   },
+   "readable": {
+    "values": 0,
+    "records": 0
+   },
+   "links": {
+    "recurring_within": 880,
+    "recurring_across": 0
+   },
+   "directories": 12
   }
  }
 }

@@ -18,13 +18,17 @@ def original_identities(corpus: Corpus) -> set[str]:
     return set().union(*map(family_identities, corpus.values()))
 
 
-def readable_identities(corpus: Corpus, originals: set[str]) -> dict[str, int]:
-    """Original identities still readable, as a whole field value or an embedded address."""
+def readable_identities(treated: Treated, originals: set[str]) -> dict[str, int]:
+    """Original identities still readable, as a whole field value or an embedded address.
+
+    A replacement that happens to spell another address of the study is not a readable identity.
+    """
     values: set[str] = set()
     records_exposed = 0
-    for records in corpus.values():
+    for family, records in treated.corpus.items():
+        replaced = {mark for mark, o in treated.origins[family].items() if o != {mark}}
         for record in records:
-            found = all_identities(record) & originals
+            found = (all_identities(record) & originals) - replaced
             values |= found
             records_exposed += bool(found)
     return {"values": len(values), "records": records_exposed}

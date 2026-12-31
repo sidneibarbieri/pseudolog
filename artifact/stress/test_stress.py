@@ -62,7 +62,8 @@ def test_prepared_treatment_reports_merged_names():
 
 def test_adversary_guesses_one_identity_per_group():
     counts = adversary.occurrences({"a": [{"Username": u} for u in ["ana"] * 3 + ["bia", "caio"]]})
-    found = adversary.exact_knowledge(counts)
+    found = {k: {m: v[m] for m in ("identities", "occurrences")}
+             for k, v in adversary.exact_knowledge(counts).items()}
     assert found["token_family"] == {"identities": round(2 / 3, 4), "occurrences": 0.8}
     assert found["token_record"]["identities"] == round(1 / 3, 4)
     assert found["ip_24"]["identities"] == 1
@@ -85,7 +86,7 @@ def test_rank_attack_splits_ties_evenly():
 def test_adversary_only_counts_what_the_treated_records_show():
     corpus = {"a": [{"URL (custom)": f"https://192.0.2.1/{page}"} for page in "xy"]}
     found = adversary.exact_knowledge(adversary.occurrences(corpus))["token_family"]
-    assert found == {"identities": 0.5, "occurrences": 0.5}
+    assert (found["identities"], found["occurrences"]) == (0.5, 0.5)
 
 
 def test_a_link_that_replaces_another_is_still_a_link():

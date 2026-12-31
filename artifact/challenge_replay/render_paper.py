@@ -7,32 +7,32 @@ from statistics import median
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE.parents[1] / "paper-sbrc/gerado"
-LABEL = {"firewall": "Firewall", "directory": "Diretório", "waf": "WAF", "edr": "EDR", "ips": "IPS",
-         "files": "Arquivos", "utm": "UTM", "linux": "Linux"}
+LABEL = {"firewall": "Firewall", "directory": "Directory", "waf": "WAF", "edr": "EDR", "ips": "IPS",
+         "files": "Files", "utm": "UTM", "linux": "Linux"}
 CONTENT = {
-    "firewall": "Fluxos de firewall, a maioria negada",
-    "directory": "Auditoria do Active Directory",
-    "waf": "Requisições web bloqueadas",
-    "edr": "Detecções em estações e servidores",
-    "ips": "Varredura, exploração e botnet",
-    "files": "Acesso em massa a arquivos do Windows",
-    "utm": "Certificados, túneis e bloqueios",
-    "linux": "Comandos, acessos e sessões",
+    "firewall": "Firewall flows, mostly denied",
+    "directory": "Active Directory audit",
+    "waf": "Blocked web requests",
+    "edr": "Workstation and server detections",
+    "ips": "Scans, exploitation, and botnets",
+    "files": "Mass access to Windows files",
+    "utm": "Certificates, tunnels, and blocks",
+    "linux": "Commands, logins, and sessions",
 }
 TREATMENT = {
-    "candidate": "Dados como estão", "token_global": "Pseudônimo único",
-    "token_family": "Pseudônimo por fonte", "ip_24": "Rede /24",
-    "core_removed": "Remoção em 5 campos", "token_record": "Pseudônimo por registro",
-    "all_removed": "Remoção total",
+    "candidate": "Input data", "token_global": "Pseudonym, single",
+    "token_family": "Pseudonym per source", "ip_24": "/24 network",
+    "core_removed": "Removal in 5 fields", "token_record": "Pseudonym per record",
+    "all_removed": "Full removal",
 }
 IDENTITY_CHALLENGES = {
-    "ad-2": "Conta que enumerou grupos do diretório", "ad-3": "Domínio dessa conta",
-    "ad-4": "Controlador de domínio consultado", "ad-5": "Equipamento que registrou o último evento",
-    "waf-1": "Origem das requisições forjadas", "waf-3": "Número de servidores visados",
-    "intro-2": "Origem mais frequente no WAF", "intro-1": "Origem mais bloqueada no firewall",
-    "intro-4": "Origem do alerta de ransomware", "ips-4": "Origem de uma varredura",
-    "ips-5": "Endereço de controle da botnet", "intro-3": "Equipamento com mais eventos críticos",
-    "linux-2": "Destino do shell reverso",
+    "ad-2": "Account that listed directory groups", "ad-3": "Domain of that account",
+    "ad-4": "Domain controller queried", "ad-5": "Host that logged the last event",
+    "waf-1": "Source of the forged requests", "waf-3": "Number of targeted servers",
+    "intro-2": "Most frequent source in the WAF", "intro-1": "Most blocked source in the firewall",
+    "intro-4": "Source of the ransomware alert", "ips-4": "Source of a scan",
+    "ips-5": "Botnet control address", "intro-3": "Host with most critical events",
+    "linux-2": "Reverse shell destination",
 }
 SHOWN = ("token_family", "token_record", "ip_24", "core_removed", "all_removed")
 VERDICTS = ("unique", "ambiguous", "contradicted")
@@ -40,11 +40,11 @@ ONE_DAY = 1.0
 
 
 def integer(value: int) -> str:
-    return f"{value:,}".replace(",", ".")
+    return f"{value:,}"
 
 
 def percent(part: int, whole: int) -> str:
-    return f"{100 * part / whole:.1f}".replace(".", ",") + r"\%"
+    return f"{100 * part / whole:.1f}" + r"\%"
 
 
 def verdict_counts(treatment: dict) -> list[int]:
@@ -76,7 +76,7 @@ def macros(r: dict) -> str:
         "ParesProximosComuns": str(sum(p["shared"] > 0 for p in close)),
         "MetadeMin": f"{min(halves):.0f}" + r"\%", "MetadeMax": f"{max(halves):.0f}" + r"\%",
         "CandMin": str(min(sizes)), "CandMax": str(max(sizes)),
-        "CandMediana": f"{median(sizes):g}".replace(".", ","),
+        "CandMediana": f"{median(sizes):g}",
         "SemHora": integer(untimed), "SemHoraPct": percent(untimed, records),
         "ExpostasCinco": str(core["values"]),
         "ExpostasCincoPct": percent(core["values"], ids["identities"]),
@@ -96,7 +96,6 @@ def macros(r: dict) -> str:
         "ProximosRelaxados": str(sum((p["a"], p["b"]) in near for p in loose)),
         "PerdaCinco": str(verdict_counts(t["candidate"])[0] - verdict_counts(t["core_removed"])[0]),
         "Fundidas": str(t["ip_24"]["premises"]["merged"]),
-        "RegistrosIngles": f"{records:,}", "IdentidadesIngles": f"{ids['identities']:,}",
     }
     for name, suffix in (("candidate", "Base"), ("token_family", "Fonte"), ("ip_24", "Rede"),
                          ("core_removed", "Cinco"), ("token_record", "Registro"),
@@ -127,7 +126,7 @@ def matrix(r: dict) -> str:
         shared = "com" if pair["shared"] else "zero"
         cells.append(f"\\node[{shared}] at ({low},{-high}) {{{pair['shared']}}};\n")
         gap = pair["gap_days"]
-        style, label = (("sem", "s/h") if gap is None else ("perto", "<1") if gap <= ONE_DAY
+        style, label = (("sem", "n/t") if gap is None else ("perto", "<1") if gap <= ONE_DAY
                         else ("longe", f"{gap:.0f}"))
         cells.append(f"\\node[{style}] at ({high},{-low}) {{{label}}};\n")
     return "".join(cells)
@@ -146,19 +145,11 @@ def bars(r: dict) -> str:
     return "".join(lines)
 
 
-def exposure_rows(r: dict) -> str:
-    return "".join(
-        f"{label} & {integer(t['readable']['values'])} & {integer(t['readable']['records'])} & "
-        f"{integer(t['links']['recurring_within'])} & {t['links']['recurring_across']} & "
-        f"{t['directories']} \\\\\n"
-        for label, t in ((TREATMENT[n], r["treatments"][n]) for n in TREATMENT))
-
-
 def challenge_rows(r: dict) -> str:
     def cell(treatment: str, challenge: str) -> str:
         verdict, size = r["treatments"][treatment]["outcomes"][challenge]
-        return {"unique": r"\textbf{única}", "ambiguous": f"entre {integer(size)}",
-                "contradicted": "sem"}[verdict]
+        return {"unique": r"\textbf{unique}", "ambiguous": f"among {integer(size)}",
+                "contradicted": "none"}[verdict]
     return "".join(f"{label} & " + " & ".join(cell(t, c) for t in SHOWN) + " \\\\\n"
                    for c, label in IDENTITY_CHALLENGES.items())
 
@@ -167,8 +158,7 @@ def main() -> None:
     report = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
     OUTPUT.mkdir(parents=True, exist_ok=True)
     for name, body in {"numeros": macros, "tabela-fontes": source_rows, "matriz": matrix,
-                       "barras": bars, "tabela-exposicao": exposure_rows,
-                       "tabela-desafios": challenge_rows}.items():
+                       "barras": bars, "tabela-desafios": challenge_rows}.items():
         (OUTPUT / f"{name}.tex").write_text(body(report), encoding="utf-8")
 
 

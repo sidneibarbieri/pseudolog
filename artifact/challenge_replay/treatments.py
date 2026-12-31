@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import ipaddress
 import re
 from collections import defaultdict
 from dataclasses import dataclass
@@ -44,6 +45,15 @@ def _network24(value: str, family: str, index: int) -> str:
     return "rede_" + value.rsplit(".", 1)[0] if is_ipv4(value) else value
 
 
+@lru_cache(maxsize=None)
+def prefix_preserving(value: str, scope: str, key: bytes = b"") -> str:
+    """Xu et al. (2002): bit i is flipped by a keyed function of the bits before it."""
+    bits = f"{int(ipaddress.ip_address(value)):032b}"
+    flips = (hmac.new(key + scope.encode(), b"p" + bits[:i].encode(), hashlib.sha256).digest()[0] & 1
+             for i in range(32))
+    return str(ipaddress.ip_address(int("".join(str(int(b) ^ f) for b, f in zip(bits, flips)), 2)))
+
+
 TREATMENTS = (
     Treatment("candidate", (), False, None),
     Treatment("core_removed", CORE_FIELDS, False, lambda v, f, i: REDACTED),
@@ -52,6 +62,10 @@ TREATMENTS = (
     Treatment("token_record", IDENTITY_FIELDS, True, lambda v, f, i: token(v, f"{f}/{i}")),
     Treatment("token_family", IDENTITY_FIELDS, True, lambda v, f, i: token(v, f)),
     Treatment("token_global", IDENTITY_FIELDS, True, lambda v, f, i: token(v, "release")),
+    Treatment("prefix", IDENTITY_FIELDS, True,
+              lambda v, f, i: prefix_preserving(v, f) if is_ipv4(v) else token(v, f)),
+    Treatment("ip_24_token", IDENTITY_FIELDS, True,
+              lambda v, f, i: _network24(v, f, i) if is_ipv4(v) else token(v, f)),
 )
 
 

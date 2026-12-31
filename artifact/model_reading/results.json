@@ -1,5 +1,37 @@
 {
  "items": 112,
+ "form_sizes": {
+  "top": 28,
+  "distinct": 28,
+  "follow": 28,
+  "last": 28
+ },
+ "reference": {
+  "top": {
+   "original": 28,
+   "marker": 28,
+   "opaque": 28,
+   "per_record": 0
+  },
+  "distinct": {
+   "original": 28,
+   "marker": 28,
+   "opaque": 28,
+   "per_record": 8
+  },
+  "follow": {
+   "original": 28,
+   "marker": 28,
+   "opaque": 28,
+   "per_record": 0
+  },
+  "last": {
+   "original": 28,
+   "marker": 28,
+   "opaque": 28,
+   "per_record": 28
+  }
+ },
  "exposure": {
   "original": {
    "prompts": 112,

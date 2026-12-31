@@ -23,6 +23,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "challenge_replay"), str(HERE.parent / "stress")]
+from address_labels import add_labels  # noqa: E402
 from exposure import USER_DIRECTORY, names_a_person  # noqa: E402
 from prepared import apply_prepared, canonical, prepared  # noqa: E402
 from telemetry import IDENTITY_FIELDS, Corpus, Record, address_matches, text  # noqa: E402
@@ -122,12 +123,14 @@ def missing_fields(corpus: Corpus, fields: tuple[str, ...]) -> list[str]:
 
 
 def treat(corpus: Corpus, scope: str, key: bytes,
-          fields: tuple[str, ...]) -> tuple[Corpus, dict[str, list[str]]]:
+          fields: tuple[str, ...], labels: bool = False) -> tuple[Corpus, dict[str, list[str]]]:
     """Treated records and the private map from each replacement to what it stands for."""
     result = (apply_prepared(corpus, treatment=prepared(key, fields)) if scope == NORMALIZED
               else apply(treatment(scope, key, fields), corpus))
     treated = {source: [_keep_types(old, new) for old, new in zip(corpus[source], records)]
                for source, records in result.corpus.items()}
+    if labels:
+        treated = add_labels(corpus, treated, key, fields)
     originals: dict[str, set[str]] = {}
     for by_token in result.origins.values():
         for replacement, values in by_token.items():
@@ -226,7 +229,7 @@ def command_treat(args: argparse.Namespace) -> int:
     corpus = load(args.logs)
     if without := missing_fields(corpus, fields):
         raise ValueError(f"no identity field in {without}; pass the right list with --fields")
-    treated, private_map = treat(corpus, args.scope, read_key(args.key), fields)
+    treated, private_map = treat(corpus, args.scope, read_key(args.key), fields, args.labels)
     args.out.mkdir(parents=True)
     write_private(args.map, json.dumps(private_map, ensure_ascii=False, indent=1) + "\n")
     for source, records in treated.items():
@@ -288,6 +291,8 @@ def parser() -> argparse.ArgumentParser:
     treating.add_argument("--map", type=Path, required=True, help="new private file")
     treating.add_argument("--scope", choices=(*SCOPES, NORMALIZED), default="source")
     treating.add_argument("--fields", type=Path, help="JSON list of the fields that name someone")
+    treating.add_argument("--labels", action="store_true",
+                          help="add a network code and yes/no for internal beside each address")
     treating.set_defaults(run=command_treat)
     checking = commands.add_parser("check", help="refuse treated records that still show identities")
     checking.add_argument("treated", type=Path)

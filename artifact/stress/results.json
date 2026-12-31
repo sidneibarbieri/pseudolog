@@ -1,4 +1,726 @@
 {
+ "families": {
+  "candidate": {
+   "network": {
+    "questions": 272,
+    "kept": 272,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 75,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 35,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 31,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 15,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 580,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 422,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "core_removed": {
+   "network": {
+    "questions": 272,
+    "kept": 52,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     0.0,
+     0.4762
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 14,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.9333
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 0,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 10,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.9375
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 36,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     0.0158,
+     0.1129
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 15,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     0.0024,
+     0.0818
+    ]
+   }
+  },
+  "all_removed": {
+   "network": {
+    "questions": 272,
+    "kept": 0,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 0,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 0,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 0,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 0,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "ip_24": {
+   "network": {
+    "questions": 272,
+    "kept": 272,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 75,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 35,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 18,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.1875,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 6,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.1562,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 319,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     0.424,
+     0.68
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 172,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     0.2614,
+     0.5677
+    ]
+   }
+  },
+  "token_record": {
+   "network": {
+    "questions": 272,
+    "kept": 0,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 0,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 0,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 306,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     0.4296,
+     0.6507
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 0,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "token_family": {
+   "network": {
+    "questions": 272,
+    "kept": 0,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 20,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.3,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 14,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.625,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 580,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 422,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "token_global": {
+   "network": {
+    "questions": 272,
+    "kept": 0,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 20,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.3,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 14,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.625,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 580,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 422,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "prefix": {
+   "network": {
+    "questions": 272,
+    "kept": 272,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 20,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.3,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 14,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.625,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 580,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 422,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "ip_24_token": {
+   "network": {
+    "questions": 272,
+    "kept": 272,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 75,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 7,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.087,
+     0.5714
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 5,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.125,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 319,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     0.424,
+     0.68
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 172,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     0.2614,
+     0.5677
+    ]
+   }
+  },
+  "token_prepared": {
+   "network": {
+    "questions": 272,
+    "kept": 0,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 0,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 27,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.5,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 13,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.625,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 398,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     0.5373,
+     0.8474
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 250,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     0.4228,
+     0.7838
+    ]
+   }
+  }
+ },
  "queries": {
   "candidate": {
    "queries": 3325,
@@ -637,6 +1359,188 @@
     ]
    }
   },
+  "prefix": {
+   "queries": 3325,
+   "kept": 3325,
+   "groups": 22,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "by_family": {
+    "firewall": [
+     248,
+     248
+    ],
+    "directory": [
+     346,
+     346
+    ],
+    "waf": [
+     65,
+     65
+    ],
+    "edr": [
+     1044,
+     1044
+    ],
+    "ips": [
+     629,
+     629
+    ],
+    "utm": [
+     800,
+     800
+    ],
+    "linux": [
+     193,
+     193
+    ]
+   },
+   "by_operation": {
+    "distinct": [
+     644,
+     644
+    ],
+    "count": [
+     644,
+     644
+    ],
+    "top": [
+     644,
+     644
+    ],
+    "once": [
+     489,
+     489
+    ],
+    "first": [
+     454,
+     454
+    ],
+    "last": [
+     450,
+     450
+    ]
+   },
+   "interval_by_operation": {
+    "distinct": [
+     1.0,
+     1.0
+    ],
+    "count": [
+     1.0,
+     1.0
+    ],
+    "top": [
+     1.0,
+     1.0
+    ],
+    "once": [
+     1.0,
+     1.0
+    ],
+    "first": [
+     1.0,
+     1.0
+    ],
+    "last": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "ip_24_token": {
+   "queries": 3325,
+   "kept": 1507,
+   "groups": 22,
+   "interval": [
+    0.2558,
+    0.6747
+   ],
+   "by_family": {
+    "firewall": [
+     11,
+     248
+    ],
+    "directory": [
+     228,
+     346
+    ],
+    "waf": [
+     0,
+     65
+    ],
+    "edr": [
+     673,
+     1044
+    ],
+    "ips": [
+     208,
+     629
+    ],
+    "utm": [
+     259,
+     800
+    ],
+    "linux": [
+     128,
+     193
+    ]
+   },
+   "by_operation": {
+    "distinct": [
+     233,
+     644
+    ],
+    "count": [
+     270,
+     644
+    ],
+    "top": [
+     291,
+     644
+    ],
+    "once": [
+     185,
+     489
+    ],
+    "first": [
+     269,
+     454
+    ],
+    "last": [
+     259,
+     450
+    ]
+   },
+   "interval_by_operation": {
+    "distinct": [
+     0.1396,
+     0.6204
+    ],
+    "count": [
+     0.2209,
+     0.6438
+    ],
+    "top": [
+     0.2575,
+     0.6693
+    ],
+    "once": [
+     0.1633,
+     0.6516
+    ],
+    "first": [
+     0.3411,
+     0.8254
+    ],
+    "last": [
+     0.3654,
+     0.81
+    ]
+   }
+  },
   "token_prepared": {
    "queries": 3325,
    "kept": 3076,
@@ -826,37 +1730,537 @@
   "source_identities": 4955,
   "exact": {
    "token_family": {
-    "identities": 0.0416,
-    "occurrences": 0.5431
+    "identities": 0.0565,
+    "occurrences": 0.6689,
+    "interval": {
+     "identities": [
+      0.0351,
+      0.1287
+     ],
+     "occurrences": [
+      0.5215,
+      0.8207
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.0187,
+      "occurrences": 0.7969
+     },
+     "directory": {
+      "identities": 0.0986,
+      "occurrences": 0.6233
+     },
+     "waf": {
+      "identities": 0.0503,
+      "occurrences": 0.5169
+     },
+     "edr": {
+      "identities": 0.0436,
+      "occurrences": 0.4298
+     },
+     "ips": {
+      "identities": 0.2181,
+      "occurrences": 0.6067
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 0.0483,
+      "occurrences": 0.5017
+     },
+     "linux": {
+      "identities": 0.9412,
+      "occurrences": 0.996
+     }
+    }
    },
    "token_global": {
-    "identities": 0.0476,
-    "occurrences": 0.5473
+    "identities": 0.0624,
+    "occurrences": 0.6724,
+    "interval": {
+     "identities": [
+      0.0373,
+      0.1458
+     ],
+     "occurrences": [
+      0.5276,
+      0.8235
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.0187,
+      "occurrences": 0.7969
+     },
+     "directory": {
+      "identities": 0.1122,
+      "occurrences": 0.6276
+     },
+     "waf": {
+      "identities": 0.0838,
+      "occurrences": 0.5337
+     },
+     "edr": {
+      "identities": 0.0436,
+      "occurrences": 0.4298
+     },
+     "ips": {
+      "identities": 0.2447,
+      "occurrences": 0.6265
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 0.0528,
+      "occurrences": 0.5069
+     },
+     "linux": {
+      "identities": 0.9412,
+      "occurrences": 0.996
+     }
+    }
+   },
+   "prefix": {
+    "identities": 0.4866,
+    "occurrences": 0.8792,
+    "interval": {
+     "identities": [
+      0.1784,
+      0.74
+     ],
+     "occurrences": [
+      0.8031,
+      0.929
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.1176,
+      "occurrences": 0.8817
+     },
+     "directory": {
+      "identities": 0.1769,
+      "occurrences": 0.6633
+     },
+     "waf": {
+      "identities": 0.8324,
+      "occurrences": 0.9139
+     },
+     "edr": {
+      "identities": 0.4205,
+      "occurrences": 0.6701
+     },
+     "ips": {
+      "identities": 0.7713,
+      "occurrences": 0.9443
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 0.737,
+      "occurrences": 0.8955
+     },
+     "linux": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
    },
    "ip_24": {
     "identities": 0.446,
-    "occurrences": 0.6848
+    "occurrences": 0.6848,
+    "interval": {
+     "identities": [
+      0.1352,
+      0.8248
+     ],
+     "occurrences": [
+      0.5762,
+      0.832
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.007,
+      "occurrences": 0.751
+     },
+     "directory": {
+      "identities": 0.9269,
+      "occurrences": 0.7851
+     },
+     "waf": {
+      "identities": 0.067,
+      "occurrences": 0.5238
+     },
+     "edr": {
+      "identities": 0.902,
+      "occurrences": 0.9322
+     },
+     "ips": {
+      "identities": 0.5904,
+      "occurrences": 0.45
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 0.4928,
+      "occurrences": 0.5499
+     },
+     "linux": {
+      "identities": 0.7647,
+      "occurrences": 0.9663
+     }
+    }
+   },
+   "ip_24_token": {
+    "identities": 0.246,
+    "occurrences": 0.6214,
+    "interval": {
+     "identities": [
+      0.0529,
+      0.3828
+     ],
+     "occurrences": [
+      0.476,
+      0.7784
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.007,
+      "occurrences": 0.751
+     },
+     "directory": {
+      "identities": 0.1207,
+      "occurrences": 0.4533
+     },
+     "waf": {
+      "identities": 0.067,
+      "occurrences": 0.5238
+     },
+     "edr": {
+      "identities": 0.4248,
+      "occurrences": 0.6479
+     },
+     "ips": {
+      "identities": 0.4309,
+      "occurrences": 0.4132
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 0.373,
+      "occurrences": 0.4691
+     },
+     "linux": {
+      "identities": 0.7647,
+      "occurrences": 0.9663
+     }
+    }
    },
    "token_record": {
-    "identities": 0.0016,
-    "occurrences": 0.0084
+    "identities": 0.0032,
+    "occurrences": 0.1128,
+    "interval": {
+     "identities": [
+      0.0017,
+      0.0115
+     ],
+     "occurrences": [
+      0.0057,
+      0.226
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.0016,
+      "occurrences": 0.2503
+     },
+     "directory": {
+      "identities": 0.0034,
+      "occurrences": 0.005
+     },
+     "waf": {
+      "identities": 0.0112,
+      "occurrences": 0.0084
+     },
+     "edr": {
+      "identities": 0.0044,
+      "occurrences": 0.0044
+     },
+     "ips": {
+      "identities": 0.0106,
+      "occurrences": 0.012
+     },
+     "files": {
+      "identities": 0.5,
+      "occurrences": 0.6447
+     },
+     "utm": {
+      "identities": 0.0009,
+      "occurrences": 0.0008
+     },
+     "linux": {
+      "identities": 0.1176,
+      "occurrences": 0.1289
+     }
+    }
    },
    "all_removed": {
-    "identities": 0.0016,
-    "occurrences": 0.0084
+    "identities": 0.0032,
+    "occurrences": 0.1128,
+    "interval": {
+     "identities": [
+      0.0017,
+      0.0115
+     ],
+     "occurrences": [
+      0.0057,
+      0.226
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.0016,
+      "occurrences": 0.2503
+     },
+     "directory": {
+      "identities": 0.0034,
+      "occurrences": 0.005
+     },
+     "waf": {
+      "identities": 0.0112,
+      "occurrences": 0.0084
+     },
+     "edr": {
+      "identities": 0.0044,
+      "occurrences": 0.0044
+     },
+     "ips": {
+      "identities": 0.0106,
+      "occurrences": 0.012
+     },
+     "files": {
+      "identities": 0.5,
+      "occurrences": 0.6447
+     },
+     "utm": {
+      "identities": 0.0009,
+      "occurrences": 0.0008
+     },
+     "linux": {
+      "identities": 0.1176,
+      "occurrences": 0.1289
+     }
+    }
    },
    "core_removed": {
-    "identities": 0.1233,
-    "occurrences": 0.3263
+    "identities": 0.1241,
+    "occurrences": 0.3372,
+    "interval": {
+     "identities": [
+      0.0312,
+      0.3208
+     ],
+     "occurrences": [
+      0.1675,
+      0.5258
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 0.0023,
+      "occurrences": 0.5002
+     },
+     "directory": {
+      "identities": 0.0629,
+      "occurrences": 0.3117
+     },
+     "waf": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "edr": {
+      "identities": 0.0044,
+      "occurrences": 0.0044
+     },
+     "ips": {
+      "identities": 0.4574,
+      "occurrences": 0.4962
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 0.1337,
+      "occurrences": 0.1114
+     },
+     "linux": {
+      "identities": 0.2941,
+      "occurrences": 0.3768
+     }
+    }
    },
    "candidate": {
     "identities": 1.0,
-    "occurrences": 1.0
+    "occurrences": 1.0,
+    "interval": {
+     "identities": [
+      1.0,
+      1.0
+     ],
+     "occurrences": [
+      1.0,
+      1.0
+     ]
+    },
+    "by_source": {
+     "firewall": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "directory": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "waf": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "edr": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "ips": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "files": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "utm": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "linux": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
    }
   },
   "half": {
-   "identities": 0.0138,
-   "occurrences": 0.4041
+   "identities": 0.0176,
+   "occurrences": 0.5179
+  },
+  "curve": {
+   "10": {
+    "identities": 0.0092,
+    "occurrences": 0.4508,
+    "interval": {
+     "identities": [
+      0.0052,
+      0.0304
+     ],
+     "occurrences": [
+      0.2428,
+      0.6617
+     ]
+    }
+   },
+   "25": {
+    "identities": 0.0132,
+    "occurrences": 0.5086,
+    "interval": {
+     "identities": [
+      0.008,
+      0.0413
+     ],
+     "occurrences": [
+      0.2836,
+      0.7381
+     ]
+    }
+   },
+   "50": {
+    "identities": 0.0182,
+    "occurrences": 0.5472,
+    "interval": {
+     "identities": [
+      0.0113,
+      0.054
+     ],
+     "occurrences": [
+      0.3168,
+      0.7805
+     ]
+    }
+   },
+   "75": {
+    "identities": 0.0249,
+    "occurrences": 0.572,
+    "interval": {
+     "identities": [
+      0.0158,
+      0.0684
+     ],
+     "occurrences": [
+      0.3579,
+      0.7891
+     ]
+    }
+   },
+   "100": {
+    "identities": 0.0565,
+    "occurrences": 0.6689,
+    "interval": {
+     "identities": [
+      0.0351,
+      0.1287
+     ],
+     "occurrences": [
+      0.5215,
+      0.8207
+     ]
+    }
+   }
+  }
+ },
+ "short_values": {
+  "short_names": 8,
+  "seen": 4,
+  "not_system_words": 0,
+  "records_naming_an_account": 273,
+  "by_word": {
+   "root": {
+    "records": 4828,
+    "account": 271
+   },
+   "user": {
+    "records": 118,
+    "account": 2
+   },
+   "/": {
+    "records": 532,
+    "account": 0
+   },
+   "nt": {
+    "records": 100,
+    "account": 0
+   }
   }
  },
  "trivial": {

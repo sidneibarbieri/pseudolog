@@ -44,7 +44,8 @@ def test_losses_are_counted_against_the_same_item(answers):
     assert result["correct"]["opaque"] == len(ITEMS) - 4
     versus = result["versus_original"]["opaque"]
     assert (versus["gained"], versus["lost"]) == (0, 4) and versus["interval"][1] < 0
-    report = {"items": len(ITEMS), "models": dict.fromkeys(analyse.MODELS, result)}
+    reference = {f: dict.fromkeys(CONDITIONS, 4) for f in ("top", "distinct", "follow", "last")}
+    report = {"items": len(ITEMS), "reference": reference, "models": dict.fromkeys(analyse.MODELS, result)}
     assert rows(report).count("$-$25 [") == 2 and r"\nCertasQwenOpaco}{12}" in macros(report)
 
 
@@ -72,3 +73,13 @@ def test_records_go_straight_to_the_local_model(monkeypatch):
 def test_each_model_version_has_its_own_answers():
     from ask import answers_file
     assert answers_file("demo:1") != answers_file("demo:2")
+
+
+def test_the_rule_answers_every_item_on_the_input_and_with_stable_replacements():
+    for item in ITEMS.values():
+        assert all(analyse.reference(item, c) for c in ("original", "marker", "opaque"))
+
+
+def test_a_new_replacement_per_record_only_keeps_the_last_value():
+    kept = {item.form for item in ITEMS.values() if analyse.reference(item, "per_record")}
+    assert kept == {"last"}

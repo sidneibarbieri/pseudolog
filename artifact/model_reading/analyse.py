@@ -4,13 +4,14 @@ from __future__ import annotations
 import json
 import random
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from math import comb
 from pathlib import Path
 
 from ask import TELEMETRY, answers_file
 from items import CONDITIONS, FORMS, HERE, Item, Prompt, build_items, render
 from telemetry import all_identities, load_corpus, text
+from treatments import TREATMENTS, apply
 
 MODELS = ("mistral-small3.2:latest", "qwen3.6:latest")
 RESAMPLES = 10_000
@@ -42,6 +43,36 @@ def is_miscopied(item: Item, prompt: Prompt, answer: str) -> bool:
         return False
     present = {text(record, field) for record in item.records for field in record}
     return prompt.restore.get(answer, answer) not in present
+
+
+def solve(item: Item, records: list) -> str | None:
+    """Answer the question by rule, reading only the records given; None when there is a tie."""
+    values = [text(record, item.field) for record in records]
+    if item.form == "distinct":
+        return str(len(set(values)))
+    if item.form == "follow":
+        return str(values.count(values[int(re.search(r"registro (\d+)\?", item.question)[1]) - 1]))
+    if item.form == "last":
+        event = re.search(r'cujo "Event Name" é "(.*)"\?$', item.question, re.S)[1]
+        return values[max(i for i, r in enumerate(records) if text(r, "Event Name") == event)]
+    ranked = Counter(values).most_common(2)
+    return None if len(ranked) == 2 and ranked[0][1] == ranked[1][1] else ranked[0][0]
+
+
+def reference(item: Item, condition: str) -> bool:
+    """Whether the rule still finds the answer after the treatment: what no reader can recover."""
+    if condition == "original":
+        return solve(item, list(item.records)) == item.answer
+    name = "token_record" if condition == "per_record" else "token_family"
+    treated = apply(next(t for t in TREATMENTS if t.name == name), {item.family: list(item.records)})
+    found = solve(item, treated.corpus[item.family])
+    origins = treated.origins[item.family]
+    return (next(iter(origins[found])) if found in origins else found) == item.answer
+
+
+def by_form(items: dict[str, Item], right: dict[tuple[str, str], bool]) -> dict[str, dict]:
+    return {f: {c: sum(right[i, c] for i, item in items.items() if item.form == f)
+                for c in CONDITIONS} for f in FORMS}
 
 
 def sign_test(wins: int, losses: int) -> float:
@@ -81,8 +112,7 @@ def summarize(model: str, items: dict[str, Item], prompts: dict) -> dict:
     tokens = {(row["item"], row["condition"]): row["tokens"] for row in rows}
     return {
         "correct": {c: sum(correct[i, c] for i in items) for c in CONDITIONS},
-        "by_form": {f: {c: sum(correct[i, c] for i, item in items.items() if item.form == f)
-                        for c in CONDITIONS} for f in FORMS},
+        "by_form": by_form(items, correct),
         "miscopied": {c: sum(miscopied[i, c] for i in items) for c in CONDITIONS},
         "abstained": {c: sum(is_abstention(replies[i, c]) for i in items) for c in CONDITIONS},
         "tokens": {c: sum(tokens[i, c] for i in items) for c in CONDITIONS},
@@ -108,7 +138,9 @@ def main() -> None:
     items = {item.id: item for item in build_items(corpus)}
     prompts = {(name, c): render(item, c) for name, item in items.items() for c in CONDITIONS}
     originals = set().union(*(all_identities(r) for records in corpus.values() for r in records))
-    report = {"items": len(items), "exposure": exposure(prompts, originals),
+    rule = {(i, c): reference(item, c) for i, item in items.items() for c in CONDITIONS}
+    report = {"items": len(items), "form_sizes": dict(Counter(i.form for i in items.values())),
+              "reference": by_form(items, rule), "exposure": exposure(prompts, originals),
               "models": {m: summarize(m, items, prompts) for m in MODELS
                          if answers_file(m).exists()}}
     (HERE / "results.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")

@@ -32,7 +32,7 @@ def main() -> None:
               "other_by_rule": {rule: records([f for f in rest if f.rule == rule])
                                 for rule in sorted(Counter(f.rule for f in rest))}}
     OUTPUT.write_text(json.dumps(report, indent=1) + "\n", "utf-8")
-    MACROS.write_text("".join(f"\\newcommand{{\\{name}}}{{{f'{count:,}'.replace(',', '.')}}}\n"
+    MACROS.write_text("".join(f"\\newcommand{{\\{name}}}{{{count:,}}}\n"
                               for name, count in (("nRecusados", report["other_records"]),
                                                   ("nCurtos", report["short_records"]))), "utf-8")
     print(json.dumps(report, indent=1))

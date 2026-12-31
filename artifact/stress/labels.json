@@ -1,0 +1,610 @@
+{
+ "adversary": {
+  "none": {
+   "identities": 0.0565,
+   "occurrences": 0.6689,
+   "interval": {
+    "identities": [
+     0.0351,
+     0.1287
+    ],
+    "occurrences": [
+     0.5215,
+     0.8207
+    ]
+   },
+   "by_source": {
+    "firewall": {
+     "identities": 0.0187,
+     "occurrences": 0.7969
+    },
+    "directory": {
+     "identities": 0.0986,
+     "occurrences": 0.6233
+    },
+    "waf": {
+     "identities": 0.0503,
+     "occurrences": 0.5169
+    },
+    "edr": {
+     "identities": 0.0436,
+     "occurrences": 0.4298
+    },
+    "ips": {
+     "identities": 0.2181,
+     "occurrences": 0.6067
+    },
+    "files": {
+     "identities": 1.0,
+     "occurrences": 1.0
+    },
+    "utm": {
+     "identities": 0.0483,
+     "occurrences": 0.5017
+    },
+    "linux": {
+     "identities": 0.9412,
+     "occurrences": 0.996
+    }
+   }
+  },
+  "internal": {
+   "identities": 0.0658,
+   "occurrences": 0.6829,
+   "interval": {
+    "identities": [
+     0.0388,
+     0.1469
+    ],
+    "occurrences": [
+     0.5484,
+     0.8249
+    ]
+   },
+   "by_source": {
+    "firewall": {
+     "identities": 0.0187,
+     "occurrences": 0.7969
+    },
+    "directory": {
+     "identities": 0.0986,
+     "occurrences": 0.6233
+    },
+    "waf": {
+     "identities": 0.067,
+     "occurrences": 0.5253
+    },
+    "edr": {
+     "identities": 0.0458,
+     "occurrences": 0.4306
+    },
+    "ips": {
+     "identities": 0.2819,
+     "occurrences": 0.6523
+    },
+    "files": {
+     "identities": 1.0,
+     "occurrences": 1.0
+    },
+    "utm": {
+     "identities": 0.0617,
+     "occurrences": 0.5334
+    },
+    "linux": {
+     "identities": 0.9412,
+     "occurrences": 0.996
+    }
+   }
+  },
+  "network": {
+   "identities": 0.1699,
+   "occurrences": 0.7553,
+   "interval": {
+    "identities": [
+     0.0606,
+     0.2587
+    ],
+    "occurrences": [
+     0.6777,
+     0.8417
+    ]
+   },
+   "by_source": {
+    "firewall": {
+     "identities": 0.0249,
+     "occurrences": 0.7981
+    },
+    "directory": {
+     "identities": 0.1395,
+     "occurrences": 0.656
+    },
+    "waf": {
+     "identities": 0.1676,
+     "occurrences": 0.5749
+    },
+    "edr": {
+     "identities": 0.0959,
+     "occurrences": 0.4695
+    },
+    "ips": {
+     "identities": 0.4149,
+     "occurrences": 0.7631
+    },
+    "files": {
+     "identities": 1.0,
+     "occurrences": 1.0
+    },
+    "utm": {
+     "identities": 0.2487,
+     "occurrences": 0.7027
+    },
+    "linux": {
+     "identities": 0.9412,
+     "occurrences": 0.996
+    }
+   }
+  },
+  "both": {
+   "identities": 0.1746,
+   "occurrences": 0.7579,
+   "interval": {
+    "identities": [
+     0.0613,
+     0.2677
+    ],
+    "occurrences": [
+     0.6817,
+     0.8438
+    ]
+   },
+   "by_source": {
+    "firewall": {
+     "identities": 0.0249,
+     "occurrences": 0.7981
+    },
+    "directory": {
+     "identities": 0.1395,
+     "occurrences": 0.656
+    },
+    "waf": {
+     "identities": 0.1676,
+     "occurrences": 0.5749
+    },
+    "edr": {
+     "identities": 0.098,
+     "occurrences": 0.4704
+    },
+    "ips": {
+     "identities": 0.4415,
+     "occurrences": 0.7815
+    },
+    "files": {
+     "identities": 1.0,
+     "occurrences": 1.0
+    },
+    "utm": {
+     "identities": 0.2563,
+     "occurrences": 0.7072
+    },
+    "linux": {
+     "identities": 0.9412,
+     "occurrences": 0.996
+    }
+   }
+  },
+  "fields": {
+   "identities": 0.0761,
+   "occurrences": 0.6963,
+   "interval": {
+    "identities": [
+     0.0416,
+     0.1874
+    ],
+    "occurrences": [
+     0.5593,
+     0.8492
+    ]
+   },
+   "by_source": {
+    "firewall": {
+     "identities": 0.0187,
+     "occurrences": 0.7969
+    },
+    "directory": {
+     "identities": 0.1769,
+     "occurrences": 0.8099
+    },
+    "waf": {
+     "identities": 0.067,
+     "occurrences": 0.5253
+    },
+    "edr": {
+     "identities": 0.0436,
+     "occurrences": 0.4298
+    },
+    "ips": {
+     "identities": 0.3191,
+     "occurrences": 0.6725
+    },
+    "files": {
+     "identities": 1.0,
+     "occurrences": 1.0
+    },
+    "utm": {
+     "identities": 0.0613,
+     "occurrences": 0.5292
+    },
+    "linux": {
+     "identities": 0.9412,
+     "occurrences": 0.996
+    }
+   }
+  }
+ },
+ "differences": {
+  "prefix - token_family": {
+   "occurrences": 0.2103,
+   "interval": [
+    0.0719,
+    0.3576
+   ]
+  },
+  "labels - token_family": {
+   "occurrences": 0.089,
+   "interval": [
+    0.006,
+    0.1804
+   ]
+  },
+  "prefix - labels": {
+   "occurrences": 0.1213,
+   "interval": [
+    0.0503,
+    0.1793
+   ]
+  },
+  "token_family - ip_24_token": {
+   "occurrences": 0.0475,
+   "interval": [
+    0.013,
+    0.1
+   ]
+  }
+ },
+ "release": {
+  "outcomes": {
+   "linux-1": [
+    "unique",
+    1
+   ],
+   "linux-2": [
+    "contradicted",
+    1
+   ],
+   "linux-3": [
+    "unique",
+    1
+   ],
+   "linux-4": [
+    "unique",
+    1
+   ],
+   "ad-1": [
+    "unique",
+    1
+   ],
+   "ad-2": [
+    "unique",
+    1
+   ],
+   "ad-3": [
+    "unique",
+    1
+   ],
+   "ad-4": [
+    "unique",
+    1
+   ],
+   "ad-5": [
+    "unique",
+    1
+   ],
+   "ad-6": [
+    "unique",
+    1
+   ],
+   "ad-7": [
+    "ambiguous",
+    2
+   ],
+   "waf-1": [
+    "unique",
+    1
+   ],
+   "waf-2": [
+    "unique",
+    1
+   ],
+   "waf-3": [
+    "unique",
+    1
+   ],
+   "waf-4": [
+    "ambiguous",
+    8
+   ],
+   "waf-5": [
+    "ambiguous",
+    28
+   ],
+   "utm-1": [
+    "ambiguous",
+    14
+   ],
+   "utm-2": [
+    "ambiguous",
+    4
+   ],
+   "utm-3": [
+    "ambiguous",
+    2
+   ],
+   "utm-4": [
+    "unique",
+    1
+   ],
+   "utm-5": [
+    "ambiguous",
+    14
+   ],
+   "ips-1": [
+    "ambiguous",
+    6
+   ],
+   "ips-2": [
+    "ambiguous",
+    4
+   ],
+   "ips-3": [
+    "unique",
+    1
+   ],
+   "ips-4": [
+    "ambiguous",
+    27
+   ],
+   "ips-5": [
+    "contradicted",
+    2
+   ],
+   "edr-1": [
+    "unique",
+    1
+   ],
+   "edr-2": [
+    "unique",
+    1
+   ],
+   "edr-3": [
+    "unique",
+    1
+   ],
+   "edr-4": [
+    "unique",
+    1
+   ],
+   "edr-5": [
+    "unique",
+    1
+   ],
+   "files-1": [
+    "unique",
+    1
+   ],
+   "files-2": [
+    "unique",
+    1
+   ],
+   "files-3": [
+    "unique",
+    1
+   ],
+   "files-4": [
+    "ambiguous",
+    2
+   ],
+   "files-5": [
+    "ambiguous",
+    37
+   ],
+   "intro-1": [
+    "unique",
+    1
+   ],
+   "intro-2": [
+    "unique",
+    1
+   ],
+   "intro-3": [
+    "contradicted",
+    1
+   ],
+   "intro-4": [
+    "unique",
+    1
+   ]
+  },
+  "queries": {
+   "queries": 3325,
+   "kept": 3325,
+   "groups": 22,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "by_family": {
+    "firewall": [
+     248,
+     248
+    ],
+    "directory": [
+     346,
+     346
+    ],
+    "waf": [
+     65,
+     65
+    ],
+    "edr": [
+     1044,
+     1044
+    ],
+    "ips": [
+     629,
+     629
+    ],
+    "utm": [
+     800,
+     800
+    ],
+    "linux": [
+     193,
+     193
+    ]
+   },
+   "by_operation": {
+    "distinct": [
+     644,
+     644
+    ],
+    "count": [
+     644,
+     644
+    ],
+    "top": [
+     644,
+     644
+    ],
+    "once": [
+     489,
+     489
+    ],
+    "first": [
+     454,
+     454
+    ],
+    "last": [
+     450,
+     450
+    ]
+   },
+   "interval_by_operation": {
+    "distinct": [
+     1.0,
+     1.0
+    ],
+    "count": [
+     1.0,
+     1.0
+    ],
+    "top": [
+     1.0,
+     1.0
+    ],
+    "once": [
+     1.0,
+     1.0
+    ],
+    "first": [
+     1.0,
+     1.0
+    ],
+    "last": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "families": {
+   "network": {
+    "questions": 272,
+    "kept": 272,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 75,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 20,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.3,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 14,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.625,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 580,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 422,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "readable": {
+   "values": 0,
+   "records": 0
+  },
+  "directories": 12,
+  "links": {
+   "recurring_within": 2437,
+   "recurring_across": 0
+  }
+ }
+}

@@ -172,3 +172,18 @@ def test_check_knows_the_short_form_of_an_account(name):
     records = {"a": [{"Username": name, "Command": "ana"}]}
     treated, private_map = pseudolog.treat(records, pseudolog.NORMALIZED, bytes(32), IDENTITY_FIELDS)
     assert [f.value for f in pseudolog.check(treated, private_map)] == ["ana"]
+
+
+def test_labels_say_only_the_side_and_the_shared_network():
+    records = [{"Source IP": a} for a in ("10.0.0.1", "10.0.0.2", "192.0.2.1")] + [{"Source IP": "-"}]
+    treated, _ = pseudolog.treat({"a.json": records}, "source", KEY, IDENTITY_FIELDS, labels=True)
+    first, second, third, empty = treated["a.json"]
+    assert first["Source IP.network"] == second["Source IP.network"] != third["Source IP.network"]
+    assert (first["Source IP.internal"], third["Source IP.internal"]) == ("yes", "no")
+    assert empty == {"Source IP": "-"} and "10.0.0" not in json.dumps(treated)
+
+
+def test_labels_never_overwrite_a_field():
+    records = [{"Source IP": "192.0.2.1", "Source IP.network": "mine"}]
+    with pytest.raises(ValueError):
+        pseudolog.treat({"a.json": records}, "source", KEY, IDENTITY_FIELDS, labels=True)

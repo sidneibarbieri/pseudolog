@@ -1,0 +1,48 @@
+{
+ "trials": 200,
+ "false_alarms": 0,
+ "noticed": {
+  "merge": {
+   "challenges": 5,
+   "queries": 199,
+   "pivots": 153,
+   "exposure": 0,
+   "any": 199
+  },
+  "split": {
+   "challenges": 15,
+   "queries": 198,
+   "pivots": 156,
+   "exposure": 0,
+   "any": 199
+  },
+  "forget": {
+   "challenges": 0,
+   "queries": 0,
+   "pivots": 0,
+   "exposure": 200,
+   "any": 200
+  },
+  "forget_free_text": {
+   "challenges": 0,
+   "queries": 0,
+   "pivots": 0,
+   "exposure": 173,
+   "any": 173
+  },
+  "restore_wrong": {
+   "challenges": 1,
+   "queries": 180,
+   "pivots": 160,
+   "exposure": 0,
+   "any": 191
+  },
+  "alter_technical": {
+   "challenges": 4,
+   "queries": 99,
+   "pivots": 7,
+   "exposure": 0,
+   "any": 105
+  }
+ }
+}

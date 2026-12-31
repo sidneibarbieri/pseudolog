@@ -29,7 +29,7 @@ def measure_treatment(corpus: Corpus, treated: Treated, originals: set[str],
     return {"replay": tally(outcomes),
             "premises": premises(corpus, treated, challenges),
             "outcomes": {o.challenge: [o.verdict, o.candidates] for o in outcomes},
-            "readable": exposure.readable_identities(treated.corpus, originals),
+            "readable": exposure.readable_identities(treated, originals),
             "links": exposure.entity_links(treated),
             "directories": exposure.personal_directories(treated.corpus)}
 

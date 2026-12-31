@@ -1,0 +1,12 @@
+{
+ "plain_search": {
+  "identities": 0.055,
+  "occurrences": 0.636,
+  "miscounted": 9
+ },
+ "corrected": {
+  "identities": 0.0564,
+  "occurrences": 0.6688,
+  "miscounted": 9
+ }
+}
