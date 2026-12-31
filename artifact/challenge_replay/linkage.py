@@ -22,6 +22,13 @@ def capture_window(records: list[Record]) -> tuple[float, float] | None:
     return (min(times), max(times)) if times else None
 
 
+def relative_windows(corpus: Corpus) -> dict[str, list[float] | None]:
+    """Start and end of each capture in days after the first one, so that no date is published."""
+    windows = {family: capture_window(records) for family, records in corpus.items()}
+    origin = min(w[0] for w in windows.values() if w)
+    return {f: [round((t - origin) / 86400, 2) for t in w] if w else None for f, w in windows.items()}
+
+
 def gap_days(a: tuple[float, float] | None, b: tuple[float, float] | None) -> float | None:
     """Days between two capture windows; 0 when they overlap; None without timestamps."""
     if a is None or b is None:

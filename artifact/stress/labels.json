@@ -243,10 +243,10 @@
  },
  "differences": {
   "prefix - token_family": {
-   "occurrences": 0.2103,
+   "occurrences": 0.2104,
    "interval": [
-    0.0719,
-    0.3576
+    0.072,
+    0.3578
    ]
   },
   "labels - token_family": {
@@ -257,17 +257,31 @@
    ]
   },
   "prefix - labels": {
-   "occurrences": 0.1213,
+   "occurrences": 0.1214,
    "interval": [
-    0.0503,
-    0.1793
+    0.0504,
+    0.1794
    ]
   },
   "token_family - ip_24_token": {
-   "occurrences": 0.0475,
+   "occurrences": -0.0253,
    "interval": [
-    0.013,
-    0.1
+    -0.0937,
+    0.0374
+   ]
+  },
+  "labels - ip_24_token": {
+   "occurrences": 0.0637,
+   "interval": [
+    0.0174,
+    0.0993
+   ]
+  },
+  "token_family - all_removed": {
+   "occurrences": 0.3566,
+   "interval": [
+    0.2826,
+    0.4248
    ]
   }
  },

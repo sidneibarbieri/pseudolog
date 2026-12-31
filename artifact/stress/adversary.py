@@ -32,7 +32,7 @@ def _record_marks(corpus: Corpus) -> dict[str, list[set[str]]]:
 
 
 def expected(signature: dict[tuple[str, str], object], counts: Counts) -> dict:
-    """In a group of n identities that look alike, a random guess is right once on average."""
+    """No guess beats one identity per group that looks alike, nor the most frequent one in it."""
     parts = _by_source(signature, counts)
     return _share(list(parts.values())) | {
         "interval": _interval(list(parts.values())),
@@ -68,7 +68,7 @@ def _by_source(signature: dict[tuple[str, str], object], counts: Counts) -> dict
     for (family, value), seen in signature.items():
         groups[family, seen].append(counts[family][value])
     return {f: (sum(g == f for g, _ in groups), len(c),
-                sum(sum(g) / len(g) for (source, _), g in groups.items() if source == f),
+                sum(max(g) for (source, _), g in groups.items() if source == f),
                 sum(c.values())) for f, c in counts.items()}
 
 
@@ -79,17 +79,22 @@ def readable(treated: Corpus, counts: Counts) -> set[tuple[str, str]]:
 
 
 def _shape(addresses: Counter) -> dict[str, tuple]:
-    """What stays visible around an address when prefixes survive: who shares each prefix with it."""
-    bits = {v: f"{int(ipaddress.ip_address(v)):032b}" for v in addresses}
-    views: dict[str, list] = {v: [addresses[v]] for v in addresses}
-    for length in range(1, 32):
-        groups = defaultdict(list)
-        for v, b in bits.items():
-            groups[b[:length]].append(addresses[v])
-        seen = {prefix: tuple(sorted(found)) for prefix, found in groups.items()}
-        for v, b in bits.items():
-            views[v].append(seen[b[:length]])
-    return {v: tuple(view) for v, view in views.items()}
+    """The prefix tree as seen from each address: the sibling subtree at every level, with counts.
+
+    Two addresses get the same view exactly when some prefix-preserving map swaps them."""
+    names: dict[object, int] = {}
+    level = {int(ipaddress.ip_address(v)): names.setdefault((n,), len(names))
+             for v, n in addresses.items()}
+    views: dict[int, list] = {b: [n] for b, n in level.items()}
+    for depth in range(32):
+        siblings = {b >> depth: level.get((b >> depth) ^ 1) for b in views}
+        for b, view in views.items():
+            view.append(siblings[b >> depth])
+        halves = defaultdict(list)
+        for b, name in level.items():
+            halves[b >> 1].append(name)
+        level = {b: names.setdefault(("node", *sorted(h)), len(names)) for b, h in halves.items()}
+    return {str(ipaddress.ip_address(b)): tuple(view) for b, view in views.items()}
 
 
 def signatures(counts: Counts, exposed: set[tuple[str, str]] = frozenset()) -> dict[str, dict]:

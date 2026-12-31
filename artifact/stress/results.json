@@ -1826,22 +1826,22 @@
     }
    },
    "prefix": {
-    "identities": 0.4866,
-    "occurrences": 0.8792,
+    "identities": 0.4874,
+    "occurrences": 0.8793,
     "interval": {
      "identities": [
-      0.1784,
-      0.74
+      0.1789,
+      0.7413
      ],
      "occurrences": [
       0.8031,
-      0.929
+      0.9291
      ]
     },
     "by_source": {
      "firewall": {
-      "identities": 0.1176,
-      "occurrences": 0.8817
+      "identities": 0.1184,
+      "occurrences": 0.8819
      },
      "directory": {
       "identities": 0.1769,
@@ -1864,8 +1864,8 @@
       "occurrences": 1.0
      },
      "utm": {
-      "identities": 0.737,
-      "occurrences": 0.8955
+      "identities": 0.7384,
+      "occurrences": 0.8956
      },
      "linux": {
       "identities": 1.0,
@@ -1875,37 +1875,37 @@
    },
    "ip_24": {
     "identities": 0.446,
-    "occurrences": 0.6848,
+    "occurrences": 0.7576,
     "interval": {
      "identities": [
       0.1352,
       0.8248
      ],
      "occurrences": [
-      0.5762,
-      0.832
+      0.7034,
+      0.8862
      ]
     },
     "by_source": {
      "firewall": {
       "identities": 0.007,
-      "occurrences": 0.751
+      "occurrences": 0.7597
      },
      "directory": {
       "identities": 0.9269,
-      "occurrences": 0.7851
+      "occurrences": 0.8932
      },
      "waf": {
       "identities": 0.067,
-      "occurrences": 0.5238
+      "occurrences": 0.5328
      },
      "edr": {
       "identities": 0.902,
-      "occurrences": 0.9322
+      "occurrences": 0.9543
      },
      "ips": {
       "identities": 0.5904,
-      "occurrences": 0.45
+      "occurrences": 0.598
      },
      "files": {
       "identities": 1.0,
@@ -1913,47 +1913,47 @@
      },
      "utm": {
       "identities": 0.4928,
-      "occurrences": 0.5499
+      "occurrences": 0.692
      },
      "linux": {
       "identities": 0.7647,
-      "occurrences": 0.9663
+      "occurrences": 0.9865
      }
     }
    },
    "ip_24_token": {
     "identities": 0.246,
-    "occurrences": 0.6214,
+    "occurrences": 0.6942,
     "interval": {
      "identities": [
       0.0529,
       0.3828
      ],
      "occurrences": [
-      0.476,
-      0.7784
+      0.6015,
+      0.8076
      ]
     },
     "by_source": {
      "firewall": {
       "identities": 0.007,
-      "occurrences": 0.751
+      "occurrences": 0.7597
      },
      "directory": {
       "identities": 0.1207,
-      "occurrences": 0.4533
+      "occurrences": 0.5614
      },
      "waf": {
       "identities": 0.067,
-      "occurrences": 0.5238
+      "occurrences": 0.5328
      },
      "edr": {
       "identities": 0.4248,
-      "occurrences": 0.6479
+      "occurrences": 0.6701
      },
      "ips": {
       "identities": 0.4309,
-      "occurrences": 0.4132
+      "occurrences": 0.5612
      },
      "files": {
       "identities": 1.0,
@@ -1961,131 +1961,131 @@
      },
      "utm": {
       "identities": 0.373,
-      "occurrences": 0.4691
+      "occurrences": 0.6111
      },
      "linux": {
       "identities": 0.7647,
-      "occurrences": 0.9663
+      "occurrences": 0.9865
      }
     }
    },
    "token_record": {
     "identities": 0.0032,
-    "occurrences": 0.1128,
+    "occurrences": 0.3123,
     "interval": {
      "identities": [
       0.0017,
       0.0115
      ],
      "occurrences": [
-      0.0057,
-      0.226
+      0.1345,
+      0.4942
      ]
     },
     "by_source": {
      "firewall": {
       "identities": 0.0016,
-      "occurrences": 0.2503
+      "occurrences": 0.5002
      },
      "directory": {
       "identities": 0.0034,
-      "occurrences": 0.005
+      "occurrences": 0.1444
      },
      "waf": {
       "identities": 0.0112,
-      "occurrences": 0.0084
+      "occurrences": 0.4953
      },
      "edr": {
       "identities": 0.0044,
-      "occurrences": 0.0044
+      "occurrences": 0.3435
      },
      "ips": {
       "identities": 0.0106,
-      "occurrences": 0.012
+      "occurrences": 0.2015
      },
      "files": {
       "identities": 0.5,
-      "occurrences": 0.6447
+      "occurrences": 0.9358
      },
      "utm": {
       "identities": 0.0009,
-      "occurrences": 0.0008
+      "occurrences": 0.0961
      },
      "linux": {
       "identities": 0.1176,
-      "occurrences": 0.1289
+      "occurrences": 0.5075
      }
     }
    },
    "all_removed": {
     "identities": 0.0032,
-    "occurrences": 0.1128,
+    "occurrences": 0.3123,
     "interval": {
      "identities": [
       0.0017,
       0.0115
      ],
      "occurrences": [
-      0.0057,
-      0.226
+      0.1345,
+      0.4942
      ]
     },
     "by_source": {
      "firewall": {
       "identities": 0.0016,
-      "occurrences": 0.2503
+      "occurrences": 0.5002
      },
      "directory": {
       "identities": 0.0034,
-      "occurrences": 0.005
+      "occurrences": 0.1444
      },
      "waf": {
       "identities": 0.0112,
-      "occurrences": 0.0084
+      "occurrences": 0.4953
      },
      "edr": {
       "identities": 0.0044,
-      "occurrences": 0.0044
+      "occurrences": 0.3435
      },
      "ips": {
       "identities": 0.0106,
-      "occurrences": 0.012
+      "occurrences": 0.2015
      },
      "files": {
       "identities": 0.5,
-      "occurrences": 0.6447
+      "occurrences": 0.9358
      },
      "utm": {
       "identities": 0.0009,
-      "occurrences": 0.0008
+      "occurrences": 0.0961
      },
      "linux": {
       "identities": 0.1176,
-      "occurrences": 0.1289
+      "occurrences": 0.5075
      }
     }
    },
    "core_removed": {
     "identities": 0.1241,
-    "occurrences": 0.3372,
+    "occurrences": 0.5158,
     "interval": {
      "identities": [
       0.0312,
       0.3208
      ],
      "occurrences": [
-      0.1675,
-      0.5258
+      0.2743,
+      0.7488
      ]
     },
     "by_source": {
      "firewall": {
       "identities": 0.0023,
-      "occurrences": 0.5002
+      "occurrences": 0.7499
      },
      "directory": {
       "identities": 0.0629,
-      "occurrences": 0.3117
+      "occurrences": 0.4386
      },
      "waf": {
       "identities": 1.0,
@@ -2093,11 +2093,11 @@
      },
      "edr": {
       "identities": 0.0044,
-      "occurrences": 0.0044
+      "occurrences": 0.3435
      },
      "ips": {
       "identities": 0.4574,
-      "occurrences": 0.4962
+      "occurrences": 0.5713
      },
      "files": {
       "identities": 1.0,
@@ -2105,11 +2105,11 @@
      },
      "utm": {
       "identities": 0.1337,
-      "occurrences": 0.1114
+      "occurrences": 0.2032
      },
      "linux": {
       "identities": 0.2941,
-      "occurrences": 0.3768
+      "occurrences": 0.7625
      }
     }
    },

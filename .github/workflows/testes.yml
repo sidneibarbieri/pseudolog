@@ -23,6 +23,7 @@ jobs:
       - run: python -m pytest -q artifact/challenge_replay
       - run: python -m pytest -q artifact/stress
       - run: python -m pytest -q artifact/model_reading
+      - run: python -m pytest -q artifact/public_data
   lean:
     runs-on: ubuntu-latest
     steps:

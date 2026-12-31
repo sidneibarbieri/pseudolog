@@ -19,22 +19,6 @@ CONTENT = {
     "utm": "Certificates, tunnels, and blocks",
     "linux": "Commands, logins, and sessions",
 }
-TREATMENT = {
-    "candidate": "Input data", "token_global": "Pseudonym, single",
-    "token_family": "Pseudonym per source", "ip_24": "/24 network",
-    "core_removed": "Removal in 5 fields", "token_record": "Pseudonym per record",
-    "all_removed": "Full removal",
-}
-IDENTITY_CHALLENGES = {
-    "ad-2": "Account that listed directory groups", "ad-3": "Domain of that account",
-    "ad-4": "Domain controller queried", "ad-5": "Host that logged the last event",
-    "waf-1": "Source of the forged requests", "waf-3": "Number of targeted servers",
-    "intro-2": "Most frequent source in the WAF", "intro-1": "Most blocked source in the firewall",
-    "intro-4": "Source of the ransomware alert", "ips-4": "Source of a scan",
-    "ips-5": "Botnet control address", "intro-3": "Host with most critical events",
-    "linux-2": "Reverse shell destination",
-}
-SHOWN = ("token_family", "token_record", "ip_24", "core_removed", "all_removed")
 VERDICTS = ("unique", "ambiguous", "contradicted")
 ONE_DAY = 1.0
 
@@ -106,59 +90,26 @@ def macros(r: dict) -> str:
     return "".join(f"\\newcommand{{\\n{k}}}{{{v}}}\n" for k, v in values.items())
 
 
+def captured(window: list[float] | None) -> str:
+    if window is None:
+        return "---"
+    first, last = (f"{day:.0f}" for day in window)
+    return first if first == last else f"{first}--{last}"
+
+
 def source_rows(r: dict) -> str:
     return "".join(
-        f"{LABEL[f]} & {CONTENT[f]} & {integer(d['records'])} & {d['fields']} & "
-        f"{integer(r['time'][f]['distinct_times']) if r['time'][f]['with_time'] else '---'} & "
+        f"{LABEL[f]} & {CONTENT[f]} & {integer(d['records'])} & "
+        + "".join(f"{integer(r['kinds'][f].get(k, 0))} & " for k in ("internal", "external", "name"))
+        + f"{captured(r['windows'][f])} & "
         f"{r['challenges_per_family'][f]} \\\\\n" for f, d in r["families"].items())
-
-
-def matrix(r: dict) -> str:
-    names = list(LABEL)
-    cells = [f"\\node[rot] at ({i},0.75) {{{LABEL[f]}}};\n\\node[lin] at (-0.6,{-i}) {{{LABEL[f]}}};\n"
-             for i, f in enumerate(names)]
-    for i, family in enumerate(names):
-        control = r["split_control"][family]
-        share = round(100 * control["shared"] / control["smaller"])
-        cells.append(f"\\node[ctl] at ({i},{-i}) {{{share}\\%}};\n")
-    for pair in r["pairs"]:
-        low, high = sorted((names.index(pair["a"]), names.index(pair["b"])))
-        shared = "com" if pair["shared"] else "zero"
-        cells.append(f"\\node[{shared}] at ({low},{-high}) {{{pair['shared']}}};\n")
-        gap = pair["gap_days"]
-        style, label = (("sem", "n/t") if gap is None else ("perto", "<1") if gap <= ONE_DAY
-                        else ("longe", f"{gap:.0f}"))
-        cells.append(f"\\node[{style}] at ({high},{-low}) {{{label}}};\n")
-    return "".join(cells)
-
-
-def bars(r: dict) -> str:
-    lines = []
-    for row, (name, label) in enumerate(TREATMENT.items()):
-        left = 0
-        lines.append(f"\\node[rotulo] at (-0.6,{-row}) {{{label}}};\n")
-        for verdict, count in zip(VERDICTS, verdict_counts(r["treatments"][name])):
-            lines.append(f"\\filldraw[{verdict}] ({left},{-row - 0.32}) rectangle "
-                         f"({left + count},{-row + 0.32});\n"
-                         f"\\node[valor {verdict}] at ({left + count / 2},{-row}) {{{count}}};\n")
-            left += count
-    return "".join(lines)
-
-
-def challenge_rows(r: dict) -> str:
-    def cell(treatment: str, challenge: str) -> str:
-        verdict, size = r["treatments"][treatment]["outcomes"][challenge]
-        return {"unique": r"\textbf{unique}", "ambiguous": f"among {integer(size)}",
-                "contradicted": "none"}[verdict]
-    return "".join(f"{label} & " + " & ".join(cell(t, c) for t in SHOWN) + " \\\\\n"
-                   for c, label in IDENTITY_CHALLENGES.items())
 
 
 def main() -> None:
     report = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    report["kinds"] = json.loads((HERE.parent / "stress/kinds.json").read_text("utf-8"))["by_source"]
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    for name, body in {"numeros": macros, "tabela-fontes": source_rows, "matriz": matrix,
-                       "barras": bars, "tabela-desafios": challenge_rows}.items():
+    for name, body in {"numeros": macros, "tabela-fontes": source_rows}.items():
         (OUTPUT / f"{name}.tex").write_text(body(report), encoding="utf-8")
 
 

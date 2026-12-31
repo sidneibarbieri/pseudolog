@@ -1,0 +1,4472 @@
+{
+ "apt29_evals_day1_manual": {
+  "records": {
+   "Sysmon": 143884,
+   "Security": 41002,
+   "Windows PowerShell": 5285,
+   "PowerShell": 5694
+  },
+  "sampled": {
+   "Sysmon": 5620,
+   "Security": 7842,
+   "PowerShell": 1114,
+   "Windows PowerShell": 672
+  },
+  "identities": 162,
+  "addresses": 109,
+  "crossing": 101,
+  "machines": 4,
+  "networks": 82,
+  "pairs": [
+   {
+    "a": "Sysmon",
+    "b": "Security",
+    "machines": 4,
+    "addresses": 93,
+    "other_names": 2,
+    "smaller": 111,
+    "relaxed": 90,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Sysmon",
+    "b": "Windows PowerShell",
+    "machines": 3,
+    "addresses": 0,
+    "other_names": 0,
+    "smaller": 3,
+    "relaxed": 3,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Sysmon",
+    "b": "PowerShell",
+    "machines": 3,
+    "addresses": 1,
+    "other_names": 2,
+    "smaller": 12,
+    "relaxed": 8,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Security",
+    "b": "Windows PowerShell",
+    "machines": 3,
+    "addresses": 0,
+    "other_names": 0,
+    "smaller": 3,
+    "relaxed": 3,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Security",
+    "b": "PowerShell",
+    "machines": 3,
+    "addresses": 1,
+    "other_names": 4,
+    "smaller": 12,
+    "relaxed": 8,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Windows PowerShell",
+    "b": "PowerShell",
+    "machines": 3,
+    "addresses": 0,
+    "other_names": 0,
+    "smaller": 3,
+    "relaxed": 3,
+    "gap_days": 0.0
+   }
+  ],
+  "sample": {
+   "core_identities": 112,
+   "identities": 123,
+   "addresses": 73,
+   "in_one_record": 45,
+   "crossing": 35,
+   "crossing_addresses": 27,
+   "records_touching_crossing": 15248,
+   "records_with_identity": 15248
+  },
+  "treatments": {
+   "candidate": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1258,
+     "groups": 15,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       425,
+       425
+      ],
+      "Security": [
+       666,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       245,
+       245
+      ],
+      "count": [
+       245,
+       245
+      ],
+      "top": [
+       245,
+       245
+      ],
+      "once": [
+       73,
+       73
+      ],
+      "first": [
+       225,
+       225
+      ],
+      "last": [
+       225,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       1.0,
+       1.0
+      ],
+      "count": [
+       1.0,
+       1.0
+      ],
+      "top": [
+       1.0,
+       1.0
+      ],
+      "once": [
+       1.0,
+       1.0
+      ],
+      "first": [
+       1.0,
+       1.0
+      ],
+      "last": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 20,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 15,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 13,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 48,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 14,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 342,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 306,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "core_removed": {
+    "queries": {
+     "queries": 1258,
+     "kept": 149,
+     "groups": 15,
+     "interval": [
+      0.0,
+      0.3416
+     ],
+     "by_family": {
+      "Sysmon": [
+       0,
+       425
+      ],
+      "Security": [
+       114,
+       666
+      ],
+      "PowerShell": [
+       35,
+       127
+      ],
+      "Windows PowerShell": [
+       0,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       29,
+       245
+      ],
+      "count": [
+       29,
+       245
+      ],
+      "top": [
+       29,
+       245
+      ],
+      "once": [
+       10,
+       73
+      ],
+      "first": [
+       26,
+       225
+      ],
+      "last": [
+       26,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.0,
+       0.3364
+      ],
+      "count": [
+       0.0,
+       0.3364
+      ],
+      "top": [
+       0.0,
+       0.3364
+      ],
+      "once": [
+       0.0,
+       0.4
+      ],
+      "first": [
+       0.0,
+       0.3216
+      ],
+      "last": [
+       0.0,
+       0.3232
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 0,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 3,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.5
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 3,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0262
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 2,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0199
+      ]
+     }
+    }
+   },
+   "all_removed": {
+    "queries": {
+     "queries": 1258,
+     "kept": 0,
+     "groups": 15,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       0,
+       425
+      ],
+      "Security": [
+       0,
+       666
+      ],
+      "PowerShell": [
+       0,
+       127
+      ],
+      "Windows PowerShell": [
+       0,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       0,
+       245
+      ],
+      "count": [
+       0,
+       245
+      ],
+      "top": [
+       0,
+       245
+      ],
+      "once": [
+       0,
+       73
+      ],
+      "first": [
+       0,
+       225
+      ],
+      "last": [
+       0,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.0,
+       0.0
+      ],
+      "count": [
+       0.0,
+       0.0
+      ],
+      "top": [
+       0.0,
+       0.0
+      ],
+      "once": [
+       0.0,
+       0.0
+      ],
+      "first": [
+       0.0,
+       0.0
+      ],
+      "last": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 0,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 0,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 0,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 0,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "ip_24": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1123,
+     "groups": 15,
+     "interval": [
+      0.7223,
+      0.9794
+     ],
+     "by_family": {
+      "Sysmon": [
+       336,
+       425
+      ],
+      "Security": [
+       620,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       208,
+       245
+      ],
+      "count": [
+       215,
+       245
+      ],
+      "top": [
+       212,
+       245
+      ],
+      "once": [
+       57,
+       73
+      ],
+      "first": [
+       214,
+       225
+      ],
+      "last": [
+       217,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.6216,
+       0.9703
+      ],
+      "count": [
+       0.6812,
+       0.9783
+      ],
+      "top": [
+       0.6429,
+       0.977
+      ],
+      "once": [
+       0.5,
+       0.9583
+      ],
+      "first": [
+       0.8608,
+       1.0
+      ],
+      "last": [
+       0.8944,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 20,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 15,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 13,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 32,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.4359,
+       0.8889
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 14,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 241,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.6316,
+       0.7803
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 172,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.4411,
+       0.7093
+      ]
+     }
+    }
+   },
+   "token_record": {
+    "queries": {
+     "queries": 1258,
+     "kept": 293,
+     "groups": 15,
+     "interval": [
+      0.2017,
+      0.2574
+     ],
+     "by_family": {
+      "Sysmon": [
+       104,
+       425
+      ],
+      "Security": [
+       149,
+       666
+      ],
+      "PowerShell": [
+       35,
+       127
+      ],
+      "Windows PowerShell": [
+       5,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       0,
+       245
+      ],
+      "count": [
+       0,
+       245
+      ],
+      "top": [
+       0,
+       245
+      ],
+      "once": [
+       0,
+       73
+      ],
+      "first": [
+       155,
+       225
+      ],
+      "last": [
+       138,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.0,
+       0.0
+      ],
+      "count": [
+       0.0,
+       0.0
+      ],
+      "top": [
+       0.0,
+       0.0
+      ],
+      "once": [
+       0.0,
+       0.0
+      ],
+      "first": [
+       0.6098,
+       0.7763
+      ],
+      "last": [
+       0.5333,
+       0.6745
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 0,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 0,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 162,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.3415,
+       0.5879
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 0,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "token_family": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1233,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       425,
+       425
+      ],
+      "Security": [
+       641,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       240,
+       245
+      ],
+      "count": [
+       240,
+       245
+      ],
+      "top": [
+       240,
+       245
+      ],
+      "once": [
+       73,
+       73
+      ],
+      "first": [
+       220,
+       225
+      ],
+      "last": [
+       220,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9649,
+       1.0
+      ],
+      "count": [
+       0.9649,
+       1.0
+      ],
+      "top": [
+       0.9649,
+       1.0
+      ],
+      "once": [
+       1.0,
+       1.0
+      ],
+      "first": [
+       0.9623,
+       1.0
+      ],
+      "last": [
+       0.9623,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6667,
+       0.9545
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 7,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.25,
+       0.7143
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 342,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 306,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "token_global": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1233,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       425,
+       425
+      ],
+      "Security": [
+       641,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       240,
+       245
+      ],
+      "count": [
+       240,
+       245
+      ],
+      "top": [
+       240,
+       245
+      ],
+      "once": [
+       73,
+       73
+      ],
+      "first": [
+       220,
+       225
+      ],
+      "last": [
+       220,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9649,
+       1.0
+      ],
+      "count": [
+       0.9649,
+       1.0
+      ],
+      "top": [
+       0.9649,
+       1.0
+      ],
+      "once": [
+       1.0,
+       1.0
+      ],
+      "first": [
+       0.9623,
+       1.0
+      ],
+      "last": [
+       0.9623,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6667,
+       0.9545
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 7,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.25,
+       0.7143
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 342,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 306,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "prefix": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1233,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       425,
+       425
+      ],
+      "Security": [
+       641,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       240,
+       245
+      ],
+      "count": [
+       240,
+       245
+      ],
+      "top": [
+       240,
+       245
+      ],
+      "once": [
+       73,
+       73
+      ],
+      "first": [
+       220,
+       225
+      ],
+      "last": [
+       220,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9649,
+       1.0
+      ],
+      "count": [
+       0.9649,
+       1.0
+      ],
+      "top": [
+       0.9649,
+       1.0
+      ],
+      "once": [
+       1.0,
+       1.0
+      ],
+      "first": [
+       0.9623,
+       1.0
+      ],
+      "last": [
+       0.9623,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 20,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6667,
+       0.9545
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 7,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.25,
+       0.7143
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 342,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 306,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "ip_24_token": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1098,
+     "groups": 15,
+     "interval": [
+      0.7128,
+      0.9585
+     ],
+     "by_family": {
+      "Sysmon": [
+       336,
+       425
+      ],
+      "Security": [
+       595,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       203,
+       245
+      ],
+      "count": [
+       210,
+       245
+      ],
+      "top": [
+       207,
+       245
+      ],
+      "once": [
+       57,
+       73
+      ],
+      "first": [
+       209,
+       225
+      ],
+      "last": [
+       212,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.6064,
+       0.9474
+      ],
+      "count": [
+       0.6715,
+       0.9565
+      ],
+      "top": [
+       0.6286,
+       0.9556
+      ],
+      "once": [
+       0.5,
+       0.9583
+      ],
+      "first": [
+       0.8481,
+       0.9754
+      ],
+      "last": [
+       0.8812,
+       0.979
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 20,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 15,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 25,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.25,
+       0.7273
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 7,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.25,
+       0.7143
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 241,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.6316,
+       0.7803
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 172,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.4411,
+       0.7093
+      ]
+     }
+    }
+   },
+   "labels": {
+    "queries": {
+     "queries": 1258,
+     "kept": 1233,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       425,
+       425
+      ],
+      "Security": [
+       641,
+       666
+      ],
+      "PowerShell": [
+       127,
+       127
+      ],
+      "Windows PowerShell": [
+       40,
+       40
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       240,
+       245
+      ],
+      "count": [
+       240,
+       245
+      ],
+      "top": [
+       240,
+       245
+      ],
+      "once": [
+       73,
+       73
+      ],
+      "first": [
+       220,
+       225
+      ],
+      "last": [
+       220,
+       225
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9649,
+       1.0
+      ],
+      "count": [
+       0.9649,
+       1.0
+      ],
+      "top": [
+       0.9649,
+       1.0
+      ],
+      "once": [
+       1.0,
+       1.0
+      ],
+      "first": [
+       0.9623,
+       1.0
+      ],
+      "last": [
+       0.9623,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 20,
+      "kept": 20,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 15,
+      "kept": 15,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 13,
+      "kept": 0,
+      "groups": 2,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 48,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6667,
+       0.9545
+      ]
+     },
+     "pivot_text": {
+      "questions": 14,
+      "kept": 7,
+      "groups": 10,
+      "sources": 3,
+      "interval": [
+       0.25,
+       0.7143
+      ]
+     },
+     "pivot_values": {
+      "questions": 342,
+      "kept": 342,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 306,
+      "kept": 306,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "adversary": {
+   "token_family": {
+    "identities": 0.4671,
+    "occurrences": 0.8392,
+    "interval": {
+     "identities": [
+      0.3657,
+      0.6667
+     ],
+     "occurrences": [
+      0.6362,
+      0.9962
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.3529,
+      "occurrences": 0.7036
+     },
+     "Security": {
+      "identities": 0.5238,
+      "occurrences": 0.9961
+     },
+     "PowerShell": {
+      "identities": 0.5833,
+      "occurrences": 0.5634
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "token_global": {
+    "identities": 0.5629,
+    "occurrences": 0.9974,
+    "interval": {
+     "identities": [
+      0.4907,
+      0.8667
+     ],
+     "occurrences": [
+      0.9965,
+      0.999
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.4706,
+      "occurrences": 0.998
+     },
+     "Security": {
+      "identities": 0.5833,
+      "occurrences": 0.9965
+     },
+     "PowerShell": {
+      "identities": 0.8333,
+      "occurrences": 0.9988
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "prefix": {
+    "identities": 0.7964,
+    "occurrences": 0.8408,
+    "interval": {
+     "identities": [
+      0.7333,
+      0.8172
+     ],
+     "occurrences": [
+      0.6367,
+      0.9974
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.8088,
+      "occurrences": 0.7057
+     },
+     "Security": {
+      "identities": 0.7976,
+      "occurrences": 0.9973
+     },
+     "PowerShell": {
+      "identities": 0.6667,
+      "occurrences": 0.564
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24": {
+    "identities": 0.8683,
+    "occurrences": 0.9856,
+    "interval": {
+     "identities": [
+      0.831,
+      1.0
+     ],
+     "occurrences": [
+      0.9793,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.8235,
+      "occurrences": 0.9899
+     },
+     "Security": {
+      "identities": 0.881,
+      "occurrences": 0.9791
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24_token": {
+    "identities": 0.7605,
+    "occurrences": 0.8267,
+    "interval": {
+     "identities": [
+      0.75,
+      0.8
+     ],
+     "occurrences": [
+      0.6372,
+      0.9774
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.75,
+      "occurrences": 0.6961
+     },
+     "Security": {
+      "identities": 0.7619,
+      "occurrences": 0.9767
+     },
+     "PowerShell": {
+      "identities": 0.75,
+      "occurrences": 0.5646
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "token_record": {
+    "identities": 0.0419,
+    "occurrences": 0.2727,
+    "interval": {
+     "identities": [
+      0.0263,
+      0.2
+     ],
+     "occurrences": [
+      0.2337,
+      0.3519
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0294,
+      "occurrences": 0.3059
+     },
+     "Security": {
+      "identities": 0.0238,
+      "occurrences": 0.2341
+     },
+     "PowerShell": {
+      "identities": 0.1667,
+      "occurrences": 0.231
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.7887
+     }
+    }
+   },
+   "all_removed": {
+    "identities": 0.0419,
+    "occurrences": 0.2727,
+    "interval": {
+     "identities": [
+      0.0263,
+      0.2
+     ],
+     "occurrences": [
+      0.2337,
+      0.3519
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0294,
+      "occurrences": 0.3059
+     },
+     "Security": {
+      "identities": 0.0238,
+      "occurrences": 0.2341
+     },
+     "PowerShell": {
+      "identities": 0.1667,
+      "occurrences": 0.231
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.7887
+     }
+    }
+   },
+   "core_removed": {
+    "identities": 0.1617,
+    "occurrences": 0.5452,
+    "interval": {
+     "identities": [
+      0.0986,
+      0.6
+     ],
+     "occurrences": [
+      0.4836,
+      0.6243
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0882,
+      "occurrences": 0.6069
+     },
+     "Security": {
+      "identities": 0.1429,
+      "occurrences": 0.4805
+     },
+     "PowerShell": {
+      "identities": 0.6667,
+      "occurrences": 0.5646
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.7887
+     }
+    }
+   },
+   "candidate": {
+    "identities": 1.0,
+    "occurrences": 1.0,
+    "interval": {
+     "identities": [
+      1.0,
+      1.0
+     ],
+     "occurrences": [
+      1.0,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Security": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "labels": {
+    "identities": 0.5329,
+    "occurrences": 0.8395,
+    "interval": {
+     "identities": [
+      0.4493,
+      0.6667
+     ],
+     "occurrences": [
+      0.6362,
+      0.9964
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.4412,
+      "occurrences": 0.7039
+     },
+     "Security": {
+      "identities": 0.5833,
+      "occurrences": 0.9963
+     },
+     "PowerShell": {
+      "identities": 0.5833,
+      "occurrences": 0.5634
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   }
+  },
+  "adversary_all_records": {
+   "token_family": {
+    "identities": 0.3346,
+    "occurrences": 0.7362,
+    "interval": {
+     "identities": [
+      0.2638,
+      0.6667
+     ],
+     "occurrences": [
+      0.6619,
+      0.9982
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.2523,
+      "occurrences": 0.6697
+     },
+     "Security": {
+      "identities": 0.363,
+      "occurrences": 0.9981
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 0.5833,
+      "occurrences": 0.5958
+     }
+    }
+   },
+   "token_global": {
+    "identities": 0.4338,
+    "occurrences": 0.9995,
+    "interval": {
+     "identities": [
+      0.3855,
+      0.8667
+     ],
+     "occurrences": [
+      0.9986,
+      0.9998
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.3694,
+      "occurrences": 0.9998
+     },
+     "Security": {
+      "identities": 0.4384,
+      "occurrences": 0.9985
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 0.8333,
+      "occurrences": 0.9998
+     }
+    }
+   },
+   "prefix": {
+    "identities": 0.8272,
+    "occurrences": 0.7366,
+    "interval": {
+     "identities": [
+      0.7333,
+      0.8725
+     ],
+     "occurrences": [
+      0.6621,
+      0.9994
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7838,
+      "occurrences": 0.6699
+     },
+     "Security": {
+      "identities": 0.8699,
+      "occurrences": 0.9994
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 0.6667,
+      "occurrences": 0.596
+     }
+    }
+   },
+   "ip_24": {
+    "identities": 0.8125,
+    "occurrences": 0.9956,
+    "interval": {
+     "identities": [
+      0.7895,
+      1.0
+     ],
+     "occurrences": [
+      0.9823,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7838,
+      "occurrences": 0.999
+     },
+     "Security": {
+      "identities": 0.8151,
+      "occurrences": 0.9815
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24_token": {
+    "identities": 0.7426,
+    "occurrences": 0.7322,
+    "interval": {
+     "identities": [
+      0.7391,
+      0.8
+     ],
+     "occurrences": [
+      0.6613,
+      0.9818
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7387,
+      "occurrences": 0.669
+     },
+     "Security": {
+      "identities": 0.7397,
+      "occurrences": 0.981
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 0.75,
+      "occurrences": 0.5961
+     }
+    }
+   },
+   "token_record": {
+    "identities": 0.0257,
+    "occurrences": 0.3156,
+    "interval": {
+     "identities": [
+      0.0156,
+      0.2
+     ],
+     "occurrences": [
+      0.2428,
+      0.389
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.018,
+      "occurrences": 0.3313
+     },
+     "Security": {
+      "identities": 0.0137,
+      "occurrences": 0.2418
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.7977
+     },
+     "PowerShell": {
+      "identities": 0.1667,
+      "occurrences": 0.2627
+     }
+    }
+   },
+   "all_removed": {
+    "identities": 0.0257,
+    "occurrences": 0.3156,
+    "interval": {
+     "identities": [
+      0.0156,
+      0.2
+     ],
+     "occurrences": [
+      0.2428,
+      0.389
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.018,
+      "occurrences": 0.3313
+     },
+     "Security": {
+      "identities": 0.0137,
+      "occurrences": 0.2418
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.7977
+     },
+     "PowerShell": {
+      "identities": 0.1667,
+      "occurrences": 0.2627
+     }
+    }
+   },
+   "core_removed": {
+    "identities": 0.0257,
+    "occurrences": 0.3156,
+    "interval": {
+     "identities": [
+      0.0156,
+      0.2
+     ],
+     "occurrences": [
+      0.2428,
+      0.389
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.018,
+      "occurrences": 0.3313
+     },
+     "Security": {
+      "identities": 0.0137,
+      "occurrences": 0.2418
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.7977
+     },
+     "PowerShell": {
+      "identities": 0.1667,
+      "occurrences": 0.2627
+     }
+    }
+   },
+   "candidate": {
+    "identities": 1.0,
+    "occurrences": 1.0,
+    "interval": {
+     "identities": [
+      1.0,
+      1.0
+     ],
+     "occurrences": [
+      1.0,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Security": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   }
+  }
+ },
+ "apt29_evals_day2_manual": {
+  "records": {
+   "Sysmon": 407265,
+   "Security": 50061,
+   "PowerShell": 60372,
+   "Windows PowerShell": 69084
+  },
+  "sampled": {
+   "Sysmon": 6058,
+   "Security": 8486,
+   "PowerShell": 1109,
+   "Windows PowerShell": 594
+  },
+  "identities": 242,
+  "addresses": 173,
+  "crossing": 169,
+  "machines": 4,
+  "networks": 127,
+  "pairs": [
+   {
+    "a": "Sysmon",
+    "b": "Security",
+    "machines": 4,
+    "addresses": 159,
+    "other_names": 2,
+    "smaller": 184,
+    "relaxed": 140,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Sysmon",
+    "b": "PowerShell",
+    "machines": 3,
+    "addresses": 1,
+    "other_names": 2,
+    "smaller": 13,
+    "relaxed": 9,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Sysmon",
+    "b": "Windows PowerShell",
+    "machines": 3,
+    "addresses": 0,
+    "other_names": 0,
+    "smaller": 3,
+    "relaxed": 3,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Security",
+    "b": "PowerShell",
+    "machines": 3,
+    "addresses": 1,
+    "other_names": 6,
+    "smaller": 13,
+    "relaxed": 10,
+    "gap_days": 0.0
+   },
+   {
+    "a": "Security",
+    "b": "Windows PowerShell",
+    "machines": 3,
+    "addresses": 0,
+    "other_names": 0,
+    "smaller": 3,
+    "relaxed": 3,
+    "gap_days": 0.0
+   },
+   {
+    "a": "PowerShell",
+    "b": "Windows PowerShell",
+    "machines": 3,
+    "addresses": 0,
+    "other_names": 0,
+    "smaller": 3,
+    "relaxed": 3,
+    "gap_days": 0.0
+   }
+  ],
+  "sample": {
+   "core_identities": 153,
+   "identities": 162,
+   "addresses": 97,
+   "in_one_record": 66,
+   "crossing": 38,
+   "crossing_addresses": 28,
+   "records_touching_crossing": 16247,
+   "records_with_identity": 16247
+  },
+  "treatments": {
+   "candidate": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1385,
+     "groups": 15,
+     "interval": [
+      1.0,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       479,
+       479
+      ],
+      "Security": [
+       714,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       266,
+       266
+      ],
+      "count": [
+       266,
+       266
+      ],
+      "top": [
+       266,
+       266
+      ],
+      "once": [
+       98,
+       98
+      ],
+      "first": [
+       245,
+       245
+      ],
+      "last": [
+       244,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       1.0,
+       1.0
+      ],
+      "count": [
+       1.0,
+       1.0
+      ],
+      "top": [
+       1.0,
+       1.0
+      ],
+      "once": [
+       1.0,
+       1.0
+      ],
+      "first": [
+       1.0,
+       1.0
+      ],
+      "last": [
+       1.0,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 26,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 50,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 11,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 349,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 301,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "core_removed": {
+    "queries": {
+     "queries": 1385,
+     "kept": 180,
+     "groups": 15,
+     "interval": [
+      0.0,
+      0.3524
+     ],
+     "by_family": {
+      "Sysmon": [
+       0,
+       479
+      ],
+      "Security": [
+       120,
+       714
+      ],
+      "PowerShell": [
+       60,
+       157
+      ],
+      "Windows PowerShell": [
+       0,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       35,
+       266
+      ],
+      "count": [
+       35,
+       266
+      ],
+      "top": [
+       35,
+       266
+      ],
+      "once": [
+       12,
+       98
+      ],
+      "first": [
+       32,
+       245
+      ],
+      "last": [
+       31,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.0,
+       0.352
+      ],
+      "count": [
+       0.0,
+       0.352
+      ],
+      "top": [
+       0.0,
+       0.352
+      ],
+      "once": [
+       0.0,
+       0.3699
+      ],
+      "first": [
+       0.0,
+       0.354
+      ],
+      "last": [
+       0.0,
+       0.3548
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 0,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 2,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.5
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 2,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0174
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 2,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0201
+      ]
+     }
+    }
+   },
+   "all_removed": {
+    "queries": {
+     "queries": 1385,
+     "kept": 0,
+     "groups": 15,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       0,
+       479
+      ],
+      "Security": [
+       0,
+       714
+      ],
+      "PowerShell": [
+       0,
+       157
+      ],
+      "Windows PowerShell": [
+       0,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       0,
+       266
+      ],
+      "count": [
+       0,
+       266
+      ],
+      "top": [
+       0,
+       266
+      ],
+      "once": [
+       0,
+       98
+      ],
+      "first": [
+       0,
+       245
+      ],
+      "last": [
+       0,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.0,
+       0.0
+      ],
+      "count": [
+       0.0,
+       0.0
+      ],
+      "top": [
+       0.0,
+       0.0
+      ],
+      "once": [
+       0.0,
+       0.0
+      ],
+      "first": [
+       0.0,
+       0.0
+      ],
+      "last": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 0,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 0,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 0,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 0,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "ip_24": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1236,
+     "groups": 15,
+     "interval": [
+      0.7225,
+      0.9806
+     ],
+     "by_family": {
+      "Sysmon": [
+       376,
+       479
+      ],
+      "Security": [
+       668,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       224,
+       266
+      ],
+      "count": [
+       238,
+       266
+      ],
+      "top": [
+       238,
+       266
+      ],
+      "once": [
+       78,
+       98
+      ],
+      "first": [
+       232,
+       245
+      ],
+      "last": [
+       226,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.6171,
+       0.9682
+      ],
+      "count": [
+       0.7312,
+       0.9815
+      ],
+      "top": [
+       0.7219,
+       1.0
+      ],
+      "once": [
+       0.5231,
+       0.9634
+      ],
+      "first": [
+       0.8537,
+       0.9929
+      ],
+      "last": [
+       0.8,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 26,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 33,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.4048,
+       0.8889
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 11,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 245,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.6237,
+       0.7792
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 180,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.4784,
+       0.7347
+      ]
+     }
+    }
+   },
+   "token_record": {
+    "queries": {
+     "queries": 1385,
+     "kept": 348,
+     "groups": 15,
+     "interval": [
+      0.231,
+      0.2718
+     ],
+     "by_family": {
+      "Sysmon": [
+       133,
+       479
+      ],
+      "Security": [
+       168,
+       714
+      ],
+      "PowerShell": [
+       40,
+       157
+      ],
+      "Windows PowerShell": [
+       7,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       0,
+       266
+      ],
+      "count": [
+       0,
+       266
+      ],
+      "top": [
+       0,
+       266
+      ],
+      "once": [
+       0,
+       98
+      ],
+      "first": [
+       162,
+       245
+      ],
+      "last": [
+       186,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.0,
+       0.0
+      ],
+      "count": [
+       0.0,
+       0.0
+      ],
+      "top": [
+       0.0,
+       0.0
+      ],
+      "once": [
+       0.0,
+       0.0
+      ],
+      "first": [
+       0.6069,
+       0.7421
+      ],
+      "last": [
+       0.6633,
+       0.8647
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 0,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 0,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 161,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.3129,
+       0.582
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 0,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "token_family": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1358,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       479,
+       479
+      ],
+      "Security": [
+       687,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       261,
+       266
+      ],
+      "count": [
+       261,
+       266
+      ],
+      "top": [
+       261,
+       266
+      ],
+      "once": [
+       96,
+       98
+      ],
+      "first": [
+       240,
+       245
+      ],
+      "last": [
+       239,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9671,
+       1.0
+      ],
+      "count": [
+       0.9671,
+       1.0
+      ],
+      "top": [
+       0.9671,
+       1.0
+      ],
+      "once": [
+       0.9573,
+       1.0
+      ],
+      "first": [
+       0.9652,
+       1.0
+      ],
+      "last": [
+       0.9651,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6,
+       0.963
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 5,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.2222,
+       0.6364
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 349,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 301,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "token_global": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1358,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       479,
+       479
+      ],
+      "Security": [
+       687,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       261,
+       266
+      ],
+      "count": [
+       261,
+       266
+      ],
+      "top": [
+       261,
+       266
+      ],
+      "once": [
+       96,
+       98
+      ],
+      "first": [
+       240,
+       245
+      ],
+      "last": [
+       239,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9671,
+       1.0
+      ],
+      "count": [
+       0.9671,
+       1.0
+      ],
+      "top": [
+       0.9671,
+       1.0
+      ],
+      "once": [
+       0.9573,
+       1.0
+      ],
+      "first": [
+       0.9652,
+       1.0
+      ],
+      "last": [
+       0.9651,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6,
+       0.963
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 5,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.2222,
+       0.6364
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 349,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 301,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "prefix": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1358,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       479,
+       479
+      ],
+      "Security": [
+       687,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       261,
+       266
+      ],
+      "count": [
+       261,
+       266
+      ],
+      "top": [
+       261,
+       266
+      ],
+      "once": [
+       96,
+       98
+      ],
+      "first": [
+       240,
+       245
+      ],
+      "last": [
+       239,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9671,
+       1.0
+      ],
+      "count": [
+       0.9671,
+       1.0
+      ],
+      "top": [
+       0.9671,
+       1.0
+      ],
+      "once": [
+       0.9573,
+       1.0
+      ],
+      "first": [
+       0.9652,
+       1.0
+      ],
+      "last": [
+       0.9651,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6,
+       0.963
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 5,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.2222,
+       0.6364
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 349,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 301,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   },
+   "ip_24_token": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1209,
+     "groups": 15,
+     "interval": [
+      0.7141,
+      0.9598
+     ],
+     "by_family": {
+      "Sysmon": [
+       376,
+       479
+      ],
+      "Security": [
+       641,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       219,
+       266
+      ],
+      "count": [
+       233,
+       266
+      ],
+      "top": [
+       233,
+       266
+      ],
+      "once": [
+       76,
+       98
+      ],
+      "first": [
+       227,
+       245
+      ],
+      "last": [
+       221,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.6041,
+       0.9464
+      ],
+      "count": [
+       0.7183,
+       0.9601
+      ],
+      "top": [
+       0.7104,
+       0.9732
+      ],
+      "once": [
+       0.5132,
+       0.9368
+      ],
+      "first": [
+       0.837,
+       0.9735
+      ],
+      "last": [
+       0.7877,
+       0.9749
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 24,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.2692,
+       0.7018
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 5,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.2222,
+       0.6364
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 245,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.6237,
+       0.7792
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 180,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       0.4784,
+       0.7347
+      ]
+     }
+    }
+   },
+   "labels": {
+    "queries": {
+     "queries": 1385,
+     "kept": 1358,
+     "groups": 15,
+     "interval": [
+      0.9661,
+      1.0
+     ],
+     "by_family": {
+      "Sysmon": [
+       479,
+       479
+      ],
+      "Security": [
+       687,
+       714
+      ],
+      "PowerShell": [
+       157,
+       157
+      ],
+      "Windows PowerShell": [
+       35,
+       35
+      ]
+     },
+     "by_operation": {
+      "distinct": [
+       261,
+       266
+      ],
+      "count": [
+       261,
+       266
+      ],
+      "top": [
+       261,
+       266
+      ],
+      "once": [
+       96,
+       98
+      ],
+      "first": [
+       240,
+       245
+      ],
+      "last": [
+       239,
+       244
+      ]
+     },
+     "interval_by_operation": {
+      "distinct": [
+       0.9671,
+       1.0
+      ],
+      "count": [
+       0.9671,
+       1.0
+      ],
+      "top": [
+       0.9671,
+       1.0
+      ],
+      "once": [
+       0.9573,
+       1.0
+      ],
+      "first": [
+       0.9652,
+       1.0
+      ],
+      "last": [
+       0.9651,
+       1.0
+      ]
+     }
+    },
+    "families": {
+     "network": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 3,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "internal": {
+      "questions": 17,
+      "kept": 17,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "convention": {
+      "questions": 26,
+      "kept": 0,
+      "groups": 4,
+      "sources": 2,
+      "interval": [
+       0.0,
+       0.0
+      ]
+     },
+     "pivot_field": {
+      "questions": 50,
+      "kept": 41,
+      "groups": 10,
+      "sources": 2,
+      "interval": [
+       0.6,
+       0.963
+      ]
+     },
+     "pivot_text": {
+      "questions": 11,
+      "kept": 5,
+      "groups": 7,
+      "sources": 3,
+      "interval": [
+       0.2222,
+       0.6364
+      ]
+     },
+     "pivot_values": {
+      "questions": 349,
+      "kept": 349,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     },
+     "sequence": {
+      "questions": 301,
+      "kept": 301,
+      "groups": 16,
+      "sources": 3,
+      "interval": [
+       1.0,
+       1.0
+      ]
+     }
+    }
+   }
+  },
+  "adversary": {
+   "token_family": {
+    "identities": 0.4067,
+    "occurrences": 0.8555,
+    "interval": {
+     "identities": [
+      0.332,
+      0.8125
+     ],
+     "occurrences": [
+      0.7092,
+      0.9942
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.3077,
+      "occurrences": 0.7034
+     },
+     "Security": {
+      "identities": 0.4174,
+      "occurrences": 0.994
+     },
+     "PowerShell": {
+      "identities": 0.7692,
+      "occurrences": 0.8162
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "token_global": {
+    "identities": 0.488,
+    "occurrences": 0.9964,
+    "interval": {
+     "identities": [
+      0.4384,
+      0.9375
+     ],
+     "occurrences": [
+      0.9948,
+      0.9995
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.4231,
+      "occurrences": 0.9977
+     },
+     "Security": {
+      "identities": 0.4696,
+      "occurrences": 0.9947
+     },
+     "PowerShell": {
+      "identities": 0.9231,
+      "occurrences": 0.9994
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "prefix": {
+    "identities": 0.7464,
+    "occurrences": 0.8575,
+    "interval": {
+     "identities": [
+      0.7215,
+      0.8125
+     ],
+     "occurrences": [
+      0.7111,
+      0.9966
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7179,
+      "occurrences": 0.7054
+     },
+     "Security": {
+      "identities": 0.7565,
+      "occurrences": 0.9965
+     },
+     "PowerShell": {
+      "identities": 0.7692,
+      "occurrences": 0.8162
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24": {
+    "identities": 0.8947,
+    "occurrences": 0.9938,
+    "interval": {
+     "identities": [
+      0.8519,
+      1.0
+     ],
+     "occurrences": [
+      0.9895,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.8462,
+      "occurrences": 0.9975
+     },
+     "Security": {
+      "identities": 0.913,
+      "occurrences": 0.9894
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24_token": {
+    "identities": 0.7703,
+    "occurrences": 0.8519,
+    "interval": {
+     "identities": [
+      0.7595,
+      0.875
+     ],
+     "occurrences": [
+      0.7094,
+      0.9867
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7564,
+      "occurrences": 0.7036
+     },
+     "Security": {
+      "identities": 0.7652,
+      "occurrences": 0.9864
+     },
+     "PowerShell": {
+      "identities": 0.8462,
+      "occurrences": 0.8168
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "token_record": {
+    "identities": 0.0335,
+    "occurrences": 0.3018,
+    "interval": {
+     "identities": [
+      0.0201,
+      0.1875
+     ],
+     "occurrences": [
+      0.2803,
+      0.3681
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0256,
+      "occurrences": 0.3115
+     },
+     "Security": {
+      "identities": 0.0174,
+      "occurrences": 0.2818
+     },
+     "PowerShell": {
+      "identities": 0.1538,
+      "occurrences": 0.2701
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.9209
+     }
+    }
+   },
+   "all_removed": {
+    "identities": 0.0335,
+    "occurrences": 0.3018,
+    "interval": {
+     "identities": [
+      0.0201,
+      0.1875
+     ],
+     "occurrences": [
+      0.2803,
+      0.3681
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0256,
+      "occurrences": 0.3115
+     },
+     "Security": {
+      "identities": 0.0174,
+      "occurrences": 0.2818
+     },
+     "PowerShell": {
+      "identities": 0.1538,
+      "occurrences": 0.2701
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.9209
+     }
+    }
+   },
+   "core_removed": {
+    "identities": 0.11,
+    "occurrences": 0.5705,
+    "interval": {
+     "identities": [
+      0.0716,
+      0.5
+     ],
+     "occurrences": [
+      0.5286,
+      0.652
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0641,
+      "occurrences": 0.6054
+     },
+     "Security": {
+      "identities": 0.087,
+      "occurrences": 0.5253
+     },
+     "PowerShell": {
+      "identities": 0.5385,
+      "occurrences": 0.6043
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.9209
+     }
+    }
+   },
+   "candidate": {
+    "identities": 1.0,
+    "occurrences": 1.0,
+    "interval": {
+     "identities": [
+      1.0,
+      1.0
+     ],
+     "occurrences": [
+      1.0,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Security": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "labels": {
+    "identities": 0.4498,
+    "occurrences": 0.8558,
+    "interval": {
+     "identities": [
+      0.404,
+      0.8125
+     ],
+     "occurrences": [
+      0.7096,
+      0.9944
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.3846,
+      "occurrences": 0.7039
+     },
+     "Security": {
+      "identities": 0.4435,
+      "occurrences": 0.9942
+     },
+     "PowerShell": {
+      "identities": 0.7692,
+      "occurrences": 0.8162
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   }
+  },
+  "adversary_all_records": {
+   "token_family": {
+    "identities": 0.2595,
+    "occurrences": 0.7342,
+    "interval": {
+     "identities": [
+      0.2032,
+      0.8125
+     ],
+     "occurrences": [
+      0.6786,
+      0.9978
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.1902,
+      "occurrences": 0.6686
+     },
+     "Security": {
+      "identities": 0.2773,
+      "occurrences": 0.9967
+     },
+     "PowerShell": {
+      "identities": 0.7692,
+      "occurrences": 0.8817
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "token_global": {
+    "identities": 0.3786,
+    "occurrences": 0.9997,
+    "interval": {
+     "identities": [
+      0.3422,
+      0.9375
+     ],
+     "occurrences": [
+      0.9978,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.3315,
+      "occurrences": 0.9999
+     },
+     "Security": {
+      "identities": 0.3773,
+      "occurrences": 0.9975
+     },
+     "PowerShell": {
+      "identities": 0.9231,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "prefix": {
+    "identities": 0.8262,
+    "occurrences": 0.7346,
+    "interval": {
+     "identities": [
+      0.7937,
+      0.8559
+     ],
+     "occurrences": [
+      0.6788,
+      0.9995
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7989,
+      "occurrences": 0.6688
+     },
+     "Security": {
+      "identities": 0.85,
+      "occurrences": 0.9992
+     },
+     "PowerShell": {
+      "identities": 0.7692,
+      "occurrences": 0.8817
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24": {
+    "identities": 0.7905,
+    "occurrences": 0.9989,
+    "interval": {
+     "identities": [
+      0.7754,
+      1.0
+     ],
+     "occurrences": [
+      0.9905,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7717,
+      "occurrences": 0.9998
+     },
+     "Security": {
+      "identities": 0.7909,
+      "occurrences": 0.9889
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "ip_24_token": {
+    "identities": 0.7262,
+    "occurrences": 0.7335,
+    "interval": {
+     "identities": [
+      0.7104,
+      0.875
+     ],
+     "occurrences": [
+      0.6786,
+      0.9922
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.7337,
+      "occurrences": 0.6686
+     },
+     "Security": {
+      "identities": 0.7091,
+      "occurrences": 0.9883
+     },
+     "PowerShell": {
+      "identities": 0.8462,
+      "occurrences": 0.8817
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   },
+   "token_record": {
+    "identities": 0.0167,
+    "occurrences": 0.3553,
+    "interval": {
+     "identities": [
+      0.0099,
+      0.1875
+     ],
+     "occurrences": [
+      0.3065,
+      0.678
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0109,
+      "occurrences": 0.3325
+     },
+     "Security": {
+      "identities": 0.0091,
+      "occurrences": 0.2801
+     },
+     "PowerShell": {
+      "identities": 0.1538,
+      "occurrences": 0.3264
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.9853
+     }
+    }
+   },
+   "all_removed": {
+    "identities": 0.0167,
+    "occurrences": 0.3553,
+    "interval": {
+     "identities": [
+      0.0099,
+      0.1875
+     ],
+     "occurrences": [
+      0.3065,
+      0.678
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0109,
+      "occurrences": 0.3325
+     },
+     "Security": {
+      "identities": 0.0091,
+      "occurrences": 0.2801
+     },
+     "PowerShell": {
+      "identities": 0.1538,
+      "occurrences": 0.3264
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.9853
+     }
+    }
+   },
+   "core_removed": {
+    "identities": 0.0167,
+    "occurrences": 0.3553,
+    "interval": {
+     "identities": [
+      0.0099,
+      0.1875
+     ],
+     "occurrences": [
+      0.3065,
+      0.678
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 0.0109,
+      "occurrences": 0.3325
+     },
+     "Security": {
+      "identities": 0.0091,
+      "occurrences": 0.2801
+     },
+     "PowerShell": {
+      "identities": 0.1538,
+      "occurrences": 0.3264
+     },
+     "Windows PowerShell": {
+      "identities": 0.3333,
+      "occurrences": 0.9853
+     }
+    }
+   },
+   "candidate": {
+    "identities": 1.0,
+    "occurrences": 1.0,
+    "interval": {
+     "identities": [
+      1.0,
+      1.0
+     ],
+     "occurrences": [
+      1.0,
+      1.0
+     ]
+    },
+    "by_source": {
+     "Sysmon": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Security": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     },
+     "Windows PowerShell": {
+      "identities": 1.0,
+      "occurrences": 1.0
+     }
+    }
+   }
+  }
+ }
+}

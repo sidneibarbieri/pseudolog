@@ -112,3 +112,9 @@ def test_the_removal_mark_links_nobody():
     corpus = {name: [{"Username": "alice"}] * 2 for name in "ab"}
     links = exposure.entity_links(apply(TREATMENT["all_removed"], corpus))
     assert links == {"recurring_within": 0, "recurring_across": 0}
+
+
+def test_windows_are_published_without_dates():
+    corpus = {"a": [{"Start Time": "2024-01-01 00:00:00"}], "b": [{"Start Time": "2024-01-03 12:00:00"}],
+              "c": [{"Username": "ana"}]}
+    assert linkage.relative_windows(corpus) == {"a": [0.0, 0.0], "b": [2.5, 2.5], "c": None}

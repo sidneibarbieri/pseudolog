@@ -44,6 +44,7 @@ def build_report(corpus: Corpus, challenges: list) -> dict:
         "relaxed_pairs": linkage.relaxed_pairs(corpus),
         "split_control": linkage.split_control(corpus),
         "time": linkage.time_order(corpus),
+        "windows": linkage.relative_windows(corpus),
         "lineage": lineage(corpus["edr"]),
         "unique_frequency": exposure.unique_frequency(corpus),
         "networks": exposure.networks(corpus),

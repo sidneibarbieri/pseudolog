@@ -18,7 +18,7 @@ from telemetry import IDENTITY_FIELDS, Corpus, is_ipv4, load_corpus, text
 from treatments import TREATMENTS, Treated, apply
 
 PAIRS = (("prefix", "token_family"), ("labels", "token_family"), ("prefix", "labels"),
-         ("token_family", "ip_24_token"))
+         ("token_family", "ip_24_token"), ("labels", "ip_24_token"), ("token_family", "all_removed"))
 LABEL_OF = {"network": NETWORK, "internal": INTERNAL}
 
 

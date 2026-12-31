@@ -1,0 +1,260 @@
+{
+ "counts": {
+  "10": {
+   "identities": 0.0094,
+   "occurrences": 0.4465,
+   "interval": {
+    "identities": [
+     0.0053,
+     0.0314
+    ],
+    "occurrences": [
+     0.2465,
+     0.6606
+    ]
+   }
+  },
+  "25": {
+   "identities": 0.0132,
+   "occurrences": 0.5085,
+   "interval": {
+    "identities": [
+     0.0079,
+     0.0414
+    ],
+    "occurrences": [
+     0.2783,
+     0.738
+    ]
+   }
+  },
+  "50": {
+   "identities": 0.0182,
+   "occurrences": 0.5434,
+   "interval": {
+    "identities": [
+     0.0112,
+     0.0547
+    ],
+    "occurrences": [
+     0.3191,
+     0.7723
+    ]
+   }
+  },
+  "75": {
+   "identities": 0.0247,
+   "occurrences": 0.5706,
+   "interval": {
+    "identities": [
+     0.0156,
+     0.0677
+    ],
+    "occurrences": [
+     0.3554,
+     0.7891
+    ]
+   }
+  },
+  "100": {
+   "identities": 0.0565,
+   "occurrences": 0.6689,
+   "interval": {
+    "identities": [
+     0.0351,
+     0.1287
+    ],
+    "occurrences": [
+     0.5215,
+     0.8207
+    ]
+   }
+  },
+  "half": {
+   "identities": 0.0176,
+   "occurrences": 0.5179,
+   "interval": {
+    "identities": [
+     0.0096,
+     0.0588
+    ],
+    "occurrences": [
+     0.262,
+     0.7756
+    ]
+   }
+  }
+ },
+ "labels": {
+  "10": {
+   "identities": 0.0168,
+   "occurrences": 0.4869,
+   "interval": {
+    "identities": [
+     0.0098,
+     0.0443
+    ],
+    "occurrences": [
+     0.3226,
+     0.6693
+    ]
+   }
+  },
+  "25": {
+   "identities": 0.0325,
+   "occurrences": 0.5655,
+   "interval": {
+    "identities": [
+     0.017,
+     0.0692
+    ],
+    "occurrences": [
+     0.3912,
+     0.7488
+    ]
+   }
+  },
+  "50": {
+   "identities": 0.0557,
+   "occurrences": 0.6175,
+   "interval": {
+    "identities": [
+     0.0254,
+     0.1001
+    ],
+    "occurrences": [
+     0.4498,
+     0.7928
+    ]
+   }
+  },
+  "75": {
+   "identities": 0.0896,
+   "occurrences": 0.656,
+   "interval": {
+    "identities": [
+     0.0351,
+     0.1412
+    ],
+    "occurrences": [
+     0.5172,
+     0.8035
+    ]
+   }
+  },
+  "100": {
+   "identities": 0.1748,
+   "occurrences": 0.7579,
+   "interval": {
+    "identities": [
+     0.0615,
+     0.268
+    ],
+    "occurrences": [
+     0.6818,
+     0.8439
+    ]
+   }
+  },
+  "half": {
+   "identities": 0.0376,
+   "occurrences": 0.5681,
+   "interval": {
+    "identities": [
+     0.0229,
+     0.0858
+    ],
+    "occurrences": [
+     0.3621,
+     0.7798
+    ]
+   }
+  }
+ },
+ "prefix": {
+  "10": {
+   "identities": 0.0873,
+   "occurrences": 0.6226,
+   "interval": {
+    "identities": [
+     0.0266,
+     0.1413
+    ],
+    "occurrences": [
+     0.5367,
+     0.7062
+    ]
+   }
+  },
+  "25": {
+   "identities": 0.1793,
+   "occurrences": 0.7281,
+   "interval": {
+    "identities": [
+     0.0519,
+     0.2881
+    ],
+    "occurrences": [
+     0.6338,
+     0.8046
+    ]
+   }
+  },
+  "50": {
+   "identities": 0.2952,
+   "occurrences": 0.7934,
+   "interval": {
+    "identities": [
+     0.0937,
+     0.4609
+    ],
+    "occurrences": [
+     0.6997,
+     0.8674
+    ]
+   }
+  },
+  "75": {
+   "identities": 0.3909,
+   "occurrences": 0.8245,
+   "interval": {
+    "identities": [
+     0.1349,
+     0.6017
+    ],
+    "occurrences": [
+     0.7396,
+     0.8913
+    ]
+   }
+  },
+  "100": {
+   "identities": 0.4876,
+   "occurrences": 0.8796,
+   "interval": {
+    "identities": [
+     0.18,
+     0.7411
+    ],
+    "occurrences": [
+     0.8031,
+     0.9292
+    ]
+   }
+  },
+  "half": {
+   "identities": 0.2117,
+   "occurrences": 0.7194,
+   "interval": {
+    "identities": [
+     0.0572,
+     0.3169
+    ],
+    "occurrences": [
+     0.6177,
+     0.823
+    ]
+   }
+  }
+ }
+}

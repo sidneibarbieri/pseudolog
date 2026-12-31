@@ -13,7 +13,8 @@ registros de segurança, e o que um adversário ainda consegue religar. Este rep
 - **as demonstrações em Lean 4** das propriedades de cada troca.
 
 Os registros reais e o texto dos desafios não estão aqui, por sigilo. Oito fontes fictícias, com
-respostas plantadas, permitem executar tudo sem eles.
+respostas plantadas, permitem executar tudo sem eles, e uma emulação pública de ataque permite repetir
+as principais medidas em dados que qualquer pessoa pode baixar.
 
 # Estrutura do readme.md
 
@@ -32,6 +33,7 @@ artifact/tool/              ferramenta, fontes fictícias e demonstração
 artifact/challenge_replay/  tratamentos, reexecução dos desafios, vínculos e exposição
 artifact/stress/            perguntas geradas, defeitos plantados, vínculos injetados e adversário
 artifact/model_reading/     leitura dos registros por dois modelos locais
+artifact/public_data/       repetição das medidas na emulação pública APT29
 formal/                     demonstrações em Lean 4
 ```
 
@@ -183,6 +185,10 @@ python3 -m pytest -q artifact/stress
 python3 -m pytest -q artifact/model_reading
 ```
 
+```bash
+python3 -m pytest -q artifact/public_data
+```
+
 Esperado: todos passam, cada comando em poucos segundos.
 
 ## Reivindicação 1: o comportamento de cada troca está demonstrado
@@ -243,11 +249,33 @@ artigo. O Codex, da OpenAI, reviu a ferramenta e propôs testes sobre registros 
 modelos avaliados na leitura dos registros rodaram em máquina local. Os autores respondem por todo o
 conteúdo.
 
+## Reivindicação 6: o que se repete em dados públicos
+
+Os dados são os dois dias da emulação APT29 do
+[OTRF Security-Datasets](https://github.com/OTRF/Security-Datasets), pasta
+`datasets/compound/apt29` (57 MB compactados). É um laboratório, e não produção. O programa lê os
+arquivos compactados sem extraí-los; cada dia leva alguns minutos.
+
+```bash
+python3 artifact/public_data/apt29.py apt29_evals_day1_manual.zip apt29_evals_day2_manual.zip
+```
+
+Esperado: `artifact/public_data/apt29.json` igual ao do repositório. Este comando refaz os números do
+artigo:
+
+```bash
+python3 artifact/public_data/render_public.py
+```
+
+`PROTOCOL-6.md` traz as regras de decisão, fixadas antes da execução. Uma delas foi negativa: o custo
+do prefixo em ocorrências não se repete. A comparação entre pseudônimo único e por fonte e as contagens
+com todos os registros não estavam previstas.
+
 ## Do artigo ao código
 
 | No artigo | Código | Resultado |
 |---|---|---|
-| Oito tratamentos | `artifact/challenge_replay/treatments.py` | |
+| Dez tratamentos | `artifact/challenge_replay/treatments.py` | |
 | Pseudônimo com rótulos | `artifact/challenge_replay/address_labels.py`, `artifact/stress/labels.py` | `artifact/stress/labels.json` |
 | Reexecução dos desafios | `artifact/challenge_replay/replay.py` | `artifact/challenge_replay/results.json` |
 | Correlação entre fontes e controle positivo | `artifact/challenge_replay/linkage.py` | mesmo arquivo |
@@ -260,11 +288,19 @@ conteúdo.
 | Adversário refeito | `artifact/stress/observer.py` | `artifact/stress/observer.json` |
 | Vínculos injetados | `artifact/stress/links.py` | mesmo arquivo |
 | Pseudônimo único preparado | `artifact/stress/prepared.py` | mesmo arquivo |
-| Adversário por frequência | `artifact/stress/adversary.py` | mesmo arquivo |
+| Adversário com contagens exatas | `artifact/stress/adversary.py` | mesmo arquivo |
+| Adversário com contagens parciais | `artifact/stress/alignment.py` | `artifact/stress/alignment.json` |
+| Perguntas de rede em outros tamanhos | `artifact/stress/sizes.py` | `artifact/stress/sizes.json` |
+| Desafios contra igual número de consultas | `artifact/stress/matched.py` | `artifact/stress/matched.json` |
+| Religação por tipo e código de rede sem código de endereço | `artifact/stress/kinds.py` | `artifact/stress/kinds.json` |
+| Repetição em dados públicos | `artifact/public_data/apt29.py` | `artifact/public_data/apt29.json` |
 
 O protocolo dos testes de esforço, com as emendas datadas, está em `artifact/stress/PROTOCOL.md`;
-`PROTOCOL-2.md`, `PROTOCOL-3.md` e `PROTOCOL-4.md` trazem os seguintes, com data e hash em `.stamp`. O
-último registra uma correção do adversário: o campo do registro já separa endereços de nomes.
+`PROTOCOL-2.md` a `PROTOCOL-5.md` trazem os seguintes, com data e hash em `.stamp`. O 4 e o 5 são
+posteriores aos primeiros resultados: acrescentam os rótulos e corrigem o adversário, que passa a
+separar endereços de nomes, a escolher a identidade mais frequente de cada grupo e a usar contagens
+parciais em todos os tratamentos. O `PROTOCOL-7.md`, também posterior, separa a religação por tipo de
+identidade e mede um código de rede publicado sem código por endereço.
 `run.py`, `run_stress.py`, `mutation.py`, `observer.py`, `labels.py` e `audit_study.py` produziram os resultados a partir dos registros reais.
 Nesta cópia, as fontes têm os nomes do artigo em vez dos apelidos usados na extração. A injeção de
 vínculos sorteia pela ordem das fontes, então números refeitos com outros nomes variam no sorteio.
