@@ -26,6 +26,13 @@ def test_a_network_code_shows_only_how_often_the_network_occurs():
 
 def test_a_network_code_answers_network_questions_and_publishes_no_network():
     corpus = {"a": [{"Source IP": a, "Action": "deny"} for a in ["10.0.0.1", "10.0.0.2", "192.0.2.1"] * 4]}
-    found = kinds.answered(corpus, [])["families"]["network"]
+    found = kinds.answered(corpus, kinds.coded_release(corpus), [])["families"]["network"]
     assert found["kept"] == found["questions"] > 0
     assert "10.0.0" not in str(kinds.coded_release(corpus).corpus)
+
+
+def test_the_flag_only_adds_to_what_prefixes_show():
+    counts = {"a": Counter({"10.0.0.1": 5, "138.0.0.1": 5, "10.0.0.3": 2, "138.0.0.3": 2})}
+    alone = adversary.expected(adversary.signatures(counts)["prefix"], counts)
+    flagged = adversary.expected(kinds.flagged_prefixes(counts), counts)
+    assert (alone["identities"], flagged["identities"]) == (0.5, 1.0)

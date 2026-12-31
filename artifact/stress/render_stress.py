@@ -105,12 +105,18 @@ def macros(r: dict) -> str:
     for name in ("token_family", "labels", "prefix"):
         for kind, label in {"internal": "Internos", "external": "Externos", "name": "Nomes"}.items():
             values[f"{label}{NAME[name]}"] = share(r["kinds"]["by_kind"][name][kind]["occurrences"])
+    flagged = r["kinds"]["prefix_and_flag"]
+    values["RelIdPrefixoMarca"], values["RelOcPrefixoMarca"] = map(
+        share, (flagged["identities"], flagged["occurrences"]))
+    values["ConteudoPrefixoMarca"] = sum(
+        r["kinds"]["prefix_and_flag_release"]["families"][f]["kept"] for f in CONTENT)
     values["RelOcSoRede"] = share(r["kinds"]["coded_network"]["occurrences"])
     base = r["outcomes"]["candidate"].values()
     values["DesafiosResolvidos"] = sum(verdict == "unique" for verdict, _ in base)
     for name in ("token_family", "ip_24", "all_removed"):
         values[f"DesafiosMudam{NAME[name]}"] = sum(
-            r["outcomes"][name][c] != found for c, found in r["outcomes"]["candidate"].items())
+            r["outcomes"][name][c] != found for c, found in r["outcomes"]["candidate"].items()
+            if found[0] == "unique")
     by_operation = r["queries"]["token_record"]["by_operation"]
     values["RegistroLista"] = by_operation["distinct"][0]
     values["RegistroUmaVez"] = by_operation["once"][0]
@@ -155,7 +161,8 @@ def result_rows(r: dict) -> str:
         relinked, asked = r["adversary"]["exact"][name], r["queries"][name]
         low, high = map(share, relinked["interval"]["occurrences"])
         interval = "" if low == high else f" [{low}, {high}]"
-        same = [r["outcomes"][name][c] == found for c, found in r["outcomes"]["candidate"].items()]
+        same = [r["outcomes"][name][c] == found for c, found in r["outcomes"]["candidate"].items()
+                if found[0] == "unique"]
         cells = [shade(sum(same), len(same)), shade(asked["kept"], asked["queries"]),
                  shade(*kept_of(r, name, RELATED)), shade(*kept_of(r, name, ELSEWHERE)),
                  *(shade(*kept_of(r, name, (family,))) for family in CONTENT),

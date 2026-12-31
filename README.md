@@ -292,7 +292,7 @@ com todos os registros não estavam previstas.
 | Adversário com contagens parciais | `artifact/stress/alignment.py` | `artifact/stress/alignment.json` |
 | Perguntas de rede em outros tamanhos | `artifact/stress/sizes.py` | `artifact/stress/sizes.json` |
 | Desafios contra igual número de consultas | `artifact/stress/matched.py` | `artifact/stress/matched.json` |
-| Religação por tipo e código de rede sem código de endereço | `artifact/stress/kinds.py` | `artifact/stress/kinds.json` |
+| Religação por tipo, código de rede sem código de endereço e prefixo com marca | `artifact/stress/kinds.py` | `artifact/stress/kinds.json` |
 | Repetição em dados públicos | `artifact/public_data/apt29.py` | `artifact/public_data/apt29.json` |
 
 O protocolo dos testes de esforço, com as emendas datadas, está em `artifact/stress/PROTOCOL.md`;

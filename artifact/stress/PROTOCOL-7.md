@@ -13,3 +13,8 @@ Análise posterior, pedida por uma revisão isolada da versão 7. Os protocolos 
 3. Os 40 desafios por tratamento, já calculados, passam a constar do artigo.
 
 Tudo é relatado, qualquer que seja o resultado.
+
+**Emenda antes da nova execução (2026-12-31).** Uma segunda revisão isolada pediu três medidas, com os
+itens 1 a 3 já conhecidos: o prefixo preservado com a marca de interno ao lado; os desafios contados só
+entre os que a entrada resolve; e, no dado público do protocolo 6, a rede codificada e o prefixo com marca,
+com as mesmas perguntas e o mesmo ataque. Tudo é relatado, qualquer que seja o resultado.

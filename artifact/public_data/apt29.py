@@ -18,6 +18,7 @@ sys.path[:0] = [str(HERE.parent / "stress"), str(HERE.parent / "challenge_replay
 
 import adversary  # noqa: E402
 import families  # noqa: E402
+import kinds  # noqa: E402
 import labels  # noqa: E402
 import linkage  # noqa: E402
 import queries  # noqa: E402
@@ -110,8 +111,9 @@ def released(corpus: Corpus) -> dict[str, dict]:
         result[treatment.name] = {
             "queries": queries.summary(queries.kept(treated, compared)),
             "families": families.summary(families.kept(treated, corpus, asked))}
-    treated = labels.labelled(corpus)
-    result["labels"] = {"queries": queries.summary(queries.kept(treated, compared)),
+    for name, treated in {"labels": labels.labelled(corpus), "coded": kinds.coded_release(corpus),
+                          "prefix_flag": kinds.flagged_prefix_release(corpus)}.items():
+        result[name] = {"queries": queries.summary(queries.kept(treated, compared)),
                         "families": families.summary(labels.kept(treated, corpus, asked))}
     return result
 
@@ -120,7 +122,9 @@ def relinked(corpus: Corpus) -> dict[str, dict]:
     counts = adversary.occurrences(corpus)
     core = apply(next(t for t in TREATMENTS if t.name == "core_removed"), corpus)
     return (adversary.exact_knowledge(counts, adversary.readable(core.corpus, counts))
-            | {"labels": adversary.expected(labels.signatures(counts)["both"], counts)})
+            | {"labels": adversary.expected(labels.signatures(counts)["both"], counts),
+               "coded": adversary.expected(kinds.coded_networks(counts, flag=True), counts),
+               "prefix_flag": adversary.expected(kinds.flagged_prefixes(counts), counts)})
 
 
 def study(day: Day) -> dict:

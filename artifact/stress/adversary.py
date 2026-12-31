@@ -78,7 +78,7 @@ def readable(treated: Corpus, counts: Counts) -> set[tuple[str, str]]:
             for v in all_identities(record) if v in counts[f]}
 
 
-def _shape(addresses: Counter) -> dict[str, tuple]:
+def prefix_views(addresses: Counter) -> dict[str, tuple]:
     """The prefix tree as seen from each address: the sibling subtree at every level, with counts.
 
     Two addresses get the same view exactly when some prefix-preserving map swaps them."""
@@ -100,7 +100,7 @@ def _shape(addresses: Counter) -> dict[str, tuple]:
 def signatures(counts: Counts, exposed: set[tuple[str, str]] = frozenset()) -> dict[str, dict]:
     """What each treatment leaves in sight; the field already tells an address from a name."""
     pairs = [(f, v) for f, c in counts.items() for v in c]
-    shapes = {f: _shape(Counter({v: n for v, n in c.items() if is_ipv4(v)}))
+    shapes = {f: prefix_views(Counter({v: n for v, n in c.items() if is_ipv4(v)}))
               for f, c in counts.items()}
     return {
         "token_family": {(f, v): (is_ipv4(v), counts[f][v]) for f, v in pairs},

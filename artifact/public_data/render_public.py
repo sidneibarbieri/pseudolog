@@ -19,7 +19,7 @@ def day_values(r: dict) -> dict[str, object]:
     values = {"Registros": integer(sum(r["records"].values())), "Identidades": r["identities"],
               "Cruzam": r["crossing"], "Maquinas": r["machines"], "Pares": len(r["pairs"]),
               "ParesAlem": len(own_pairs)}
-    for name in ("token_family", "token_global", "labels", "prefix", "ip_24", "all_removed"):
+    for name in ("token_family", "token_global", "labels", "prefix", "coded", "ip_24", "all_removed"):
         kept, seen = r["treatments"][name], r["adversary"][name]
         values |= {f"Cons{NAME[name]}": integer(kept["queries"]["kept"]),
                    f"Conteudo{NAME[name]}": sum(kept["families"][f]["kept"] for f in CONTENT),

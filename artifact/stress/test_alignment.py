@@ -52,9 +52,9 @@ def test_a_merged_replacement_is_guessed_as_its_most_frequent_identity():
 
 
 def test_two_addresses_look_alike_only_when_a_map_swaps_them():
-    same = adversary._shape(Counter({"10.0.0.0": 2, "10.0.0.1": 2}))
+    same = adversary.prefix_views(Counter({"10.0.0.0": 2, "10.0.0.1": 2}))
     assert same["10.0.0.0"] == same["10.0.0.1"]
-    apart = adversary._shape(Counter({"10.0.0.0": 2, "10.0.0.1": 2, "10.0.0.2": 1, "10.0.0.8": 2}))
+    apart = adversary.prefix_views(Counter({"10.0.0.0": 2, "10.0.0.1": 2, "10.0.0.2": 1, "10.0.0.8": 2}))
     assert len(set(apart.values())) == 3
 
 

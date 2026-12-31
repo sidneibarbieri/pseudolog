@@ -87,8 +87,8 @@
    "internal": 1282
   },
   "directory": {
-   "internal": 83,
-   "name": 505
+   "name": 505,
+   "internal": 83
   },
   "waf": {
    "external": 171,
@@ -107,17 +107,17 @@
   },
   "files": {
    "internal": 1,
-   "name": 1,
-   "external": 2
+   "external": 2,
+   "name": 1
   },
   "utm": {
-   "external": 865,
    "internal": 1073,
+   "external": 865,
    "name": 298
   },
   "linux": {
-   "internal": 9,
    "name": 7,
+   "internal": 9,
    "external": 1
   }
  },
@@ -445,6 +445,381 @@
      0.2614,
      0.5677
     ]
+   }
+  }
+ },
+ "prefix_and_flag_release": {
+  "outcomes": {
+   "linux-1": [
+    "unique",
+    1
+   ],
+   "linux-2": [
+    "contradicted",
+    1
+   ],
+   "linux-3": [
+    "unique",
+    1
+   ],
+   "linux-4": [
+    "unique",
+    1
+   ],
+   "ad-1": [
+    "unique",
+    1
+   ],
+   "ad-2": [
+    "unique",
+    1
+   ],
+   "ad-3": [
+    "unique",
+    1
+   ],
+   "ad-4": [
+    "unique",
+    1
+   ],
+   "ad-5": [
+    "unique",
+    1
+   ],
+   "ad-6": [
+    "unique",
+    1
+   ],
+   "ad-7": [
+    "ambiguous",
+    2
+   ],
+   "waf-1": [
+    "unique",
+    1
+   ],
+   "waf-2": [
+    "unique",
+    1
+   ],
+   "waf-3": [
+    "unique",
+    1
+   ],
+   "waf-4": [
+    "ambiguous",
+    8
+   ],
+   "waf-5": [
+    "ambiguous",
+    28
+   ],
+   "utm-1": [
+    "ambiguous",
+    14
+   ],
+   "utm-2": [
+    "ambiguous",
+    4
+   ],
+   "utm-3": [
+    "ambiguous",
+    2
+   ],
+   "utm-4": [
+    "unique",
+    1
+   ],
+   "utm-5": [
+    "ambiguous",
+    14
+   ],
+   "ips-1": [
+    "ambiguous",
+    6
+   ],
+   "ips-2": [
+    "ambiguous",
+    4
+   ],
+   "ips-3": [
+    "unique",
+    1
+   ],
+   "ips-4": [
+    "ambiguous",
+    27
+   ],
+   "ips-5": [
+    "contradicted",
+    2
+   ],
+   "edr-1": [
+    "unique",
+    1
+   ],
+   "edr-2": [
+    "unique",
+    1
+   ],
+   "edr-3": [
+    "unique",
+    1
+   ],
+   "edr-4": [
+    "unique",
+    1
+   ],
+   "edr-5": [
+    "unique",
+    1
+   ],
+   "files-1": [
+    "unique",
+    1
+   ],
+   "files-2": [
+    "unique",
+    1
+   ],
+   "files-3": [
+    "unique",
+    1
+   ],
+   "files-4": [
+    "ambiguous",
+    2
+   ],
+   "files-5": [
+    "ambiguous",
+    37
+   ],
+   "intro-1": [
+    "unique",
+    1
+   ],
+   "intro-2": [
+    "unique",
+    1
+   ],
+   "intro-3": [
+    "contradicted",
+    1
+   ],
+   "intro-4": [
+    "unique",
+    1
+   ]
+  },
+  "queries": {
+   "queries": 3325,
+   "kept": 3325,
+   "groups": 22,
+   "interval": [
+    1.0,
+    1.0
+   ],
+   "by_family": {
+    "firewall": [
+     248,
+     248
+    ],
+    "directory": [
+     346,
+     346
+    ],
+    "waf": [
+     65,
+     65
+    ],
+    "edr": [
+     1044,
+     1044
+    ],
+    "ips": [
+     629,
+     629
+    ],
+    "utm": [
+     800,
+     800
+    ],
+    "linux": [
+     193,
+     193
+    ]
+   },
+   "by_operation": {
+    "distinct": [
+     644,
+     644
+    ],
+    "count": [
+     644,
+     644
+    ],
+    "top": [
+     644,
+     644
+    ],
+    "once": [
+     489,
+     489
+    ],
+    "first": [
+     454,
+     454
+    ],
+    "last": [
+     450,
+     450
+    ]
+   },
+   "interval_by_operation": {
+    "distinct": [
+     1.0,
+     1.0
+    ],
+    "count": [
+     1.0,
+     1.0
+    ],
+    "top": [
+     1.0,
+     1.0
+    ],
+    "once": [
+     1.0,
+     1.0
+    ],
+    "first": [
+     1.0,
+     1.0
+    ],
+    "last": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "families": {
+   "network": {
+    "questions": 272,
+    "kept": 272,
+    "groups": 11,
+    "sources": 7,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "internal": {
+    "questions": 75,
+    "kept": 75,
+    "groups": 6,
+    "sources": 4,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "convention": {
+    "questions": 35,
+    "kept": 0,
+    "groups": 5,
+    "sources": 3,
+    "interval": [
+     0.0,
+     0.0
+    ]
+   },
+   "pivot_field": {
+    "questions": 31,
+    "kept": 20,
+    "groups": 10,
+    "sources": 3,
+    "interval": [
+     0.3,
+     1.0
+    ]
+   },
+   "pivot_text": {
+    "questions": 15,
+    "kept": 14,
+    "groups": 4,
+    "sources": 3,
+    "interval": [
+     0.625,
+     1.0
+    ]
+   },
+   "pivot_values": {
+    "questions": 580,
+    "kept": 580,
+    "groups": 30,
+    "sources": 8,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "sequence": {
+    "questions": 422,
+    "kept": 422,
+    "groups": 21,
+    "sources": 5,
+    "interval": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "prefix_and_flag": {
+  "identities": 0.4874,
+  "occurrences": 0.8793,
+  "interval": {
+   "identities": [
+    0.1789,
+    0.7413
+   ],
+   "occurrences": [
+    0.8031,
+    0.9291
+   ]
+  },
+  "by_source": {
+   "firewall": {
+    "identities": 0.1184,
+    "occurrences": 0.8819
+   },
+   "directory": {
+    "identities": 0.1769,
+    "occurrences": 0.6633
+   },
+   "waf": {
+    "identities": 0.8324,
+    "occurrences": 0.9139
+   },
+   "edr": {
+    "identities": 0.4205,
+    "occurrences": 0.6701
+   },
+   "ips": {
+    "identities": 0.7713,
+    "occurrences": 0.9443
+   },
+   "files": {
+    "identities": 1.0,
+    "occurrences": 1.0
+   },
+   "utm": {
+    "identities": 0.7384,
+    "occurrences": 0.8956
+   },
+   "linux": {
+    "identities": 1.0,
+    "occurrences": 1.0
    }
   }
  },
