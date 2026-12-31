@@ -1,0 +1,54 @@
+"""Invented answers with a known score go through the whole analysis."""
+import json
+
+import pytest
+
+import analyse
+from items import CONDITIONS, build_items, render
+from render_model import macros, rows
+from test_items import CORPUS
+
+ITEMS = {item.id: item for item in build_items(CORPUS)}
+PROMPTS = {(name, c): render(item, c) for name, item in ITEMS.items() for c in CONDITIONS}
+
+
+def perfect_reader(item, prompt):
+    return next((t for t, value in prompt.restore.items() if value == item.answer), item.answer)
+
+
+def write_answers(path, skip=(), wrong=()):
+    path.write_text("".join(
+        json.dumps({"item": i, "condition": c, "tokens": 1, "reply": json.dumps(
+            {"resposta": "errada" if (i, c) in wrong else perfect_reader(ITEMS[i], p)})}) + "\n"
+        for (i, c), p in PROMPTS.items() if (i, c) not in skip), encoding="utf-8")
+
+
+@pytest.fixture
+def answers(tmp_path, monkeypatch):
+    monkeypatch.setattr(analyse, "answers_file", lambda model: tmp_path / "answers")
+    return tmp_path / "answers"
+
+
+def test_a_perfect_reader_shows_no_difference(answers):
+    write_answers(answers)
+    result = analyse.summarize("m", ITEMS, PROMPTS)
+    assert set(result["correct"].values()) == {len(ITEMS)}
+    assert result["versus_original"]["marker"] == {
+        "gained": 0, "lost": 0, "interval": [0, 0], "p": 1.0}
+
+
+def test_losses_are_counted_against_the_same_item(answers):
+    lost = [(i, "opaque") for i in list(ITEMS)[:4]]
+    write_answers(answers, wrong=lost)
+    result = analyse.summarize("m", ITEMS, PROMPTS)
+    assert result["correct"]["opaque"] == len(ITEMS) - 4
+    versus = result["versus_original"]["opaque"]
+    assert (versus["gained"], versus["lost"]) == (0, 4) and versus["interval"][1] < 0
+    report = {"items": len(ITEMS), "models": dict.fromkeys(analyse.MODELS, result)}
+    assert rows(report).count("$-$25 [") == 2 and r"\nCertasQwenOpaco}{12}" in macros(report)
+
+
+def test_partial_answers_are_refused(answers):
+    write_answers(answers, skip=[next(iter(PROMPTS))])
+    with pytest.raises(AssertionError):
+        analyse.summarize("m", ITEMS, PROMPTS)

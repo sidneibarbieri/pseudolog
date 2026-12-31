@@ -5,6 +5,7 @@ permissions:
 jobs:
   python:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python: ["3.10", "3.13"]
@@ -21,6 +22,7 @@ jobs:
       - run: python -m pytest -q artifact/tool
       - run: python -m pytest -q artifact/challenge_replay
       - run: python -m pytest -q artifact/stress
+      - run: python -m pytest -q artifact/model_reading
   lean:
     runs-on: ubuntu-latest
     steps:

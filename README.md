@@ -31,6 +31,7 @@ respostas plantadas, permitem executar tudo sem eles.
 artifact/tool/              ferramenta, fontes fictícias e demonstração
 artifact/challenge_replay/  tratamentos, reexecução dos desafios, vínculos e exposição
 artifact/stress/            consultas geradas, vínculos injetados e adversário
+artifact/model_reading/     leitura dos registros por dois modelos locais
 formal/                     demonstrações em Lean 4
 ```
 
@@ -56,7 +57,9 @@ por inteiro com as fontes fictícias.
 # Preocupações com segurança
 
 A demonstração e os testes não oferecem risco: usam registros inventados em uma pasta temporária.
-Com registros reais, a chave e o mapa permitem desfazer a troca e devem ficar na instituição.
+Com registros reais, a chave e o mapa permitem desfazer a troca e devem ficar na instituição. Em
+Linux e macOS, os dois são criados com leitura só para o dono; no Windows, valem as permissões da
+pasta escolhida.
 
 `check` recusa registros que ainda mostrem:
 
@@ -171,6 +174,10 @@ python3 -m pytest -q artifact/challenge_replay
 python3 -m pytest -q artifact/stress
 ```
 
+```bash
+python3 -m pytest -q artifact/model_reading
+```
+
 Esperado: todos passam, cada comando em poucos segundos.
 
 ## Reivindicação 1: o comportamento de cada troca está demonstrado
@@ -201,6 +208,19 @@ python3 artifact/stress/render_stress.py
 `artifact/stress/links.py` injeta vínculos em nove formatos. O teste
 `test_injected_formats_reach_the_expected_tests` mostra, com registros que cabem na tela, quais
 formatos cada pseudônimo mantém.
+
+## Reivindicação 4: um marcador novo por registro derruba o acerto de modelos de linguagem
+
+Os totais por modelo, pergunta e condição estão em `artifact/model_reading/results.json`. Este
+comando refaz a tabela do artigo a partir deles:
+
+```bash
+python3 artifact/model_reading/render_model.py
+```
+
+As perguntas e as respostas dos modelos citam registros reais e não são distribuídas. `items.py`
+sorteia os itens, `ask.py` consulta os modelos pelo Ollama em 127.0.0.1 e `analyse.py` calcula os
+totais. `artifact/model_reading/PROTOCOL.md` traz o protocolo fixado antes da rodada e as emendas.
 
 ## Do artigo ao código
 

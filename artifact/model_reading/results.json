@@ -1,0 +1,185 @@
+{
+ "items": 112,
+ "exposure": {
+  "original": {
+   "prompts": 112,
+   "values": 1267
+  },
+  "marker": {
+   "prompts": 36,
+   "values": 3
+  },
+  "opaque": {
+   "prompts": 36,
+   "values": 3
+  },
+  "per_record": {
+   "prompts": 36,
+   "values": 3
+  }
+ },
+ "models": {
+  "mistral-small3.2:latest": {
+   "correct": {
+    "original": 73,
+    "marker": 66,
+    "opaque": 66,
+    "per_record": 39
+   },
+   "by_form": {
+    "top": {
+     "original": 20,
+     "marker": 22,
+     "opaque": 16,
+     "per_record": 10
+    },
+    "distinct": {
+     "original": 15,
+     "marker": 4,
+     "opaque": 13,
+     "per_record": 5
+    },
+    "follow": {
+     "original": 17,
+     "marker": 15,
+     "opaque": 14,
+     "per_record": 0
+    },
+    "last": {
+     "original": 21,
+     "marker": 25,
+     "opaque": 23,
+     "per_record": 24
+    }
+   },
+   "miscopied": {
+    "original": 4,
+    "marker": 0,
+    "opaque": 0,
+    "per_record": 2
+   },
+   "abstained": {
+    "original": 0,
+    "marker": 0,
+    "opaque": 0,
+    "per_record": 2
+   },
+   "tokens": {
+    "original": 465136,
+    "marker": 416815,
+    "opaque": 489847,
+    "per_record": 419241
+   },
+   "versus_original": {
+    "marker": {
+     "gained": 13,
+     "lost": 20,
+     "interval": [
+      -0.1607,
+      0.0357
+     ],
+     "p": 0.2962
+    },
+    "opaque": {
+     "gained": 10,
+     "lost": 17,
+     "interval": [
+      -0.1518,
+      0.0268
+     ],
+     "p": 0.2478
+    },
+    "per_record": {
+     "gained": 6,
+     "lost": 40,
+     "interval": [
+      -0.4018,
+      -0.2054
+     ],
+     "p": 0.0
+    }
+   }
+  },
+  "qwen3.6:latest": {
+   "correct": {
+    "original": 69,
+    "marker": 68,
+    "opaque": 72,
+    "per_record": 40
+   },
+   "by_form": {
+    "top": {
+     "original": 17,
+     "marker": 19,
+     "opaque": 21,
+     "per_record": 10
+    },
+    "distinct": {
+     "original": 10,
+     "marker": 7,
+     "opaque": 8,
+     "per_record": 4
+    },
+    "follow": {
+     "original": 19,
+     "marker": 16,
+     "opaque": 18,
+     "per_record": 0
+    },
+    "last": {
+     "original": 23,
+     "marker": 26,
+     "opaque": 25,
+     "per_record": 26
+    }
+   },
+   "miscopied": {
+    "original": 5,
+    "marker": 0,
+    "opaque": 1,
+    "per_record": 0
+   },
+   "abstained": {
+    "original": 0,
+    "marker": 0,
+    "opaque": 0,
+    "per_record": 0
+   },
+   "tokens": {
+    "original": 403273,
+    "marker": 352994,
+    "opaque": 426349,
+    "per_record": 355420
+   },
+   "versus_original": {
+    "marker": {
+     "gained": 14,
+     "lost": 15,
+     "interval": [
+      -0.0982,
+      0.0804
+     ],
+     "p": 1.0
+    },
+    "opaque": {
+     "gained": 11,
+     "lost": 8,
+     "interval": [
+      -0.0446,
+      0.0982
+     ],
+     "p": 0.6476
+    },
+    "per_record": {
+     "gained": 7,
+     "lost": 36,
+     "interval": [
+      -0.3571,
+      -0.1607
+     ],
+     "p": 0.0
+    }
+   }
+  }
+ }
+}

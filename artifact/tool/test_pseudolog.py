@@ -1,5 +1,6 @@
 """The tool on fictional records whose identities, escapes and answers are planted."""
 import json
+import os
 import stat
 import subprocess
 import sys
@@ -85,7 +86,8 @@ def test_commands_keep_secrets_private_and_never_overwrite_them(tmp_path):
     logs = [str(p) for p in (tmp_path / "telemetry").iterdir()]
     command = ["treat", str(key), *logs, "--out", str(out), "--map", str(private_map)]
     assert pseudolog.main(["key", str(key)]) == pseudolog.main(command) == 0
-    assert all(stat.S_IMODE(p.stat().st_mode) == 0o600 for p in (key, private_map))
+    if os.name == "posix":                                    # Windows has no such mode bits
+        assert all(stat.S_IMODE(p.stat().st_mode) == 0o600 for p in (key, private_map))
     with pytest.raises(FileExistsError):
         pseudolog.main(["key", str(key)])
     assert pseudolog.main(["check", str(out), str(private_map)]) == 1
