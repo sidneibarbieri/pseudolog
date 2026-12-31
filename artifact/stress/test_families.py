@@ -55,7 +55,7 @@ def test_removal_keeps_nothing():
 
 def test_prefix_preserving_keeps_the_exact_common_prefix():
     def common(a, b):
-        x = int.from_bytes(map(int, a.split("."))) ^ int.from_bytes(map(int, b.split(".")))
+        x = int.from_bytes(map(int, a.split(".")), "big") ^ int.from_bytes(map(int, b.split(".")), "big")
         return 32 - x.bit_length()
     addresses = ["10.1.1.1", "10.1.1.2", "10.1.9.1", "10.200.0.1", "192.0.2.1", "10.1.1.129"]
     for a in addresses:

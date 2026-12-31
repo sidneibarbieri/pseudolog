@@ -236,6 +236,13 @@ totais. `artifact/model_reading/PROTOCOL.md` traz o protocolo fixado antes da ro
 Os totais dos 1.200 ensaios estão em `artifact/stress/mutation.json`. `test_mutation.py` executa o
 mesmo código com registros inventados e confere que a publicação sem defeito não dispara alarme.
 
+## Uso de inteligência artificial
+
+O código de medição foi escrito e revisto com o Claude, da Anthropic, que também apoiou a redação do
+artigo. O Codex, da OpenAI, reviu a ferramenta e propôs testes sobre registros fictícios. Os dois
+modelos avaliados na leitura dos registros rodaram em máquina local. Os autores respondem por todo o
+conteúdo.
+
 ## Do artigo ao código
 
 | No artigo | Código | Resultado |
