@@ -1,0 +1,6 @@
+name = "pseudonym-scope"
+version = "0.1.0"
+defaultTargets = ["PseudonymScope"]
+
+[[lean_lib]]
+name = "PseudonymScope"

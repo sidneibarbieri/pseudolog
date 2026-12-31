@@ -1,0 +1,11 @@
+{
+ "records": 16009,
+ "short_values": 4,
+ "short_records": 5475,
+ "other_records": 15,
+ "other_by_rule": {
+  "institution term": 1,
+  "known identity": 3,
+  "personal directory": 12
+ }
+}

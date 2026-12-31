@@ -1,0 +1,227 @@
+# pseudolog: pseudonimização de logs com utilidade medida
+
+Artefato do artigo *O que a Pseudonimização Preserva em Telemetria de Segurança: Investigação por
+Fonte e Correlação entre Fontes*, de Sidnei Barbieri, Leonardo Vaz de Meneses e Ágney Lopes Roth
+Ferraz.
+
+O artigo mede quais respostas de investigação sobrevivem quando identidades são trocadas em
+registros de segurança, e o que um adversário ainda consegue religar. Este repositório traz:
+
+- **uma ferramenta** que troca identidades em exportações de logs, procura o que escapou da troca e
+  restaura as respostas dentro da instituição;
+- **o código das medidas** do artigo e os resultados agregados;
+- **as demonstrações em Lean 4** das propriedades de cada troca.
+
+Os registros reais e o texto dos desafios não estão aqui, por sigilo. Oito fontes fictícias, com
+respostas plantadas, permitem executar tudo sem eles.
+
+# Estrutura do readme.md
+
+1. [Selos Considerados](#selos-considerados)
+2. [Informações básicas](#informações-básicas)
+3. [Dependências](#dependências)
+4. [Preocupações com segurança](#preocupações-com-segurança)
+5. [Instalação](#instalação)
+6. [Teste mínimo](#teste-mínimo)
+7. [Uso com os seus logs](#uso-com-os-seus-logs)
+8. [Experimentos](#experimentos)
+9. [LICENSE](#license)
+
+```text
+artifact/tool/              ferramenta, fontes fictícias e demonstração
+artifact/challenge_replay/  tratamentos, reexecução dos desafios, vínculos e exposição
+artifact/stress/            consultas geradas, vínculos injetados e adversário
+formal/                     demonstrações em Lean 4
+```
+
+# Selos Considerados
+
+Disponível, Funcional e Sustentável. O selo de reprodutibilidade completa exigiria os registros
+reais. As tabelas e figuras são refeitas a partir dos resultados agregados, e o mesmo código roda
+por inteiro com as fontes fictícias.
+
+# Informações básicas
+
+- Sistema: testado em macOS com processador ARM. O código é Python sem partes específicas de sistema.
+- Memória: menos de 500 MB. Disco: menos de 1 MB, sem contar o Lean.
+- Rede: nenhuma, exceto para instalar o `pytest` e o Lean.
+- Tempo: segundos para a demonstração e para cada conjunto de testes.
+
+# Dependências
+
+- Python 3.10 ou mais recente. A ferramenta e as medidas usam só a biblioteca padrão.
+- `pytest` 8 ou mais recente, apenas para os testes.
+- Lean 4, na versão indicada em `formal/lean-toolchain`, apenas para as demonstrações.
+
+# Preocupações com segurança
+
+A demonstração e os testes não oferecem risco: usam registros inventados em uma pasta temporária.
+Com registros reais, a chave e o mapa permitem desfazer a troca e devem ficar na instituição.
+
+`check` recusa registros que ainda mostrem:
+
+- uma identidade conhecida de qualquer fonte, em outra caixa, com acentos codificados de outra forma
+  ou colada a um sublinhado;
+- endereços IPv4, IPv6 ou físicos (MAC), e-mails e nomes de pastas pessoais;
+- termos da instituição, passados em `--terms`.
+
+As mesmas regras valem para nomes de arquivos e de campos. Sem `--show`, a saída traz só fonte, campo
+e posição. Um nome que não aparece em nenhum campo de identidade nem nessas regras não é encontrado,
+de modo que uma pessoa ainda precisa revisar o texto livre. A troca ignora no texto livre os nomes
+com menos de cinco caracteres, e `check` os aponta.
+
+A pseudonimização reduz a exposição direta e não garante anonimato. No artigo, um adversário que
+conhece a frequência de cada identidade religa as mais frequentes.
+
+# Instalação
+
+```bash
+git clone https://github.com/sidneibarbieri/pseudolog.git
+```
+
+```bash
+cd pseudolog
+```
+
+Não há mais nada a instalar para usar a ferramenta. Para os testes:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pytest && source .venv/bin/activate
+```
+
+# Teste mínimo
+
+Execute na pasta deste README. Leva alguns segundos e não usa rede.
+
+```bash
+python3 artifact/tool/demo.py
+```
+
+A demonstração cria as fontes fictícias em uma pasta temporária, trata os registros, verifica o
+resultado e aplica as medidas do artigo. Espere ver:
+
+1. `REFUSED: 1 of 480 records need review`. A recusa é o resultado correto: um nome de pasta pessoal
+   foi plantado em um comando para mostrar o que a troca não alcança.
+2. Um comando tratado e o mesmo comando restaurado.
+3. Uma tabela em que os dois pseudônimos estáveis mantêm 6 de 6 respostas únicas e a remoção total
+   mantém 1 de 6.
+4. Uma tabela com as consultas geradas que cada tratamento preserva e as ocorrências que um
+   adversário religa pela frequência.
+
+Os números são dos dados fictícios, não do artigo.
+
+# Uso com os seus logs
+
+Cada arquivo é uma fonte, em JSON (lista de registros), JSONL ou CSV, sem campos aninhados.
+
+```bash
+python3 artifact/tool/pseudolog.py key chave.secreta
+```
+
+```bash
+python3 artifact/tool/pseudolog.py treat chave.secreta logs/*.json --out tratados --map mapa.json --fields campos.json
+```
+
+```bash
+python3 artifact/tool/pseudolog.py check tratados mapa.json --terms termos.txt --reviewed revisados.txt
+```
+
+```bash
+python3 artifact/tool/pseudolog.py restore mapa.json < resposta.txt
+```
+
+| Arquivo | Conteúdo | Pode sair da instituição? |
+|---|---|---|
+| `chave.secreta` | chave aleatória de 256 bits | não |
+| `mapa.json` | substituto e identidade original | não |
+| `tratados/` | registros tratados | só depois de `check` e de revisão |
+| `campos.json` | lista JSON dos campos que nomeiam alguém, como `["src_ip", "user"]` | - |
+| `termos.txt` | termos da instituição, um por linha | não |
+| `revisados.txt` | valores lidos e julgados inofensivos, como `root` | não |
+
+Sem `--fields`, valem os doze campos do estudo. Uma fonte sem nenhum dos campos é recusada.
+
+O alcance do substituto é escolhido com `--scope`:
+
+| Opção | O substituto se repete | Quando usar |
+|---|---|---|
+| `source` (padrão) | dentro da fonte | a investigação usa uma fonte por vez |
+| `release` | em todas as fontes, se o nome for escrito igual | é preciso ligar fontes |
+| `release-normalized` | em todas as fontes, apesar de maiúsculas e domínio | as fontes escrevem o nome de formas diferentes |
+| `record` | em lugar nenhum | nenhum vínculo é necessário |
+| `removed` | não há substituto | a identidade não importa |
+
+Com `release-normalized`, `EMPRESA\ana.lima` e `ana.lima` recebem o mesmo substituto. O ganho tem um
+custo: contas de mesmo nome em domínios diferentes também se juntam. A ferramenta diz quantos substitutos reúnem mais de
+uma grafia, e `restore` mostra todas.
+
+# Experimentos
+
+## Testes automáticos
+
+```bash
+python3 -m pytest -q artifact/tool
+```
+
+```bash
+python3 -m pytest -q artifact/challenge_replay
+```
+
+```bash
+python3 -m pytest -q artifact/stress
+```
+
+Esperado: todos passam, cada comando em poucos segundos.
+
+## Reivindicação 1: o comportamento de cada troca está demonstrado
+
+```bash
+cd formal && lake build
+```
+
+Esperado: `Build completed successfully`. Não há `sorry` nem axiomas acrescentados.
+
+## Reivindicação 2: um pseudônimo estável mantém as respostas, e os demais tratamentos perdem
+
+A demonstração do teste mínimo executa a medida com as fontes fictícias. Os números do artigo estão
+em `artifact/challenge_replay/results.json` e `artifact/stress/results.json`. Estes dois comandos
+refazem, a partir deles, os números, as linhas das tabelas e os pontos das figuras em
+`paper-sbrc/gerado/`:
+
+```bash
+python3 artifact/challenge_replay/render_paper.py
+```
+
+```bash
+python3 artifact/stress/render_stress.py
+```
+
+## Reivindicação 3: vínculos entre fontes se perdem quando o nome é escrito de formas diferentes
+
+`artifact/stress/links.py` injeta vínculos em nove formatos. O teste
+`test_injected_formats_reach_the_expected_tests` mostra, com registros que cabem na tela, quais
+formatos cada pseudônimo mantém.
+
+## Do artigo ao código
+
+| No artigo | Código | Resultado |
+|---|---|---|
+| Sete tratamentos | `artifact/challenge_replay/treatments.py` | |
+| Reexecução dos desafios | `artifact/challenge_replay/replay.py` | `artifact/challenge_replay/results.json` |
+| Correlação entre fontes e controle positivo | `artifact/challenge_replay/linkage.py` | mesmo arquivo |
+| Exposição e vínculos | `artifact/challenge_replay/exposure.py` | mesmo arquivo |
+| Busca do que escapou | `artifact/tool/audit_study.py` | `artifact/tool/audit.json` |
+| Propriedades demonstradas | `formal/PseudonymScope.lean` | |
+| Consultas geradas por regra | `artifact/stress/queries.py` | `artifact/stress/results.json` |
+| Vínculos injetados | `artifact/stress/links.py` | mesmo arquivo |
+| Pseudônimo único preparado | `artifact/stress/prepared.py` | mesmo arquivo |
+| Adversário por frequência | `artifact/stress/adversary.py` | mesmo arquivo |
+
+O protocolo dos testes de esforço, com as emendas datadas, está em `artifact/stress/PROTOCOL.md`.
+`run.py`, `run_stress.py` e `audit_study.py` produziram os resultados a partir dos registros reais.
+Nesta cópia, as fontes têm os nomes do artigo em vez dos apelidos usados na extração. A injeção de
+vínculos sorteia pela ordem das fontes, então números refeitos com outros nomes variam no sorteio.
+
+# LICENSE
+
+MIT. Veja [LICENSE](LICENSE).
