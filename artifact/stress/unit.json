@@ -1,0 +1,247 @@
+{
+ "floor": 0.3123,
+ "releases": {
+  "token_family": {
+   "identities": 0.0565,
+   "occurrences": 0.6689,
+   "added": 0.3566,
+   "readable": 0.0,
+   "network": 0.6962
+  },
+  "token_global": {
+   "identities": 0.0624,
+   "occurrences": 0.6724,
+   "added": 0.3601,
+   "readable": 0.0,
+   "network": 0.7014
+  },
+  "prefix": {
+   "identities": 0.4874,
+   "occurrences": 0.8793,
+   "added": 0.567,
+   "readable": 0.0,
+   "network": 0.9952
+  },
+  "ip_24": {
+   "identities": 0.446,
+   "occurrences": 0.7576,
+   "added": 0.4453,
+   "readable": 0.3603,
+   "network": 1.0
+  },
+  "ip_24_token": {
+   "identities": 0.246,
+   "occurrences": 0.6942,
+   "added": 0.3819,
+   "readable": 0.0,
+   "network": 1.0
+  },
+  "token_record": {
+   "identities": 0.0032,
+   "occurrences": 0.3123,
+   "added": 0.0,
+   "readable": 0.0,
+   "network": 0.2926
+  },
+  "all_removed": {
+   "identities": 0.0032,
+   "occurrences": 0.3123,
+   "added": 0.0,
+   "readable": 0.0,
+   "network": 0.2926
+  },
+  "core_removed": {
+   "identities": 0.1241,
+   "occurrences": 0.5158,
+   "added": 0.2035,
+   "readable": 0.3161,
+   "network": 0.3249
+  },
+  "candidate": {
+   "identities": 1.0,
+   "occurrences": 1.0,
+   "added": 0.6877,
+   "readable": 1.0,
+   "network": 1.0
+  },
+  "labels": {
+   "identities": 0.1746,
+   "occurrences": 0.7579,
+   "added": 0.4456,
+   "readable": 0.0,
+   "network": 0.9319
+  },
+  "coded": {
+   "identities": 0.0593,
+   "occurrences": 0.6475,
+   "added": 0.3352,
+   "readable": 0.0,
+   "network": 0.9027
+  },
+  "prefix_flag": {
+   "identities": 0.4874,
+   "occurrences": 0.8793,
+   "added": 0.567,
+   "readable": 0.0,
+   "network": 0.9952
+  }
+ },
+ "paired": {
+  "token_family - all_removed": {
+   "all": 0.3566,
+   "by_source": {
+    "firewall": 0.2967,
+    "directory": 0.4789,
+    "waf": 0.0216,
+    "edr": 0.0863,
+    "ips": 0.4052,
+    "files": 0.0642,
+    "utm": 0.4056,
+    "linux": 0.4885
+   },
+   "leaving_out": {
+    "firewall": 0.3926,
+    "directory": 0.3467,
+    "waf": 0.3641,
+    "edr": 0.3634,
+    "ips": 0.3543,
+    "files": 0.3601,
+    "utm": 0.3279,
+    "linux": 0.3455
+   }
+  },
+  "labels - token_family": {
+   "all": 0.089,
+   "by_source": {
+    "firewall": 0.0012,
+    "directory": 0.0327,
+    "waf": 0.058,
+    "edr": 0.0406,
+    "ips": 0.1748,
+    "files": 0.0,
+    "utm": 0.2055,
+    "linux": 0.0
+   },
+   "leaving_out": {
+    "firewall": 0.1416,
+    "directory": 0.0935,
+    "waf": 0.0897,
+    "edr": 0.0901,
+    "ips": 0.085,
+    "files": 0.0899,
+    "utm": 0.0206,
+    "linux": 0.0964
+   }
+  },
+  "prefix - token_family": {
+   "all": 0.2104,
+   "by_source": {
+    "firewall": 0.085,
+    "directory": 0.04,
+    "waf": 0.397,
+    "edr": 0.2403,
+    "ips": 0.3376,
+    "files": 0.0,
+    "utm": 0.3939,
+    "linux": 0.004
+   },
+   "leaving_out": {
+    "firewall": 0.2856,
+    "directory": 0.2243,
+    "waf": 0.2063,
+    "edr": 0.2097,
+    "ips": 0.2045,
+    "files": 0.2128,
+    "utm": 0.1028,
+    "linux": 0.2278
+   }
+  },
+  "prefix - labels": {
+   "all": 0.1214,
+   "by_source": {
+    "firewall": 0.0838,
+    "directory": 0.0073,
+    "waf": 0.339,
+    "edr": 0.1997,
+    "ips": 0.1628,
+    "files": 0.0,
+    "utm": 0.1884,
+    "linux": 0.004
+   },
+   "leaving_out": {
+    "firewall": 0.144,
+    "directory": 0.1308,
+    "waf": 0.1166,
+    "edr": 0.1196,
+    "ips": 0.1195,
+    "files": 0.1229,
+    "utm": 0.0822,
+    "linux": 0.1314
+   }
+  },
+  "coded - token_family": {
+   "all": -0.0214,
+   "by_source": {
+    "firewall": -0.0372,
+    "directory": -0.0703,
+    "waf": 0.0159,
+    "edr": 0.0076,
+    "ips": -0.0947,
+    "files": 0.0,
+    "utm": 0.0062,
+    "linux": -0.0095
+   },
+   "leaving_out": {
+    "firewall": -0.0119,
+    "directory": -0.0174,
+    "waf": -0.0222,
+    "edr": -0.0221,
+    "ips": -0.0179,
+    "files": -0.0217,
+    "utm": -0.0376,
+    "linux": -0.0224
+   }
+  },
+  "token_global - token_family": {
+   "all": 0.0035,
+   "by_source": {
+    "firewall": 0.0,
+    "directory": 0.0043,
+    "waf": 0.0168,
+    "edr": 0.0,
+    "ips": 0.0198,
+    "files": 0.0,
+    "utm": 0.0052,
+    "linux": 0.0
+   },
+   "leaving_out": {
+    "firewall": 0.0056,
+    "directory": 0.0034,
+    "waf": 0.0032,
+    "edr": 0.0036,
+    "ips": 0.0028,
+    "files": 0.0035,
+    "utm": 0.0025,
+    "linux": 0.0038
+   }
+  }
+ },
+ "challenges": {
+  "verdicts": {
+   "unique": 25,
+   "contradicted": 3,
+   "ambiguous": 12
+  },
+  "changed_of_all": {
+   "candidate": 0,
+   "core_removed": 7,
+   "all_removed": 11,
+   "ip_24": 4,
+   "token_record": 11,
+   "token_family": 0,
+   "token_global": 0,
+   "prefix": 0,
+   "ip_24_token": 4
+  }
+ }
+}

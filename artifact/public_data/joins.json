@@ -1,0 +1,1162 @@
+{
+ "apt29_evals_day1_manual": {
+  "events": {
+   "Security connection": 3163,
+   "Sysmon connection": 1229,
+   "Security logon": 218,
+   "Sysmon process": 447
+  },
+  "connections_with_truth": 1181,
+  "connections_ambiguous": 39,
+  "joins": {
+   "10": {
+    "process": {
+     "input": {
+      "starts": 339,
+      "existing": 2318,
+      "pointed": 2318,
+      "correct": 2318
+     },
+     "token_global": {
+      "starts": 339,
+      "existing": 2318,
+      "pointed": 2318,
+      "correct": 2318
+     },
+     "token_family": {
+      "starts": 339,
+      "existing": 2318,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 339,
+      "existing": 2318,
+      "pointed": 2318,
+      "correct": 2318
+     },
+     "window_only": {
+      "starts": 339,
+      "existing": 2318,
+      "pointed": 4732,
+      "correct": 2318
+     }
+    },
+    "logon": {
+     "input": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 441,
+      "correct": 65
+     },
+     "token_global": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 441,
+      "correct": 65
+     },
+     "token_family": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 1214,
+      "correct": 100
+     }
+    },
+    "logon_one_spelling": {
+     "input": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 650,
+      "correct": 100
+     },
+     "token_global": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 650,
+      "correct": 100
+     },
+     "token_family": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 1214,
+      "correct": 100
+     }
+    }
+   },
+   "60": {
+    "process": {
+     "input": {
+      "starts": 402,
+      "existing": 7771,
+      "pointed": 7826,
+      "correct": 7771
+     },
+     "token_global": {
+      "starts": 402,
+      "existing": 7771,
+      "pointed": 7826,
+      "correct": 7771
+     },
+     "token_family": {
+      "starts": 402,
+      "existing": 7771,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 402,
+      "existing": 7771,
+      "pointed": 7826,
+      "correct": 7771
+     },
+     "window_only": {
+      "starts": 402,
+      "existing": 7771,
+      "pointed": 21018,
+      "correct": 7771
+     }
+    },
+    "logon": {
+     "input": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 631,
+      "correct": 65
+     },
+     "token_global": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 631,
+      "correct": 65
+     },
+     "token_family": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 2864,
+      "correct": 100
+     }
+    },
+    "logon_one_spelling": {
+     "input": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 868,
+      "correct": 100
+     },
+     "token_global": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 868,
+      "correct": 100
+     },
+     "token_family": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 2864,
+      "correct": 100
+     }
+    }
+   },
+   "300": {
+    "process": {
+     "input": {
+      "starts": 445,
+      "existing": 20942,
+      "pointed": 21018,
+      "correct": 20927
+     },
+     "token_global": {
+      "starts": 445,
+      "existing": 20942,
+      "pointed": 21018,
+      "correct": 20927
+     },
+     "token_family": {
+      "starts": 445,
+      "existing": 20942,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 445,
+      "existing": 20942,
+      "pointed": 21018,
+      "correct": 20927
+     },
+     "window_only": {
+      "starts": 445,
+      "existing": 20942,
+      "pointed": 83102,
+      "correct": 20942
+     }
+    },
+    "logon": {
+     "input": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 1899,
+      "correct": 65
+     },
+     "token_global": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 1899,
+      "correct": 65
+     },
+     "token_family": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 13079,
+      "correct": 100
+     }
+    },
+    "logon_one_spelling": {
+     "input": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 2332,
+      "correct": 100
+     },
+     "token_global": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 2332,
+      "correct": 100
+     },
+     "token_family": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 100,
+      "existing": 100,
+      "pointed": 13079,
+      "correct": 100
+     }
+    }
+   }
+  },
+  "technical_link": {
+   "machine": {
+    "paired": 4,
+    "right": 4,
+    "common": 4
+   },
+   "address": {
+    "paired": 85,
+    "right": 83,
+    "common": 89
+   }
+  },
+  "adversary": {
+   "sample": {
+    "token_family": {
+     "identities": 0.4671,
+     "occurrences": 0.8392,
+     "interval": {
+      "identities": [
+       0.3657,
+       0.6667
+      ],
+      "occurrences": [
+       0.6362,
+       0.9962
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3529,
+       "occurrences": 0.7036
+      },
+      "Security": {
+       "identities": 0.5238,
+       "occurrences": 0.9961
+      },
+      "PowerShell": {
+       "identities": 0.5833,
+       "occurrences": 0.5634
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_field": {
+     "identities": 0.4731,
+     "occurrences": 0.847,
+     "interval": {
+      "identities": [
+       0.3704,
+       0.7333
+      ],
+      "occurrences": [
+       0.6911,
+       0.9962
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3529,
+       "occurrences": 0.7036
+      },
+      "Security": {
+       "identities": 0.5238,
+       "occurrences": 0.9961
+      },
+      "PowerShell": {
+       "identities": 0.6667,
+       "occurrences": 0.6673
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_family_linked": {
+     "identities": 0.5449,
+     "occurrences": 0.8398,
+     "interval": {
+      "identities": [
+       0.4638,
+       0.6667
+      ],
+      "occurrences": [
+       0.6362,
+       0.9966
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.4559,
+       "occurrences": 0.7043
+      },
+      "Security": {
+       "identities": 0.5952,
+       "occurrences": 0.9965
+      },
+      "PowerShell": {
+       "identities": 0.5833,
+       "occurrences": 0.5634
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_global": {
+     "identities": 0.5629,
+     "occurrences": 0.9974,
+     "interval": {
+      "identities": [
+       0.4907,
+       0.8667
+      ],
+      "occurrences": [
+       0.9965,
+       0.999
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.4706,
+       "occurrences": 0.998
+      },
+      "Security": {
+       "identities": 0.5833,
+       "occurrences": 0.9965
+      },
+      "PowerShell": {
+       "identities": 0.8333,
+       "occurrences": 0.9988
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    }
+   },
+   "all_records": {
+    "token_family": {
+     "identities": 0.3346,
+     "occurrences": 0.7362,
+     "interval": {
+      "identities": [
+       0.2638,
+       0.6667
+      ],
+      "occurrences": [
+       0.6619,
+       0.9982
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.2523,
+       "occurrences": 0.6697
+      },
+      "Security": {
+       "identities": 0.363,
+       "occurrences": 0.9981
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      },
+      "PowerShell": {
+       "identities": 0.5833,
+       "occurrences": 0.5958
+      }
+     }
+    },
+    "token_field": {
+     "identities": 0.3382,
+     "occurrences": 0.7383,
+     "interval": {
+      "identities": [
+       0.2667,
+       0.7333
+      ],
+      "occurrences": [
+       0.6696,
+       0.9982
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.2523,
+       "occurrences": 0.6697
+      },
+      "Security": {
+       "identities": 0.363,
+       "occurrences": 0.9981
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      },
+      "PowerShell": {
+       "identities": 0.6667,
+       "occurrences": 0.6668
+      }
+     }
+    },
+    "token_family_linked": {
+     "identities": 0.4228,
+     "occurrences": 0.7363,
+     "interval": {
+      "identities": [
+       0.3768,
+       0.6667
+      ],
+      "occurrences": [
+       0.662,
+       0.9986
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3694,
+       "occurrences": 0.6698
+      },
+      "Security": {
+       "identities": 0.4384,
+       "occurrences": 0.9985
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      },
+      "PowerShell": {
+       "identities": 0.5833,
+       "occurrences": 0.5958
+      }
+     }
+    },
+    "token_global": {
+     "identities": 0.4338,
+     "occurrences": 0.9995,
+     "interval": {
+      "identities": [
+       0.3855,
+       0.8667
+      ],
+      "occurrences": [
+       0.9986,
+       0.9998
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3694,
+       "occurrences": 0.9998
+      },
+      "Security": {
+       "identities": 0.4384,
+       "occurrences": 0.9985
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      },
+      "PowerShell": {
+       "identities": 0.8333,
+       "occurrences": 0.9998
+      }
+     }
+    }
+   }
+  }
+ },
+ "apt29_evals_day2_manual": {
+  "events": {
+   "Security connection": 3771,
+   "Sysmon process": 581,
+   "Sysmon connection": 2186,
+   "Security logon": 214
+  },
+  "connections_with_truth": 2125,
+  "connections_ambiguous": 31,
+  "joins": {
+   "10": {
+    "process": {
+     "input": {
+      "starts": 402,
+      "existing": 3516,
+      "pointed": 3516,
+      "correct": 3516
+     },
+     "token_global": {
+      "starts": 402,
+      "existing": 3516,
+      "pointed": 3516,
+      "correct": 3516
+     },
+     "token_family": {
+      "starts": 402,
+      "existing": 3516,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 402,
+      "existing": 3516,
+      "pointed": 3516,
+      "correct": 3516
+     },
+     "window_only": {
+      "starts": 402,
+      "existing": 3516,
+      "pointed": 5975,
+      "correct": 3516
+     }
+    },
+    "logon": {
+     "input": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 492,
+      "correct": 43
+     },
+     "token_global": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 492,
+      "correct": 43
+     },
+     "token_family": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 1450,
+      "correct": 77
+     }
+    },
+    "logon_one_spelling": {
+     "input": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 678,
+      "correct": 77
+     },
+     "token_global": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 678,
+      "correct": 77
+     },
+     "token_family": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 1450,
+      "correct": 77
+     }
+    }
+   },
+   "60": {
+    "process": {
+     "input": {
+      "starts": 527,
+      "existing": 21230,
+      "pointed": 21476,
+      "correct": 21230
+     },
+     "token_global": {
+      "starts": 527,
+      "existing": 21230,
+      "pointed": 21476,
+      "correct": 21230
+     },
+     "token_family": {
+      "starts": 527,
+      "existing": 21230,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 527,
+      "existing": 21230,
+      "pointed": 21476,
+      "correct": 21230
+     },
+     "window_only": {
+      "starts": 527,
+      "existing": 21230,
+      "pointed": 39098,
+      "correct": 21230
+     }
+    },
+    "logon": {
+     "input": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 1366,
+      "correct": 43
+     },
+     "token_global": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 1366,
+      "correct": 43
+     },
+     "token_family": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 4224,
+      "correct": 77
+     }
+    },
+    "logon_one_spelling": {
+     "input": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 1585,
+      "correct": 77
+     },
+     "token_global": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 1585,
+      "correct": 77
+     },
+     "token_family": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 4224,
+      "correct": 77
+     }
+    }
+   },
+   "300": {
+    "process": {
+     "input": {
+      "starts": 562,
+      "existing": 114968,
+      "pointed": 115324,
+      "correct": 114968
+     },
+     "token_global": {
+      "starts": 562,
+      "existing": 114968,
+      "pointed": 115324,
+      "correct": 114968
+     },
+     "token_family": {
+      "starts": 562,
+      "existing": 114968,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 562,
+      "existing": 114968,
+      "pointed": 115324,
+      "correct": 114968
+     },
+     "window_only": {
+      "starts": 562,
+      "existing": 114968,
+      "pointed": 193624,
+      "correct": 114968
+     }
+    },
+    "logon": {
+     "input": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 4593,
+      "correct": 43
+     },
+     "token_global": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 4593,
+      "correct": 43
+     },
+     "token_family": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 15210,
+      "correct": 77
+     }
+    },
+    "logon_one_spelling": {
+     "input": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 4995,
+      "correct": 77
+     },
+     "token_global": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 4995,
+      "correct": 77
+     },
+     "token_family": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "token_field": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 0,
+      "correct": 0
+     },
+     "window_only": {
+      "starts": 77,
+      "existing": 77,
+      "pointed": 15210,
+      "correct": 77
+     }
+    }
+   }
+  },
+  "technical_link": {
+   "machine": {
+    "paired": 4,
+    "right": 4,
+    "common": 4
+   },
+   "address": {
+    "paired": 138,
+    "right": 136,
+    "common": 153
+   }
+  },
+  "adversary": {
+   "sample": {
+    "token_family": {
+     "identities": 0.4067,
+     "occurrences": 0.8555,
+     "interval": {
+      "identities": [
+       0.332,
+       0.8125
+      ],
+      "occurrences": [
+       0.7092,
+       0.9942
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3077,
+       "occurrences": 0.7034
+      },
+      "Security": {
+       "identities": 0.4174,
+       "occurrences": 0.994
+      },
+      "PowerShell": {
+       "identities": 0.7692,
+       "occurrences": 0.8162
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_field": {
+     "identities": 0.4115,
+     "occurrences": 0.8555,
+     "interval": {
+      "identities": [
+       0.3333,
+       0.875
+      ],
+      "occurrences": [
+       0.7092,
+       0.9942
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3077,
+       "occurrences": 0.7034
+      },
+      "Security": {
+       "identities": 0.4174,
+       "occurrences": 0.994
+      },
+      "PowerShell": {
+       "identities": 0.8462,
+       "occurrences": 0.8168
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_family_linked": {
+     "identities": 0.4785,
+     "occurrences": 0.856,
+     "interval": {
+      "identities": [
+       0.4384,
+       0.8125
+      ],
+      "occurrences": [
+       0.7099,
+       0.9945
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.4231,
+       "occurrences": 0.7041
+      },
+      "Security": {
+       "identities": 0.4696,
+       "occurrences": 0.9944
+      },
+      "PowerShell": {
+       "identities": 0.7692,
+       "occurrences": 0.8162
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_global": {
+     "identities": 0.488,
+     "occurrences": 0.9964,
+     "interval": {
+      "identities": [
+       0.4384,
+       0.9375
+      ],
+      "occurrences": [
+       0.9948,
+       0.9995
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.4231,
+       "occurrences": 0.9977
+      },
+      "Security": {
+       "identities": 0.4696,
+       "occurrences": 0.9947
+      },
+      "PowerShell": {
+       "identities": 0.9231,
+       "occurrences": 0.9994
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    }
+   },
+   "all_records": {
+    "token_family": {
+     "identities": 0.2595,
+     "occurrences": 0.7342,
+     "interval": {
+      "identities": [
+       0.2032,
+       0.8125
+      ],
+      "occurrences": [
+       0.6786,
+       0.9978
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.1902,
+       "occurrences": 0.6686
+      },
+      "Security": {
+       "identities": 0.2773,
+       "occurrences": 0.9967
+      },
+      "PowerShell": {
+       "identities": 0.7692,
+       "occurrences": 0.8817
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_field": {
+     "identities": 0.2619,
+     "occurrences": 0.7342,
+     "interval": {
+      "identities": [
+       0.2032,
+       0.875
+      ],
+      "occurrences": [
+       0.6786,
+       0.9978
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.1902,
+       "occurrences": 0.6686
+      },
+      "Security": {
+       "identities": 0.2773,
+       "occurrences": 0.9967
+      },
+      "PowerShell": {
+       "identities": 0.8462,
+       "occurrences": 0.8818
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_family_linked": {
+     "identities": 0.3667,
+     "occurrences": 0.7343,
+     "interval": {
+      "identities": [
+       0.331,
+       0.8125
+      ],
+      "occurrences": [
+       0.6787,
+       0.9983
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3207,
+       "occurrences": 0.6687
+      },
+      "Security": {
+       "identities": 0.3727,
+       "occurrences": 0.9974
+      },
+      "PowerShell": {
+       "identities": 0.7692,
+       "occurrences": 0.8817
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    },
+    "token_global": {
+     "identities": 0.3786,
+     "occurrences": 0.9997,
+     "interval": {
+      "identities": [
+       0.3422,
+       0.9375
+      ],
+      "occurrences": [
+       0.9978,
+       1.0
+      ]
+     },
+     "by_source": {
+      "Sysmon": {
+       "identities": 0.3315,
+       "occurrences": 0.9999
+      },
+      "Security": {
+       "identities": 0.3773,
+       "occurrences": 0.9975
+      },
+      "PowerShell": {
+       "identities": 0.9231,
+       "occurrences": 1.0
+      },
+      "Windows PowerShell": {
+       "identities": 1.0,
+       "occurrences": 1.0
+      }
+     }
+    }
+   }
+  }
+ }
+}

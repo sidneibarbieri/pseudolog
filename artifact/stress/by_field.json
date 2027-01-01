@@ -1,0 +1,62 @@
+{
+ "candidate": {
+  "identities": 1.0,
+  "occurrences": 1.0,
+  "network": 1.0
+ },
+ "token_global": {
+  "identities": 0.0825,
+  "occurrences": 0.6995,
+  "network": 0.725
+ },
+ "token_field": {
+  "identities": 0.0781,
+  "occurrences": 0.6969,
+  "network": 0.7212
+ },
+ "token_family": {
+  "identities": 0.0781,
+  "occurrences": 0.6969,
+  "network": 0.7212
+ },
+ "labels": {
+  "identities": 0.1925,
+  "occurrences": 0.776,
+  "network": 0.9394
+ },
+ "prefix": {
+  "identities": 0.4983,
+  "occurrences": 0.8932,
+  "network": 0.9953
+ },
+ "coded": {
+  "identities": 0.0803,
+  "occurrences": 0.6681,
+  "network": 0.9185
+ },
+ "ip_24_token": {
+  "identities": 0.2577,
+  "occurrences": 0.7087,
+  "network": 1.0
+ },
+ "ip_24": {
+  "identities": 0.4474,
+  "occurrences": 0.7584,
+  "network": 1.0
+ },
+ "token_record": {
+  "identities": 0.0085,
+  "occurrences": 0.461,
+  "network": 0.4325
+ },
+ "core_removed": {
+  "identities": 0.1274,
+  "occurrences": 0.5412,
+  "network": 0.4553
+ },
+ "all_removed": {
+  "identities": 0.0085,
+  "occurrences": 0.461,
+  "network": 0.4325
+ }
+}

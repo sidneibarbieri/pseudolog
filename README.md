@@ -150,7 +150,7 @@ O alcance do substituto é escolhido com `--scope`:
 
 | Opção | O substituto se repete | Quando usar |
 |---|---|---|
-| `source` (padrão) | dentro da fonte | a investigação usa uma fonte por vez |
+| `source` (padrão) | dentro da fonte | a investigação usa uma fonte por vez; portas, processos e horários iguais ainda podem ligar as fontes |
 | `release` | em todas as fontes, se o nome for escrito igual | é preciso ligar fontes |
 | `release-normalized` | em todas as fontes, apesar de maiúsculas e domínio | as fontes escrevem o nome de formas diferentes |
 | `record` | em lugar nenhum | nenhum vínculo é necessário |
@@ -202,7 +202,7 @@ Esperado: `Build completed successfully`. Não há `sorry` nem axiomas acrescent
 ## Reivindicação 2: um pseudônimo estável mantém as respostas, e os demais tratamentos perdem
 
 A demonstração do teste mínimo executa a medida com as fontes fictícias. Os números do artigo estão
-em `artifact/challenge_replay/results.json` e `artifact/stress/results.json`. Estes dois comandos
+em `artifact/challenge_replay/results.json` e `artifact/stress/results.json`. Estes comandos
 refazem, a partir deles, os números, as linhas das tabelas e os pontos das figuras em
 `paper-sbrc/gerado/`:
 
@@ -212,6 +212,12 @@ python3 artifact/challenge_replay/render_paper.py
 
 ```bash
 python3 artifact/stress/render_stress.py
+```
+
+Com os resultados da Reivindicação 6, este refaz os números da exposição por campo e das junções:
+
+```bash
+python3 artifact/stress/render_unit.py
 ```
 
 As perguntas que leem o conteúdo do valor estão em `artifact/stress/families.py`, e os rótulos que
@@ -225,8 +231,8 @@ formatos cada pseudônimo mantém.
 
 ## Reivindicação 4: um marcador novo por registro derruba o acerto de modelos de linguagem
 
-Os totais por modelo, pergunta e condição estão em `artifact/model_reading/results.json`. Este
-comando refaz a tabela do artigo a partir deles:
+Esta medida complementa o artigo, que não a relata. Os totais por modelo, pergunta e condição estão em `artifact/model_reading/results.json`. Este
+comando refaz a tabela a partir deles:
 
 ```bash
 python3 artifact/model_reading/render_model.py
@@ -267,9 +273,22 @@ artigo:
 python3 artifact/public_data/render_public.py
 ```
 
-`PROTOCOL-6.md` traz as regras de decisão, fixadas antes da execução. Uma delas foi negativa: o custo
-do prefixo em ocorrências não se repete. A comparação entre pseudônimo único e por fonte e as contagens
-com todos os registros não estavam previstas.
+As junções entre Sysmon e Security, com a resposta certa conhecida, e a repetição com outros limites de
+registros por tipo de evento:
+
+```bash
+python3 artifact/public_data/joins.py apt29_evals_day1_manual.zip apt29_evals_day2_manual.zip
+```
+
+```bash
+python3 artifact/public_data/caps.py apt29_evals_day1_manual.zip apt29_evals_day2_manual.zip
+```
+
+`PROTOCOL-6.md` e `PROTOCOL-8.md` trazem as regras de decisão, fixadas antes de cada execução. Uma delas foi negativa: o custo
+do prefixo em ocorrências não se repete. Uma versão anterior
+do artigo dizia que o pseudônimo único eleva a religação no laboratório de cerca de 85% para mais de 99%
+das ocorrências. Essa diferença vinha de um adversário que ignorava o campo em que a identidade aparece: com o
+campo à vista, ele já passa de 99% com um pseudônimo por fonte, e a afirmação foi retirada.
 
 ## Do artigo ao código
 
@@ -294,6 +313,10 @@ com todos os registros não estavam previstas.
 | Desafios contra igual número de consultas | `artifact/stress/matched.py` | `artifact/stress/matched.json` |
 | Religação por tipo, código de rede sem código de endereço e prefixo com marca | `artifact/stress/kinds.py` | `artifact/stress/kinds.json` |
 | Repetição em dados públicos | `artifact/public_data/apt29.py` | `artifact/public_data/apt29.json` |
+| Unidade de exposição, rede acertada e efeito por fonte | `artifact/stress/unit.py` | `artifact/stress/unit.json` |
+| Adversário com contagens por campo | `artifact/stress/by_field.py` | `artifact/stress/by_field.json` |
+| Junções com resposta conhecida | `artifact/public_data/joins.py` | `artifact/public_data/joins.json` |
+| Limite de registros por tipo de evento | `artifact/public_data/caps.py` | `artifact/public_data/caps.json` |
 
 O protocolo dos testes de esforço, com as emendas datadas, está em `artifact/stress/PROTOCOL.md`;
 `PROTOCOL-2.md` a `PROTOCOL-5.md` trazem os seguintes, com data e hash em `.stamp`. O 4 e o 5 são

@@ -159,16 +159,14 @@ def result_rows(r: dict) -> str:
     lines = []
     for name, label in LABEL.items():
         relinked, asked = r["adversary"]["exact"][name], r["queries"][name]
-        low, high = map(share, relinked["interval"]["occurrences"])
-        interval = "" if low == high else f" [{low}, {high}]"
         same = [r["outcomes"][name][c] == found for c, found in r["outcomes"]["candidate"].items()
                 if found[0] == "unique"]
         cells = [shade(sum(same), len(same)), shade(asked["kept"], asked["queries"]),
                  shade(*kept_of(r, name, RELATED)), shade(*kept_of(r, name, ELSEWHERE)),
                  *(shade(*kept_of(r, name, (family,))) for family in CONTENT),
-                 share(relinked["identities"]),
-                 f"\\cellcolor{{areia!{round(40 * relinked['occurrences'])}}}"
-                 + share(relinked["occurrences"]) + interval]
+                 *(f"\\cellcolor{{areia!{round(40 * found)}}}{share(found)}" for found in (
+                     relinked["identities"], relinked["occurrences"],
+                     r["by_field"][name]["occurrences"], r["unit"]["releases"][name]["network"]))]
         lines.append(f"{label} & " + " & ".join(cells) + " \\\\\n")
     return "".join(lines)
 
@@ -189,7 +187,8 @@ def curves(r: dict) -> str:
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     report = json.loads((HERE / "results.json").read_text("utf-8"))
-    for part in ("mutation", "observer", "labels", "alignment", "sizes", "matched", "kinds"):
+    for part in ("mutation", "observer", "labels", "alignment", "sizes", "matched", "kinds",
+                 "by_field", "unit"):
         report[part] = json.loads((HERE / f"{part}.json").read_text("utf-8"))
     release = report["labels"]["release"]
     report["queries"]["labels"], report["families"]["labels"] = release["queries"], release["families"]

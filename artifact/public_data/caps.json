@@ -1,0 +1,1200 @@
+{
+ "apt29_evals_day1_manual": {
+  "100": {
+   "records": 4653,
+   "queries": 1013,
+   "kept": 986,
+   "labels": {
+    "network": [
+     15,
+     15
+    ],
+    "internal": [
+     7,
+     7
+    ],
+    "convention": [
+     0,
+     5
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0769,
+     "occurrences": 0.2774,
+     "network": 0.6252
+    },
+    "token_family": {
+     "identities": 0.7033,
+     "occurrences": 0.8474,
+     "network": 0.9818
+    },
+    "labels": {
+     "identities": 0.7363,
+     "occurrences": 0.8477,
+     "network": 0.987
+    },
+    "prefix": {
+     "identities": 0.8242,
+     "occurrences": 0.8484,
+     "network": 0.9974
+    },
+    "coded": {
+     "identities": 0.6703,
+     "occurrences": 0.832,
+     "network": 0.987
+    },
+    "token_global": {
+     "identities": 0.7802,
+     "occurrences": 0.9956,
+     "network": 0.9857
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.8242,
+     "occurrences": 0.9969,
+     "network": 0.9857
+    },
+    "token_field": {
+     "identities": 0.8022,
+     "occurrences": 0.9968,
+     "network": 0.9831
+    },
+    "token_family": {
+     "identities": 0.8022,
+     "occurrences": 0.9968,
+     "network": 0.9831
+    },
+    "labels": {
+     "identities": 0.8352,
+     "occurrences": 0.9971,
+     "network": 0.9883
+    },
+    "prefix": {
+     "identities": 0.9231,
+     "occurrences": 0.9977,
+     "network": 0.9987
+    },
+    "coded": {
+     "identities": 0.7855,
+     "occurrences": 0.9847,
+     "network": 0.9883
+    },
+    "ip_24_token": {
+     "identities": 0.8844,
+     "occurrences": 0.9853,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.9503,
+     "occurrences": 0.9876,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.2497,
+     "occurrences": 0.7069,
+     "network": 0.6667
+    },
+    "core_removed": {
+     "identities": 0.343,
+     "occurrences": 0.7359,
+     "network": 0.7328
+    },
+    "all_removed": {
+     "identities": 0.2497,
+     "occurrences": 0.7069,
+     "network": 0.6667
+    }
+   }
+  },
+  "250": {
+   "records": 9388,
+   "queries": 1157,
+   "kept": 1130,
+   "labels": {
+    "network": [
+     16,
+     16
+    ],
+    "internal": [
+     11,
+     11
+    ],
+    "convention": [
+     0,
+     9
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0551,
+     "occurrences": 0.2702,
+     "network": 0.5164
+    },
+    "token_family": {
+     "identities": 0.5827,
+     "occurrences": 0.8447,
+     "network": 0.9731
+    },
+    "labels": {
+     "identities": 0.6299,
+     "occurrences": 0.845,
+     "network": 0.9777
+    },
+    "prefix": {
+     "identities": 0.8189,
+     "occurrences": 0.8461,
+     "network": 0.9961
+    },
+    "coded": {
+     "identities": 0.5433,
+     "occurrences": 0.8314,
+     "network": 0.9777
+    },
+    "token_global": {
+     "identities": 0.685,
+     "occurrences": 0.9973,
+     "network": 0.9816
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.7638,
+     "occurrences": 0.9982,
+     "network": 0.9842
+    },
+    "token_field": {
+     "identities": 0.7165,
+     "occurrences": 0.9979,
+     "network": 0.9796
+    },
+    "token_family": {
+     "identities": 0.7165,
+     "occurrences": 0.9979,
+     "network": 0.9796
+    },
+    "labels": {
+     "identities": 0.748,
+     "occurrences": 0.9981,
+     "network": 0.9823
+    },
+    "prefix": {
+     "identities": 0.9055,
+     "occurrences": 0.9989,
+     "network": 0.9961
+    },
+    "coded": {
+     "identities": 0.6814,
+     "occurrences": 0.9861,
+     "network": 0.9823
+    },
+    "ip_24_token": {
+     "identities": 0.8782,
+     "occurrences": 0.9871,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.9176,
+     "occurrences": 0.988,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.2062,
+     "occurrences": 0.6983,
+     "network": 0.5618
+    },
+    "core_removed": {
+     "identities": 0.295,
+     "occurrences": 0.7327,
+     "network": 0.6971
+    },
+    "all_removed": {
+     "identities": 0.2062,
+     "occurrences": 0.6983,
+     "network": 0.5618
+    }
+   }
+  },
+  "500": {
+   "records": 15248,
+   "queries": 1258,
+   "kept": 1233,
+   "labels": {
+    "network": [
+     20,
+     20
+    ],
+    "internal": [
+     15,
+     15
+    ],
+    "convention": [
+     0,
+     13
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0419,
+     "occurrences": 0.2727,
+     "network": 0.4757
+    },
+    "token_family": {
+     "identities": 0.4671,
+     "occurrences": 0.8392,
+     "network": 0.9683
+    },
+    "labels": {
+     "identities": 0.5329,
+     "occurrences": 0.8395,
+     "network": 0.9736
+    },
+    "prefix": {
+     "identities": 0.7964,
+     "occurrences": 0.8408,
+     "network": 0.9955
+    },
+    "coded": {
+     "identities": 0.4192,
+     "occurrences": 0.8251,
+     "network": 0.9683
+    },
+    "token_global": {
+     "identities": 0.5629,
+     "occurrences": 0.9974,
+     "network": 0.9777
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.6048,
+     "occurrences": 0.9978,
+     "network": 0.9785
+    },
+    "token_field": {
+     "identities": 0.5509,
+     "occurrences": 0.9975,
+     "network": 0.9732
+    },
+    "token_family": {
+     "identities": 0.5509,
+     "occurrences": 0.9975,
+     "network": 0.9732
+    },
+    "labels": {
+     "identities": 0.6108,
+     "occurrences": 0.9977,
+     "network": 0.9781
+    },
+    "prefix": {
+     "identities": 0.8563,
+     "occurrences": 0.9988,
+     "network": 0.9966
+    },
+    "coded": {
+     "identities": 0.5188,
+     "occurrences": 0.9854,
+     "network": 0.9743
+    },
+    "ip_24_token": {
+     "identities": 0.8302,
+     "occurrences": 0.9868,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.8841,
+     "occurrences": 0.9877,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.1562,
+     "occurrences": 0.7065,
+     "network": 0.5175
+    },
+    "core_removed": {
+     "identities": 0.2321,
+     "occurrences": 0.7421,
+     "network": 0.6707
+    },
+    "all_removed": {
+     "identities": 0.1562,
+     "occurrences": 0.7065,
+     "network": 0.5175
+    }
+   }
+  },
+  "1000": {
+   "records": 23834,
+   "queries": 1273,
+   "kept": 1248,
+   "labels": {
+    "network": [
+     25,
+     25
+    ],
+    "internal": [
+     15,
+     15
+    ],
+    "convention": [
+     0,
+     13
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0324,
+     "occurrences": 0.2759,
+     "network": 0.4494
+    },
+    "token_family": {
+     "identities": 0.3796,
+     "occurrences": 0.8429,
+     "network": 0.967
+    },
+    "labels": {
+     "identities": 0.4583,
+     "occurrences": 0.8434,
+     "network": 0.9762
+    },
+    "prefix": {
+     "identities": 0.8056,
+     "occurrences": 0.8448,
+     "network": 0.9974
+    },
+    "coded": {
+     "identities": 0.3519,
+     "occurrences": 0.8279,
+     "network": 0.9717
+    },
+    "token_global": {
+     "identities": 0.5,
+     "occurrences": 0.9977,
+     "network": 0.9787
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.5185,
+     "occurrences": 0.9979,
+     "network": 0.9787
+    },
+    "token_field": {
+     "identities": 0.4444,
+     "occurrences": 0.9975,
+     "network": 0.9732
+    },
+    "token_family": {
+     "identities": 0.4444,
+     "occurrences": 0.9975,
+     "network": 0.9732
+    },
+    "labels": {
+     "identities": 0.5093,
+     "occurrences": 0.9978,
+     "network": 0.9783
+    },
+    "prefix": {
+     "identities": 0.8426,
+     "occurrences": 0.999,
+     "network": 0.9974
+    },
+    "coded": {
+     "identities": 0.4214,
+     "occurrences": 0.9852,
+     "network": 0.9753
+    },
+    "ip_24_token": {
+     "identities": 0.8057,
+     "occurrences": 0.9866,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.8474,
+     "occurrences": 0.9872,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.1209,
+     "occurrences": 0.7136,
+     "network": 0.4951
+    },
+    "core_removed": {
+     "identities": 0.1811,
+     "occurrences": 0.7499,
+     "network": 0.6504
+    },
+    "all_removed": {
+     "identities": 0.1209,
+     "occurrences": 0.7136,
+     "network": 0.4951
+    }
+   }
+  },
+  "2000": {
+   "records": 38410,
+   "queries": 1300,
+   "kept": 1265,
+   "labels": {
+    "network": [
+     25,
+     25
+    ],
+    "internal": [
+     15,
+     15
+    ],
+    "convention": [
+     0,
+     13
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.028,
+     "occurrences": 0.2808,
+     "network": 0.4357
+    },
+    "token_family": {
+     "identities": 0.34,
+     "occurrences": 0.8456,
+     "network": 0.9726
+    },
+    "labels": {
+     "identities": 0.428,
+     "occurrences": 0.846,
+     "network": 0.9793
+    },
+    "prefix": {
+     "identities": 0.812,
+     "occurrences": 0.8473,
+     "network": 0.9979
+    },
+    "coded": {
+     "identities": 0.316,
+     "occurrences": 0.8299,
+     "network": 0.975
+    },
+    "token_global": {
+     "identities": 0.444,
+     "occurrences": 0.998,
+     "network": 0.9804
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.468,
+     "occurrences": 0.9983,
+     "network": 0.9804
+    },
+    "token_field": {
+     "identities": 0.396,
+     "occurrences": 0.9979,
+     "network": 0.9747
+    },
+    "token_family": {
+     "identities": 0.396,
+     "occurrences": 0.9979,
+     "network": 0.9747
+    },
+    "labels": {
+     "identities": 0.484,
+     "occurrences": 0.9983,
+     "network": 0.9814
+    },
+    "prefix": {
+     "identities": 0.852,
+     "occurrences": 0.9995,
+     "network": 0.9979
+    },
+    "coded": {
+     "identities": 0.3798,
+     "occurrences": 0.9855,
+     "network": 0.9771
+    },
+    "ip_24_token": {
+     "identities": 0.8038,
+     "occurrences": 0.9868,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.8358,
+     "occurrences": 0.9871,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.1054,
+     "occurrences": 0.7205,
+     "network": 0.4758
+    },
+    "core_removed": {
+     "identities": 0.1573,
+     "occurrences": 0.7574,
+     "network": 0.6284
+    },
+    "all_removed": {
+     "identities": 0.1054,
+     "occurrences": 0.7205,
+     "network": 0.4758
+    }
+   },
+   "adversary_all_records": {
+    "all_removed": {
+     "identities": 0.0257,
+     "occurrences": 0.3156,
+     "network": 0.4573
+    },
+    "token_family": {
+     "identities": 0.3346,
+     "occurrences": 0.7362,
+     "network": 0.9732
+    },
+    "labels": {
+     "identities": 0.4449,
+     "occurrences": 0.7363,
+     "network": 0.9811
+    },
+    "prefix": {
+     "identities": 0.8272,
+     "occurrences": 0.7366,
+     "network": 0.9982
+    },
+    "coded": {
+     "identities": 0.3125,
+     "occurrences": 0.7319,
+     "network": 0.9757
+    },
+    "token_global": {
+     "identities": 0.4338,
+     "occurrences": 0.9995,
+     "network": 0.9808
+    }
+   }
+  }
+ },
+ "apt29_evals_day2_manual": {
+  "100": {
+   "records": 4622,
+   "queries": 1023,
+   "kept": 996,
+   "labels": {
+    "network": [
+     9,
+     9
+    ],
+    "internal": [
+     8,
+     8
+    ],
+    "convention": [
+     0,
+     8
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0603,
+     "occurrences": 0.2939,
+     "network": 0.5057
+    },
+    "token_family": {
+     "identities": 0.6034,
+     "occurrences": 0.8658,
+     "network": 0.9628
+    },
+    "labels": {
+     "identities": 0.6379,
+     "occurrences": 0.8661,
+     "network": 0.9693
+    },
+    "prefix": {
+     "identities": 0.75,
+     "occurrences": 0.8671,
+     "network": 0.9887
+    },
+    "coded": {
+     "identities": 0.5776,
+     "occurrences": 0.8594,
+     "network": 0.9693
+    },
+    "token_global": {
+     "identities": 0.6638,
+     "occurrences": 0.9936,
+     "network": 0.9661
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.7414,
+     "occurrences": 0.9963,
+     "network": 0.9693
+    },
+    "token_field": {
+     "identities": 0.7241,
+     "occurrences": 0.9962,
+     "network": 0.9661
+    },
+    "token_family": {
+     "identities": 0.7241,
+     "occurrences": 0.9962,
+     "network": 0.9661
+    },
+    "labels": {
+     "identities": 0.7586,
+     "occurrences": 0.9965,
+     "network": 0.9725
+    },
+    "prefix": {
+     "identities": 0.8534,
+     "occurrences": 0.9973,
+     "network": 0.9903
+    },
+    "coded": {
+     "identities": 0.7101,
+     "occurrences": 0.9909,
+     "network": 0.9725
+    },
+    "ip_24_token": {
+     "identities": 0.8567,
+     "occurrences": 0.9922,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.9429,
+     "occurrences": 0.9944,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.2089,
+     "occurrences": 0.7325,
+     "network": 0.6026
+    },
+    "core_removed": {
+     "identities": 0.2606,
+     "occurrences": 0.758,
+     "network": 0.6107
+    },
+    "all_removed": {
+     "identities": 0.2089,
+     "occurrences": 0.7325,
+     "network": 0.6026
+    }
+   }
+  },
+  "250": {
+   "records": 9639,
+   "queries": 1223,
+   "kept": 1197,
+   "labels": {
+    "network": [
+     13,
+     13
+    ],
+    "internal": [
+     10,
+     10
+    ],
+    "convention": [
+     0,
+     15
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0446,
+     "occurrences": 0.2969,
+     "network": 0.4484
+    },
+    "token_family": {
+     "identities": 0.5096,
+     "occurrences": 0.8616,
+     "network": 0.952
+    },
+    "labels": {
+     "identities": 0.5541,
+     "occurrences": 0.862,
+     "network": 0.9613
+    },
+    "prefix": {
+     "identities": 0.7771,
+     "occurrences": 0.8635,
+     "network": 0.9921
+    },
+    "coded": {
+     "identities": 0.4777,
+     "occurrences": 0.8562,
+     "network": 0.9585
+    },
+    "token_global": {
+     "identities": 0.586,
+     "occurrences": 0.9958,
+     "network": 0.9642
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.6369,
+     "occurrences": 0.997,
+     "network": 0.9649
+    },
+    "token_field": {
+     "identities": 0.5987,
+     "occurrences": 0.9966,
+     "network": 0.9563
+    },
+    "token_family": {
+     "identities": 0.5987,
+     "occurrences": 0.9966,
+     "network": 0.9563
+    },
+    "labels": {
+     "identities": 0.6369,
+     "occurrences": 0.997,
+     "network": 0.9649
+    },
+    "prefix": {
+     "identities": 0.8408,
+     "occurrences": 0.9983,
+     "network": 0.9921
+    },
+    "coded": {
+     "identities": 0.5742,
+     "occurrences": 0.9926,
+     "network": 0.962
+    },
+    "ip_24_token": {
+     "identities": 0.8545,
+     "occurrences": 0.9943,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.9182,
+     "occurrences": 0.9954,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.1734,
+     "occurrences": 0.7385,
+     "network": 0.5444
+    },
+    "core_removed": {
+     "identities": 0.218,
+     "occurrences": 0.7727,
+     "network": 0.6619
+    },
+    "all_removed": {
+     "identities": 0.1734,
+     "occurrences": 0.7385,
+     "network": 0.5444
+    }
+   }
+  },
+  "500": {
+   "records": 16247,
+   "queries": 1385,
+   "kept": 1358,
+   "labels": {
+    "network": [
+     17,
+     17
+    ],
+    "internal": [
+     17,
+     17
+    ],
+    "convention": [
+     0,
+     26
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0335,
+     "occurrences": 0.3018,
+     "network": 0.4236
+    },
+    "token_family": {
+     "identities": 0.4067,
+     "occurrences": 0.8555,
+     "network": 0.9548
+    },
+    "labels": {
+     "identities": 0.4498,
+     "occurrences": 0.8558,
+     "network": 0.9605
+    },
+    "prefix": {
+     "identities": 0.7464,
+     "occurrences": 0.8575,
+     "network": 0.9928
+    },
+    "coded": {
+     "identities": 0.378,
+     "occurrences": 0.8497,
+     "network": 0.9556
+    },
+    "token_global": {
+     "identities": 0.488,
+     "occurrences": 0.9964,
+     "network": 0.9657
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.5455,
+     "occurrences": 0.9974,
+     "network": 0.9665
+    },
+    "token_field": {
+     "identities": 0.5072,
+     "occurrences": 0.9972,
+     "network": 0.9623
+    },
+    "token_family": {
+     "identities": 0.5072,
+     "occurrences": 0.9972,
+     "network": 0.9623
+    },
+    "labels": {
+     "identities": 0.5407,
+     "occurrences": 0.9974,
+     "network": 0.9661
+    },
+    "prefix": {
+     "identities": 0.8182,
+     "occurrences": 0.9988,
+     "network": 0.9932
+    },
+    "coded": {
+     "identities": 0.4723,
+     "occurrences": 0.993,
+     "network": 0.9612
+    },
+    "ip_24_token": {
+     "identities": 0.8455,
+     "occurrences": 0.9949,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.9029,
+     "occurrences": 0.9955,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.1359,
+     "occurrences": 0.7493,
+     "network": 0.526
+    },
+    "core_removed": {
+     "identities": 0.179,
+     "occurrences": 0.7857,
+     "network": 0.6679
+    },
+    "all_removed": {
+     "identities": 0.1359,
+     "occurrences": 0.7493,
+     "network": 0.526
+    }
+   }
+  },
+  "1000": {
+   "records": 26746,
+   "queries": 1433,
+   "kept": 1406,
+   "labels": {
+    "network": [
+     18,
+     18
+    ],
+    "internal": [
+     18,
+     18
+    ],
+    "convention": [
+     0,
+     31
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0251,
+     "occurrences": 0.3082,
+     "network": 0.4032
+    },
+    "token_family": {
+     "identities": 0.3297,
+     "occurrences": 0.8539,
+     "network": 0.9563
+    },
+    "labels": {
+     "identities": 0.4158,
+     "occurrences": 0.8545,
+     "network": 0.9673
+    },
+    "prefix": {
+     "identities": 0.7778,
+     "occurrences": 0.8563,
+     "network": 0.9951
+    },
+    "coded": {
+     "identities": 0.3082,
+     "occurrences": 0.8477,
+     "network": 0.9587
+    },
+    "token_global": {
+     "identities": 0.4337,
+     "occurrences": 0.9963,
+     "network": 0.9681
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.4731,
+     "occurrences": 0.9968,
+     "network": 0.9691
+    },
+    "token_field": {
+     "identities": 0.3907,
+     "occurrences": 0.9962,
+     "network": 0.9593
+    },
+    "token_family": {
+     "identities": 0.3907,
+     "occurrences": 0.9962,
+     "network": 0.9593
+    },
+    "labels": {
+     "identities": 0.4731,
+     "occurrences": 0.9968,
+     "network": 0.9693
+    },
+    "prefix": {
+     "identities": 0.8244,
+     "occurrences": 0.9984,
+     "network": 0.9957
+    },
+    "coded": {
+     "identities": 0.3763,
+     "occurrences": 0.9922,
+     "network": 0.9616
+    },
+    "ip_24_token": {
+     "identities": 0.8136,
+     "occurrences": 0.9943,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.871,
+     "occurrences": 0.9954,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.1022,
+     "occurrences": 0.7528,
+     "network": 0.5089
+    },
+    "core_removed": {
+     "identities": 0.1353,
+     "occurrences": 0.7918,
+     "network": 0.6701
+    },
+    "all_removed": {
+     "identities": 0.1022,
+     "occurrences": 0.7528,
+     "network": 0.5089
+    }
+   }
+  },
+  "2000": {
+   "records": 44501,
+   "queries": 1489,
+   "kept": 1463,
+   "labels": {
+    "network": [
+     20,
+     20
+    ],
+    "internal": [
+     18,
+     18
+    ],
+    "convention": [
+     0,
+     31
+    ]
+   },
+   "adversary": {
+    "all_removed": {
+     "identities": 0.0193,
+     "occurrences": 0.3158,
+     "network": 0.3925
+    },
+    "token_family": {
+     "identities": 0.281,
+     "occurrences": 0.8619,
+     "network": 0.96
+    },
+    "labels": {
+     "identities": 0.4022,
+     "occurrences": 0.8628,
+     "network": 0.9734
+    },
+    "prefix": {
+     "identities": 0.8375,
+     "occurrences": 0.8647,
+     "network": 0.9984
+    },
+    "coded": {
+     "identities": 0.2755,
+     "occurrences": 0.855,
+     "network": 0.9665
+    },
+    "token_global": {
+     "identities": 0.4242,
+     "occurrences": 0.9974,
+     "network": 0.9742
+    }
+   },
+   "by_field": {
+    "candidate": {
+     "identities": 1.0,
+     "occurrences": 1.0,
+     "network": 1.0
+    },
+    "token_global": {
+     "identities": 0.4628,
+     "occurrences": 0.9978,
+     "network": 0.9758
+    },
+    "token_field": {
+     "identities": 0.3361,
+     "occurrences": 0.9968,
+     "network": 0.9636
+    },
+    "token_family": {
+     "identities": 0.3361,
+     "occurrences": 0.9968,
+     "network": 0.9636
+    },
+    "labels": {
+     "identities": 0.4518,
+     "occurrences": 0.9976,
+     "network": 0.9753
+    },
+    "prefix": {
+     "identities": 0.8733,
+     "occurrences": 0.9994,
+     "network": 0.9985
+    },
+    "coded": {
+     "identities": 0.3307,
+     "occurrences": 0.9923,
+     "network": 0.9684
+    },
+    "ip_24_token": {
+     "identities": 0.788,
+     "occurrences": 0.9944,
+     "network": 1.0
+    },
+    "ip_24": {
+     "identities": 0.8238,
+     "occurrences": 0.9947,
+     "network": 1.0
+    },
+    "token_record": {
+     "identities": 0.0814,
+     "occurrences": 0.7523,
+     "network": 0.5171
+    },
+    "core_removed": {
+     "identities": 0.1068,
+     "occurrences": 0.7939,
+     "network": 0.6742
+    },
+    "all_removed": {
+     "identities": 0.0814,
+     "occurrences": 0.7523,
+     "network": 0.5171
+    }
+   },
+   "adversary_all_records": {
+    "all_removed": {
+     "identities": 0.0167,
+     "occurrences": 0.3553,
+     "network": 0.3763
+    },
+    "token_family": {
+     "identities": 0.2595,
+     "occurrences": 0.7342,
+     "network": 0.9642
+    },
+    "labels": {
+     "identities": 0.4071,
+     "occurrences": 0.7344,
+     "network": 0.9775
+    },
+    "prefix": {
+     "identities": 0.8262,
+     "occurrences": 0.7346,
+     "network": 0.9982
+    },
+    "coded": {
+     "identities": 0.2476,
+     "occurrences": 0.7333,
+     "network": 0.9674
+    },
+    "token_global": {
+     "identities": 0.3786,
+     "occurrences": 0.9997,
+     "network": 0.9743
+    }
+   }
+  }
+ }
+}
