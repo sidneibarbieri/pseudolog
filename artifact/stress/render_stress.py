@@ -154,6 +154,14 @@ def shade(part: int, whole: int) -> str:
     return f"\\cellcolor{{azul!{round(40 * part / whole)}}}{value}"
 
 
+def spread(name: str, relinked: dict) -> str:
+    """Occurrences relinked, with the 95% interval where the sources vary."""
+    if relinked["occurrences"] == 1:
+        return "100"
+    low, high = map(share, relinked["interval"]["occurrences"])
+    return f"{share(relinked['occurrences'])} [{low}, {high}]"
+
+
 def result_rows(r: dict) -> str:
     """What the analyst keeps (blue) and what the adversary relinks (orange), one row per treatment."""
     lines = []
@@ -164,9 +172,8 @@ def result_rows(r: dict) -> str:
         cells = [shade(sum(same), len(same)), shade(asked["kept"], asked["queries"]),
                  shade(*kept_of(r, name, RELATED)), shade(*kept_of(r, name, ELSEWHERE)),
                  *(shade(*kept_of(r, name, (family,))) for family in CONTENT),
-                 *(f"\\cellcolor{{areia!{round(40 * found)}}}{share(found)}" for found in (
-                     relinked["identities"], relinked["occurrences"],
-                     r["by_field"][name]["occurrences"], r["unit"]["releases"][name]["network"]))]
+                 share(relinked["identities"]),
+                 f"\\cellcolor{{areia!{round(40 * relinked['occurrences'])}}}{spread(name, relinked)}"]
         lines.append(f"{label} & " + " & ".join(cells) + " \\\\\n")
     return "".join(lines)
 
@@ -187,8 +194,7 @@ def curves(r: dict) -> str:
 def main() -> None:
     OUTPUT.mkdir(parents=True, exist_ok=True)
     report = json.loads((HERE / "results.json").read_text("utf-8"))
-    for part in ("mutation", "observer", "labels", "alignment", "sizes", "matched", "kinds",
-                 "by_field", "unit"):
+    for part in ("mutation", "observer", "labels", "alignment", "sizes", "matched", "kinds", "unit"):
         report[part] = json.loads((HERE / f"{part}.json").read_text("utf-8"))
     release = report["labels"]["release"]
     report["queries"]["labels"], report["families"]["labels"] = release["queries"], release["families"]
