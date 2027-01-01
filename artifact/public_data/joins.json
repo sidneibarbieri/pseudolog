@@ -6,40 +6,229 @@
    "Security logon": 218,
    "Sysmon process": 447
   },
-  "connections_with_truth": 1181,
-  "connections_ambiguous": 39,
+  "connections_with_truth": 1260,
+  "connections_ambiguous": 2,
+  "machine_differs_from_name": 0,
+  "own_process": {
+   "10": {
+    "input": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 262,
+     "correct": 126
+    },
+    "token_global": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 262,
+     "correct": 126
+    },
+    "token_family": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 262,
+     "correct": 126
+    },
+    "window_only": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 611,
+     "correct": 126
+    },
+    "input_number": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 126,
+     "correct": 126
+    },
+    "token_global_number": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 126,
+     "correct": 126
+    },
+    "token_family_number": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field_number": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 126,
+     "correct": 126
+    },
+    "window_only_number": {
+     "starts": 32,
+     "existing": 126,
+     "pointed": 126,
+     "correct": 126
+    }
+   },
+   "60": {
+    "input": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 750,
+     "correct": 229
+    },
+    "token_global": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 750,
+     "correct": 229
+    },
+    "token_family": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 750,
+     "correct": 229
+    },
+    "window_only": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 1939,
+     "correct": 229
+    },
+    "input_number": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 229,
+     "correct": 229
+    },
+    "token_global_number": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 229,
+     "correct": 229
+    },
+    "token_family_number": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field_number": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 229,
+     "correct": 229
+    },
+    "window_only_number": {
+     "starts": 34,
+     "existing": 229,
+     "pointed": 229,
+     "correct": 229
+    }
+   },
+   "300": {
+    "input": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 1952,
+     "correct": 478
+    },
+    "token_global": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 1952,
+     "correct": 478
+    },
+    "token_family": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 1952,
+     "correct": 478
+    },
+    "window_only": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 8100,
+     "correct": 478
+    },
+    "input_number": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 478,
+     "correct": 478
+    },
+    "token_global_number": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 478,
+     "correct": 478
+    },
+    "token_family_number": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field_number": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 478,
+     "correct": 478
+    },
+    "window_only_number": {
+     "starts": 37,
+     "existing": 478,
+     "pointed": 478,
+     "correct": 478
+    }
+   }
+  },
   "joins": {
    "10": {
     "process": {
      "input": {
       "starts": 339,
-      "existing": 2318,
-      "pointed": 2318,
-      "correct": 2318
+      "existing": 2531,
+      "pointed": 2531,
+      "correct": 2531
      },
      "token_global": {
       "starts": 339,
-      "existing": 2318,
-      "pointed": 2318,
-      "correct": 2318
+      "existing": 2531,
+      "pointed": 2531,
+      "correct": 2531
      },
      "token_family": {
       "starts": 339,
-      "existing": 2318,
+      "existing": 2531,
       "pointed": 0,
       "correct": 0
      },
      "token_field": {
       "starts": 339,
-      "existing": 2318,
-      "pointed": 2318,
-      "correct": 2318
+      "existing": 2531,
+      "pointed": 2531,
+      "correct": 2531
      },
      "window_only": {
       "starts": 339,
-      "existing": 2318,
-      "pointed": 4732,
-      "correct": 2318
+      "existing": 2531,
+      "pointed": 5111,
+      "correct": 2531
      }
     },
     "logon": {
@@ -111,33 +300,33 @@
     "process": {
      "input": {
       "starts": 402,
-      "existing": 7771,
-      "pointed": 7826,
-      "correct": 7771
+      "existing": 9217,
+      "pointed": 9217,
+      "correct": 9217
      },
      "token_global": {
       "starts": 402,
-      "existing": 7771,
-      "pointed": 7826,
-      "correct": 7771
+      "existing": 9217,
+      "pointed": 9217,
+      "correct": 9217
      },
      "token_family": {
       "starts": 402,
-      "existing": 7771,
+      "existing": 9217,
       "pointed": 0,
       "correct": 0
      },
      "token_field": {
       "starts": 402,
-      "existing": 7771,
-      "pointed": 7826,
-      "correct": 7771
+      "existing": 9217,
+      "pointed": 9217,
+      "correct": 9217
      },
      "window_only": {
       "starts": 402,
-      "existing": 7771,
-      "pointed": 21018,
-      "correct": 7771
+      "existing": 9217,
+      "pointed": 23635,
+      "correct": 9217
      }
     },
     "logon": {
@@ -209,33 +398,33 @@
     "process": {
      "input": {
       "starts": 445,
-      "existing": 20942,
-      "pointed": 21018,
-      "correct": 20927
+      "existing": 22902,
+      "pointed": 22902,
+      "correct": 22902
      },
      "token_global": {
       "starts": 445,
-      "existing": 20942,
-      "pointed": 21018,
-      "correct": 20927
+      "existing": 22902,
+      "pointed": 22902,
+      "correct": 22902
      },
      "token_family": {
       "starts": 445,
-      "existing": 20942,
+      "existing": 22902,
       "pointed": 0,
       "correct": 0
      },
      "token_field": {
       "starts": 445,
-      "existing": 20942,
-      "pointed": 21018,
-      "correct": 20927
+      "existing": 22902,
+      "pointed": 22902,
+      "correct": 22902
      },
      "window_only": {
       "starts": 445,
-      "existing": 20942,
-      "pointed": 83102,
-      "correct": 20942
+      "existing": 22902,
+      "pointed": 90296,
+      "correct": 22902
      }
     },
     "logon": {
@@ -586,40 +775,229 @@
    "Sysmon connection": 2186,
    "Security logon": 214
   },
-  "connections_with_truth": 2125,
-  "connections_ambiguous": 31,
+  "connections_with_truth": 2186,
+  "connections_ambiguous": 2,
+  "machine_differs_from_name": 0,
+  "own_process": {
+   "10": {
+    "input": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 480,
+     "correct": 131
+    },
+    "token_global": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 480,
+     "correct": 131
+    },
+    "token_family": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 480,
+     "correct": 131
+    },
+    "window_only": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 832,
+     "correct": 131
+    },
+    "input_number": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 131,
+     "correct": 131
+    },
+    "token_global_number": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 131,
+     "correct": 131
+    },
+    "token_family_number": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field_number": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 131,
+     "correct": 131
+    },
+    "window_only_number": {
+     "starts": 43,
+     "existing": 131,
+     "pointed": 131,
+     "correct": 131
+    }
+   },
+   "60": {
+    "input": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 2230,
+     "correct": 227
+    },
+    "token_global": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 2230,
+     "correct": 227
+    },
+    "token_family": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 2230,
+     "correct": 227
+    },
+    "window_only": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 4016,
+     "correct": 227
+    },
+    "input_number": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 227,
+     "correct": 227
+    },
+    "token_global_number": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 227,
+     "correct": 227
+    },
+    "token_family_number": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field_number": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 227,
+     "correct": 227
+    },
+    "window_only_number": {
+     "starts": 54,
+     "existing": 227,
+     "pointed": 227,
+     "correct": 227
+    }
+   },
+   "300": {
+    "input": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 10126,
+     "correct": 541
+    },
+    "token_global": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 10126,
+     "correct": 541
+    },
+    "token_family": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 10126,
+     "correct": 541
+    },
+    "window_only": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 18177,
+     "correct": 541
+    },
+    "input_number": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 541,
+     "correct": 541
+    },
+    "token_global_number": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 541,
+     "correct": 541
+    },
+    "token_family_number": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 0,
+     "correct": 0
+    },
+    "token_field_number": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 541,
+     "correct": 541
+    },
+    "window_only_number": {
+     "starts": 55,
+     "existing": 541,
+     "pointed": 543,
+     "correct": 541
+    }
+   }
+  },
   "joins": {
    "10": {
     "process": {
      "input": {
-      "starts": 402,
-      "existing": 3516,
-      "pointed": 3516,
-      "correct": 3516
+      "starts": 405,
+      "existing": 3653,
+      "pointed": 3653,
+      "correct": 3653
      },
      "token_global": {
-      "starts": 402,
-      "existing": 3516,
-      "pointed": 3516,
-      "correct": 3516
+      "starts": 405,
+      "existing": 3653,
+      "pointed": 3653,
+      "correct": 3653
      },
      "token_family": {
-      "starts": 402,
-      "existing": 3516,
+      "starts": 405,
+      "existing": 3653,
       "pointed": 0,
       "correct": 0
      },
      "token_field": {
-      "starts": 402,
-      "existing": 3516,
-      "pointed": 3516,
-      "correct": 3516
+      "starts": 405,
+      "existing": 3653,
+      "pointed": 3653,
+      "correct": 3653
      },
      "window_only": {
-      "starts": 402,
-      "existing": 3516,
-      "pointed": 5975,
-      "correct": 3516
+      "starts": 405,
+      "existing": 3653,
+      "pointed": 6190,
+      "correct": 3653
      }
     },
     "logon": {
@@ -690,34 +1068,34 @@
    "60": {
     "process": {
      "input": {
-      "starts": 527,
-      "existing": 21230,
-      "pointed": 21476,
-      "correct": 21230
+      "starts": 532,
+      "existing": 22258,
+      "pointed": 22258,
+      "correct": 22258
      },
      "token_global": {
-      "starts": 527,
-      "existing": 21230,
-      "pointed": 21476,
-      "correct": 21230
+      "starts": 532,
+      "existing": 22258,
+      "pointed": 22258,
+      "correct": 22258
      },
      "token_family": {
-      "starts": 527,
-      "existing": 21230,
+      "starts": 532,
+      "existing": 22258,
       "pointed": 0,
       "correct": 0
      },
      "token_field": {
-      "starts": 527,
-      "existing": 21230,
-      "pointed": 21476,
-      "correct": 21230
+      "starts": 532,
+      "existing": 22258,
+      "pointed": 22258,
+      "correct": 22258
      },
      "window_only": {
-      "starts": 527,
-      "existing": 21230,
-      "pointed": 39098,
-      "correct": 21230
+      "starts": 532,
+      "existing": 22258,
+      "pointed": 40750,
+      "correct": 22258
      }
     },
     "logon": {
@@ -788,34 +1166,34 @@
    "300": {
     "process": {
      "input": {
-      "starts": 562,
-      "existing": 114968,
-      "pointed": 115324,
-      "correct": 114968
+      "starts": 578,
+      "existing": 117923,
+      "pointed": 117923,
+      "correct": 117923
      },
      "token_global": {
-      "starts": 562,
-      "existing": 114968,
-      "pointed": 115324,
-      "correct": 114968
+      "starts": 578,
+      "existing": 117923,
+      "pointed": 117923,
+      "correct": 117923
      },
      "token_family": {
-      "starts": 562,
-      "existing": 114968,
+      "starts": 578,
+      "existing": 117923,
       "pointed": 0,
       "correct": 0
      },
      "token_field": {
-      "starts": 562,
-      "existing": 114968,
-      "pointed": 115324,
-      "correct": 114968
+      "starts": 578,
+      "existing": 117923,
+      "pointed": 117923,
+      "correct": 117923
      },
      "window_only": {
-      "starts": 562,
-      "existing": 114968,
-      "pointed": 193624,
-      "correct": 114968
+      "starts": 578,
+      "existing": 117923,
+      "pointed": 201054,
+      "correct": 117923
      }
     },
     "logon": {

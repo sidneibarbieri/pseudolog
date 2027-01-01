@@ -22,7 +22,8 @@ def lines():
                  SourceIp=ADDRESS[machine], SourcePort=port, DestinationIp="10.0.0.9",
                  DestinationPort="445", Protocol="tcp", Initiated="true"),
             line("Security", 5156, machine, 9, SourceAddress=ADDRESS[machine], SourcePort=port,
-                 DestAddress="10.0.0.9", DestPort="445", Protocol="6"),
+                 DestAddress="10.0.0.9", DestPort="445", Protocol="6",
+                 Direction="%%14593"),
             line("Security", 4624, "DC", 11, LogonType="3", IpPort=port,
                  IpAddress="::ffff:" + ADDRESS[machine])]
     return found
@@ -56,3 +57,26 @@ def test_a_tie_pairs_nothing():
 def test_exposure_grows_with_the_scope(monkeypatch):
     seen = {k: v["occurrences"] for k, v in report(monkeypatch)["adversary"]["sample"].items()}
     assert seen["token_family"] <= seen["token_field"] <= seen["token_global"]
+
+
+def test_equal_records_count_twice(monkeypatch):
+    monkeypatch.setattr(joins.apt29, "MINIMUM", 1)
+    doubled = [row for row in lines() for _ in range(2 if b'"5156"' in row or b": 5156" in row else 1)]
+    assert joins.study(doubled)["joins"]["60"]["process"]["input"]["correct"] == 4
+
+
+def test_the_two_ends_of_a_connection_do_not_match_each_other():
+    def event(channel, code, **fields):
+        return joins.parse(json.loads(line(channel, code, "PC1", 1, SourcePort="50", DestinationPort="445",
+                                           DestPort="445", Protocol="tcp", **fields)))
+    opened = event("Microsoft-Windows-Sysmon/Operational", 3, ProcessGuid="{aaaa-1}", Initiated="true")
+    received = event("Microsoft-Windows-Sysmon/Operational", 3, ProcessGuid="{bbbb-1}", Initiated="false")
+    left = event("Security", 5156, Direction="%%14593")
+    assert joins.single(joins.same_connections([opened, received, left]), joins.machine_of) == {left: "aaaa"}
+
+
+def test_the_process_number_needs_no_shared_code(monkeypatch):
+    own = report(monkeypatch)["own_process"]["60"]
+    assert own["token_family"]["pointed"] == 0
+    assert (own["window_only_number"]["correct"], own["window_only_number"]["pointed"]) == (2, 4)
+    assert (own["token_field_number"]["correct"], own["token_field_number"]["pointed"]) == (2, 2)

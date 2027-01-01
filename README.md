@@ -288,7 +288,9 @@ python3 artifact/public_data/caps.py apt29_evals_day1_manual.zip apt29_evals_day
 do prefixo em ocorrências não se repete. Uma versão anterior
 do artigo dizia que o pseudônimo único eleva a religação no laboratório de cerca de 85% para mais de 99%
 das ocorrências. Essa diferença vinha de um adversário que ignorava o campo em que a identidade aparece: com o
-campo à vista, ele já passa de 99% com um pseudônimo por fonte, e a afirmação foi retirada.
+campo à vista, ele já passa de 99% com um pseudônimo por fonte, e a afirmação foi retirada. A versão 1.3.0
+contava uma vez só os registros iguais do mesmo instante e deixava as duas pontas de uma conexão casarem entre si. A
+1.3.1 corrige os dois pontos e acrescenta a busca pelo número do processo (Emenda 2 do `PROTOCOL-8.md`).
 
 ## Do artigo ao código
 

@@ -81,3 +81,23 @@ de até 5 pontos nos dois dias; o que restar em identidades é relatado.
 
 J2 perde 35 dos 100 logons do dia 1 porque os dois canais escrevem o mesmo IPv6 de dois modos. Acrescenta-se a
 chave com a grafia normalizada antes da troca, relatada ao lado da original.
+
+## Emenda 2 (2026-12-31, depois de uma conferência independente e antes de rodar de novo)
+
+Outra sessão refez J1 com código próprio, chegou aos mesmos números e apontou três defeitos. Os valores
+exploratórios dela já eram conhecidos ao escrever esta emenda; as decisões 1 a 3 não mudam.
+
+1. Registros iguais do mesmo instante eram contados uma vez, sem aviso, porque `Event` era chave de dicionário.
+   Passa a valer cada registro: nada é juntado, nos certos, nos apontados e nos existentes.
+2. As duas pontas de uma conexão entre dois computadores podiam casar entre si quando o processo é o System
+   (número 4 em todo Windows). O par passa a exigir a mesma direção: conexão iniciada no Sysmon com saída no
+   Security, recebida com entrada. Diagnóstico relatado, fora da verdade: em quantas conexões o computador
+   verdadeiro difere do nome escrito no registro do Security.
+3. J1 pergunta pelas conexões do **computador** em volta do processo. Para as conexões do **próprio processo**, o
+   número do processo, que nenhum tratamento troca, pode bastar. Pergunta nova, J3: dado um processo criado,
+   quais conexões do Security são dele até W depois? Certa: o mesmo `ProcessGuid`. Chaves: código do
+   computador, número do processo, e os dois. J3 é sempre relatada ao lado de J1.
+
+Consequência para o texto: "o pseudônimo por fonte perde todas as junções" só pode ser dito das junções feitas
+pelo código. Se o número do processo sozinho acertar ao menos 90% em J3 nos dois dias, o artigo diz que essa
+pergunta não precisa de código comum.

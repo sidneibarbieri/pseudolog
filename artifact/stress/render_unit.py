@@ -8,8 +8,8 @@ from render_stress import HERE, NAME, OUTPUT, integer, share
 
 PUBLIC = HERE.parent / "public_data"
 SCOPE = {"input": "Entrada", "token_global": "Unico", "token_field": "Campo", "token_family": "Fonte",
-         "window_only": "Janela"}
-QUESTION = {"process": "Processo", "logon": "Logon", "logon_one_spelling": "LogonGrafia"}
+         "window_only": "Janela", "window_only_number": "Numero"}
+QUESTION = {"process": "Processo", "logon": "Logon", "logon_one_spelling": "LogonGrafia", "own": "Proprio"}
 DAY = {"apt29_evals_day1_manual": "Um", "apt29_evals_day2_manual": "Dois"}
 WINDOW = {"10": "Dez", "60": "", "300": "Trezentos"}
 NAMES = NAME | {"token_field": "Campo"}
@@ -40,7 +40,9 @@ def joins(day: dict, label: str) -> dict[str, object]:
     values: dict[str, object] = {}
     for window, suffix in WINDOW.items():
         for question, name in QUESTION.items():
-            for scope, seen in day["joins"][window][question].items():
+            for scope, seen in (day["joins"][window] | {"own": day["own_process"][window]})[question].items():
+                if scope not in SCOPE:
+                    continue
                 stem = f"Junta{label}{name}{SCOPE[scope]}{suffix}"
                 values[stem + "Certas"] = integer(seen["correct"])
                 values[stem + "Apontadas"] = integer(seen["pointed"])

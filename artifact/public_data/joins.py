@@ -18,6 +18,7 @@ from telemetry import is_ipv4, is_present, start_time, text
 from treatments import token
 
 TOLERANCE, WINDOWS = 5, (10, 60, 300)  # seconds
+OUTBOUND = "%%14593"  # how Security writes the direction of a connection that leaves
 PROTOCOL = {"tcp": "6", "udp": "17"}
 SYSMON, SECURITY = "Sysmon", "Security"
 KINDS = {(SYSMON, "1"): "process", (SYSMON, "3"): "connection", (SECURITY, "5156"): "connection",
@@ -25,8 +26,9 @@ KINDS = {(SYSMON, "1"): "process", (SYSMON, "3"): "connection", (SECURITY, "5156
 Code = Callable[[str, str], str]  # (source, value) -> what the release shows
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class Event:
+    """One record; two records with the same content stay two."""
     source: str
     kind: str
     time: float
@@ -35,11 +37,11 @@ class Event:
     protocol: str
     ends: tuple[tuple[str, str], ...]  # (port, address): origin first
     guid: str
-    initiated: bool
+    initiated: bool  # opened by this side, not received
 
     @property
     def flow(self) -> tuple:
-        return self.process, frozenset(port for port, _ in self.ends), self.protocol
+        return self.process, frozenset(port for port, _ in self.ends), self.protocol, self.initiated
 
 
 def address(event: dict, *names: str) -> str:
@@ -57,7 +59,7 @@ def parse(event: dict) -> Event | None:
     protocol = text(event, "Protocol").lower()
     return Event(source, kind, start_time({"Start Time": event["EventTime"]}), text(event, "Hostname"),
                  text(event, "ProcessId"), PROTOCOL.get(protocol, protocol), ends,
-                 text(event, "ProcessGuid").strip("{}"), text(event, "Initiated") == "true")
+                 text(event, "ProcessGuid").strip("{}"), text(event, "Initiated") == "true" or text(event, "Direction") == OUTBOUND)
 
 
 def remote(logon: Event) -> bool:
@@ -86,22 +88,26 @@ def same_connections(events: list[Event]) -> list[tuple[Event, Event]]:
             for n in flows[c.flow] if abs(n.time - c.time) <= TOLERANCE]
 
 
-def true_machines(pairs: list[tuple[Event, Event]]) -> dict[Event, str]:
-    """The machine of each Security connection, read from the process identifier that Sysmon gives."""
+def machine_of(guid: str) -> str:
+    return guid.split("-")[0]
+
+
+def single(pairs: list[tuple[Event, Event]], read: Callable[[str], str]) -> dict[Event, str]:
+    """What `read` takes from the Sysmon process identifier, for connections where it is not in doubt."""
     seen: dict[Event, set[str]] = defaultdict(set)
     for n, c in pairs:
-        seen[c].add(n.guid.split("-")[0])
+        seen[c].add(read(n.guid))
     return {c: next(iter(found)) for c, found in seen.items() if len(found) == 1}
 
 
 Cases = list[tuple[Event, list[Event], list[Event]]]  # start, candidates in the window, right ones
 
 
-def process_cases(events: list[Event], machines: dict[Event, str], window: int) -> Cases:
-    known, cases = Timeline(machines), []
+def process_cases(events: list[Event], truth: dict[Event, str], read: Callable[[str], str], window: int) -> Cases:
+    known, cases = Timeline(truth), []
     for p in (e for e in events if e.kind == "process" and e.guid):
         near = known.between(p.time, p.time + window)
-        cases.append((p, near, [c for c in near if machines[c] == p.guid.split("-")[0]]))
+        cases.append((p, near, [c for c in near if truth[c] == read(p.guid)]))
     return [case for case in cases if case[2]]
 
 
@@ -133,6 +139,13 @@ def joined(cases: Cases, key: Callable[[Event], str], code: Code | None) -> dict
         correct += len(set(chosen) & set(right))
         existing += len(set(right))
     return {"starts": len(cases), "existing": existing, "pointed": pointed, "correct": correct}
+
+
+def own_joins(cases: Cases, codes: dict[str, Code | None]) -> dict[str, dict[str, int]]:
+    """Connections of the process itself: by the code of its computer, by the process number, by both."""
+    narrowed = [(p, [c for c in near if c.process == p.process], right) for p, near, right in cases]
+    return {f"{scope}{suffix}": joined(found, lambda e: e.machine, code)
+            for suffix, found in (("", cases), ("_number", narrowed)) for scope, code in codes.items()}
 
 
 def scopes(machines: set[str]) -> dict[str, Code | None]:
@@ -174,6 +187,15 @@ def joint_view(counts: adversary.Counts, shared: set[str], sources: tuple[str, .
             else (is_ipv4(v), f, n) for f, c in counts.items() for v, n in c.items()}
 
 
+def misnamed(events: list[Event], machines: dict[Event, str]) -> int:
+    """Diagnostic only: truths that disagree with the name written in the Security record."""
+    names: dict[str, Counter] = defaultdict(Counter)
+    for e in events:
+        if e.source == SYSMON and e.guid:
+            names[machine_of(e.guid)][e.machine] += 1
+    return sum(names[m].most_common(1)[0][0] != c.machine for c, m in machines.items())
+
+
 def study(lines: Iterable[bytes]) -> dict:
     day, events = apt29.Day(), []
 
@@ -185,7 +207,7 @@ def study(lines: Iterable[bytes]) -> dict:
 
     day.read(tee())
     pairs = same_connections(events)
-    machines = true_machines(pairs)
+    machines, processes = single(pairs, machine_of), single(pairs, str)
     of_machine, of_origin = (lambda e: e.machine), (lambda e: e.ends[0][1])
     codes = scopes(day.machines)
     recovered = recovered_links(pairs)
@@ -196,9 +218,11 @@ def study(lines: Iterable[bytes]) -> dict:
         "events": dict(Counter(f"{e.source} {e.kind}" for e in events)),
         "connections_with_truth": len(machines),
         "connections_ambiguous": len({c for _, c in pairs}) - len(machines),
+        "machine_differs_from_name": misnamed(events, machines),
+        "own_process": {str(w): own_joins(process_cases(events, processes, str, w), codes) for w in WINDOWS},
         "joins": {str(w): {name: {scope: joined(cases, key, code) for scope, code in codes.items()}
                            for name, cases, key in (
-                               ("process", process_cases(events, machines, w), of_machine),
+                               ("process", process_cases(events, machines, machine_of, w), of_machine),
                                ("logon", logon_cases(events, w), of_origin),
                                ("logon_one_spelling", logon_cases(events, w),
                                 lambda e: one_spelling(of_origin(e))))} for w in WINDOWS},
